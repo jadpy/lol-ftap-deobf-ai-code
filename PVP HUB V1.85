@@ -1,0 +1,1109 @@
+local placeId1 = game.PlaceId
+if placeId1 == 6961824067 then
+    local Players = game:GetService("Players")
+    local ReplicatedStorage = game:GetService("ReplicatedStorage")
+    local Workspace = game:GetService("Workspace")
+    local CoreGui = game:GetService("CoreGui")
+    local UserInputService = game:GetService("UserInputService")
+    local TweenService = game:GetService("TweenService")
+    local RunService = game:GetService("RunService")
+    local HttpService = game:GetService("HttpService")
+    local MarketplaceService = game:GetService("MarketplaceService")
+    local localPlayer11 = Players.LocalPlayer
+    local currentCamera12 = Workspace.CurrentCamera
+    local child13 = ReplicatedStorage:WaitForChild("GrabEvents")
+    local isf14 = isfile("PVP HUB V1.85.png")
+    local httpGet15 = game:HttpGet("https://img.icons8.com/?size=160&id=rxwxzMUMsLz6&format=png")
+    local isf16 = isfile("PVP HUB Hammer.png")
+    local httpGet17 = game:HttpGet("https://cdn.creazilla.com/icons/3204912/hammer-icon-md.png")
+    local isf18 = isfile("PVP HUB Blitz.png")
+    local httpGet19 = game:HttpGet("https://cdn.creazilla.com/icons/3256423/eye-icon-md.png")
+    local instScreenGui22 = Instance.new("ScreenGui")
+    instScreenGui22.Name = "SilentAimCircleGui"
+    instScreenGui22.ResetOnSpawn = false
+    instScreenGui22.IgnoreGuiInset = true
+    instScreenGui22.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
+    instScreenGui22.Parent = CoreGui
+    local instFrame23 = Instance.new("Frame")
+    instFrame23.Name = "FOVCircle"
+    instFrame23.AnchorPoint = Vector2.new(0.5, 0.5)
+    instFrame23.BackgroundTransparency = 0.85
+    instFrame23.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+    instFrame23.BorderSizePixel = 0
+    instFrame23.Visible = false
+    instFrame23.Parent = instScreenGui22
+    local res27 = UDim2.fromOffset(960, 540)
+    instFrame23.Position = res27
+    local res28 = UDim2.fromOffset(200, 200)
+    instFrame23.Size = res28
+    local getPropertyChangedSignal29 = currentCamera12:GetPropertyChangedSignal("ViewportSize")
+    currentCamera12:GetPropertyChangedSignal("ViewportSize"):Connect(function()
+        instFrame23.Position = UDim2.fromOffset(960, 540)
+        instFrame23.Size = UDim2.fromOffset(200, 200) 
+    end)
+    local instUICorner38 = Instance.new("UICorner")
+    instUICorner38.CornerRadius = UDim.new(1, 0)
+    instUICorner38.Parent = instFrame23
+    local instUIStroke40 = Instance.new("UIStroke")
+    instUIStroke40.Color = Color3.fromRGB(0, 255, 255)
+    instUIStroke40.Thickness = 1.5
+    instUIStroke40.Parent = instFrame23
+    local oldMeta43 = hookmetamethod(game, "__namecall", newcclosure(function(self, ...) end))
+    RunService.RenderStepped:Connect(function() end)
+    local child47 = ReplicatedStorage:WaitForChild("MenuToys")
+    local child48 = child47:WaitForChild("SpawnToyRemoteFunction")
+    local instPart49 = Instance.new("Part")
+    instPart49.Name = "NeonTargetIndicator"
+    instPart49.Shape = Enum.PartType.Ball
+    instPart49.Size = Vector3.new(1.5, 1.5, 1.5)
+    instPart49.Material = Enum.Material.Neon
+    instPart49.Color = Color3.fromRGB(255, 0, 0)
+    instPart49.CanCollide = false
+    instPart49.Anchored = true
+    instPart49.Parent = Workspace
+    RunService.RenderStepped:Connect(function() end)
+    task.spawn(function(...)
+        while true do
+            task.wait() 
+        end 
+    end)
+    RunService.Heartbeat:Connect(function() end)
+    task.spawn(function(...)
+        while true do
+            task.wait() 
+        end
+        task.wait()
+        local character310
+        for _i3 = 1, 4 do
+            character310 = localPlayer11.Character 
+        end
+        while true do
+            local character_1 = localPlayer12.Character 
+        end 
+    end)
+    local cb62 = function() end
+    localPlayer11.CharacterAdded:Connect(cb62)
+    local instScreenGui63 = Instance.new("ScreenGui")
+    instScreenGui63.Name = "PVPHubHolder"
+    instScreenGui63.ResetOnSpawn = false
+    instScreenGui63.IgnoreGuiInset = true
+    instScreenGui63.Parent = CoreGui
+    local instImageButton64 = Instance.new("ImageButton")
+    instImageButton64.Size = UDim2.new(0, 45, 0, 45)
+    instImageButton64.Position = UDim2.new(1, -70, 1, -259)
+    instImageButton64.Image = "rbxassetid://97166444"
+    instImageButton64.BackgroundTransparency = 1
+    instImageButton64.ImageTransparency = 0.2
+    instImageButton64.ImageColor3 = Color3.fromRGB(142, 142, 142)
+    instImageButton64.Visible = false
+    instImageButton64.Parent = instScreenGui63
+    local instImageButton68 = Instance.new("ImageButton")
+    local res69 = UDim2.new(0, 45, 0, 45)
+    instImageButton68.Size = res69
+    local res70 = UDim2.new(1, -70, 1, -211)
+    instImageButton68.Position = res70
+    instImageButton68.Image = "rbxassetid://97166444"
+    instImageButton68.BackgroundTransparency = 1
+    instImageButton68.ImageTransparency = 0.2
+    instImageButton68.ImageColor3 = Color3.fromRGB(142, 142, 142)
+    instImageButton68.Visible = false
+    instImageButton68.Parent = instScreenGui63
+    Workspace.ChildAdded:Connect(function() end)
+    local cb77 = function() end
+    Workspace.ChildRemoved:Connect(cb77)
+    local cb80 = function(input, gameProcessedEvent) end
+    instImageButton64.InputBegan:Connect(cb80)
+    local cb83 = function(input, gameProcessedEvent) end
+    instImageButton64.InputEnded:Connect(cb83)
+    local cb86 = function(input, gameProcessedEvent) end
+    instImageButton68.InputBegan:Connect(cb86)
+    local cb89 = function(input, gameProcessedEvent) end
+    instImageButton68.InputEnded:Connect(cb89)
+    local cb92 = function(input, gameProcessedEvent) end
+    UserInputService.InputChanged:Connect(cb92)
+    local cb95 = function() end
+    Workspace.ChildAdded:Connect(cb95)
+    local Library = loadstring(game:HttpGet("https://raw.githubusercontent.com/deividcomsono/Obsidian/main/Library.lua"))()
+    local ThemeManager = loadstring(game:HttpGet("https://raw.githubusercontent.com/deividcomsono/Obsidian/main/addons/ThemeManager.lua"))()
+    local SaveManager = loadstring(game:HttpGet("https://raw.githubusercontent.com/deividcomsono/Obsidian/main/addons/SaveManager.lua"))()
+    local window1 = Library:CreateWindow({
+        Title = "PVP HUB V1.85",
+        Footer = "PVP HUB V1.85",
+        Icon = "rbxassetid://6031068426",
+        NotifySide = "Right",
+        ShowCustomCursor = true
+    })
+    local res102 = Color3.fromRGB(18, 18, 20)
+    local res103 = Color3.fromRGB(120, 30, 30)
+    local res104 = Color3.fromRGB(240, 240, 240)
+    local res105 = Color3.fromRGB(160, 160, 160)
+    local settheme2 = Library.ThemeManager:SetTheme({
+        Name = "RedTheme",
+        Text = res104,
+        Accent = Color3.fromRGB(220, 30, 30),
+        AccentDark = Color3.fromRGB(140, 20, 20),
+        AccentLight = Color3.fromRGB(255, 90, 90),
+        Background = res102,
+        Outline = res103,
+        TextDark = res105
+    })
+    local tab3 = window1:AddTab("\xe3\x83\xa1\xe3\x82\xa4\xe3\x83\xb3", "rbxassetid://6031068426")
+    local tab4 = window1:AddTab("\xe3\x82\xa2\xe3\x83\xb3\xe3\x83\x81\xe3\x82\xad\xe3\x83\x83\xe3\x82\xaf", "rbxassetid://6031075931")
+    local tab5 = window1:AddTab("\xe3\x83\x97\xe3\x83\xad\xe3\x83\x83\xe3\x83\x88\xe3\x83\x96\xe3\x83\xac\xe3\x82\xa4\xe3\x82\xaf", "rbxassetid://6031068426")
+    local tab6 = window1:AddTab("BLITZ ESP", "rbxassetid://6031068426")
+    local tab7 = window1:AddTab("\xe8\xa8\xad\xe5\xae\x9a", "rbxassetid://6031091004")
+    local leftgroupbox8 = tab3:AddLeftGroupbox("\xe6\xa9\x9f\xe8\x83\xbd")
+    local rightgroupbox9 = tab3:AddRightGroupbox("\xe8\xaa\xbf\xe6\x95\xb4")
+    local leftgroupbox10 = tab4:AddLeftGroupbox("\xe3\x82\xa2\xe3\x83\xb3\xe3\x83\x81\xe3\x82\xad\xe3\x83\x83\xe3\x82\xaf\xe8\xa8\xad\xe5\xae\x9a")
+    local leftgroupbox11 = tab5:AddLeftGroupbox("\xe5\xaf\xbe\xe8\xb1\xa1\xe3\x83\x97\xe3\x83\xad\xe3\x83\x83\xe3\x83\x88")
+    local rightgroupbox12 = tab5:AddRightGroupbox("\xe5\xae\x9f\xe8\xa1\x8c")
+    local leftgroupbox13 = tab6:AddLeftGroupbox("BLITZ ESP \xe8\xa8\xad\xe5\xae\x9a")
+    local leftgroupbox14 = tab7:AddLeftGroupbox("\xe8\xa1\xa8\xe7\xa4\xba\xe8\xa8\xad\xe5\xae\x9a")
+    local instScreenGui106 = Instance.new("ScreenGui")
+    instScreenGui106.Name = "PVPHubFloatingButtons"
+    instScreenGui106.ResetOnSpawn = false
+    instScreenGui106.IgnoreGuiInset = true
+    instScreenGui106.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
+    instScreenGui106.DisplayOrder = 100
+    instScreenGui106.Parent = CoreGui
+    local res107 = Color3.fromRGB(150, 70, 255)
+    local res108 = Color3.fromRGB(0, 200, 255)
+    local res109 = Color3.fromRGB(0, 0, 0)
+    local instTextButton110 = Instance.new("TextButton")
+    instTextButton110.Name = "Float_PalletSpawn"
+    local res111 = UDim2.new(0, 58, 0, 58)
+    instTextButton110.Size = res111
+    local res112 = Vector2.new(0.5, 0.5)
+    instTextButton110.AnchorPoint = res112
+    instTextButton110.Position = UDim2.new(1, -260, 1, -70)
+    instTextButton110.BackgroundColor3 = res109
+    instTextButton110.BackgroundTransparency = 0
+    instTextButton110.BorderSizePixel = 0
+    instTextButton110.Text = "\xe3\x83\x91\xe3\x83\xac\xe3\x83\x83\xe3\x83\x88\n\xe7\x94\x9f\xe6\x88\x90"
+    local res114 = Color3.fromRGB(255, 255, 255)
+    instTextButton110.TextColor3 = res114
+    instTextButton110.TextSize = 9
+    instTextButton110.Font = Enum.Font.GothamBold
+    instTextButton110.TextWrapped = true
+    instTextButton110.TextStrokeTransparency = 0.3
+    instTextButton110.AutoButtonColor = false
+    instTextButton110.Active = true
+    instTextButton110.Visible = false
+    instTextButton110.ZIndex = 100
+    instTextButton110.Parent = instScreenGui106
+    local instUICorner115 = Instance.new("UICorner")
+    local res116 = UDim.new(1, 0)
+    instUICorner115.CornerRadius = res116
+    instUICorner115.Parent = instTextButton110
+    local instUIStroke117 = Instance.new("UIStroke")
+    instUIStroke117.Name = "Border"
+    instUIStroke117.Color = res107
+    instUIStroke117.Thickness = 2.5
+    instUIStroke117.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+    instUIStroke117.Parent = instTextButton110
+    instTextButton110.MouseButton1Click:Connect(function()
+        task.spawn(function(...)
+            local waitres123 = RunService.Heartbeat:Wait()
+            task.wait(0.017406666666666668)
+            local cFrame193 = currentCamera12.CFrame
+            local res194, res195, res196 = cFrame193:ToOrientation()
+            local v199 = child48.InvokeServer(child48, "PalletLightBrown", CFrame.new(0, 0, 0.6600000262260437), vector.zero) 
+        end) 
+    end)
+    local instTextButton124 = Instance.new("TextButton")
+    instTextButton124.Name = "Float_PalletLock"
+    instTextButton124.Size = UDim2.new(0, 58, 0, 58)
+    instTextButton124.AnchorPoint = Vector2.new(0.5, 0.5)
+    instTextButton124.Position = UDim2.new(1, -324, 1, -70)
+    instTextButton124.BackgroundColor3 = res109
+    instTextButton124.BackgroundTransparency = 0
+    instTextButton124.BorderSizePixel = 0
+    instTextButton124.Text = "\xe3\x83\x91\xe3\x83\xac\xe3\x83\x83\xe3\x83\x88\n\xe3\x83\xad\xe3\x83\x83\xe3\x82\xaf:OFF"
+    local res128 = Color3.fromRGB(255, 255, 255)
+    instTextButton124.TextColor3 = res128
+    instTextButton124.TextSize = 9
+    instTextButton124.Font = Enum.Font.GothamBold
+    instTextButton124.TextWrapped = true
+    instTextButton124.TextStrokeTransparency = 0.3
+    instTextButton124.AutoButtonColor = false
+    instTextButton124.Active = true
+    instTextButton124.Visible = false
+    instTextButton124.ZIndex = 100
+    instTextButton124.Parent = instScreenGui106
+    local instUICorner129 = Instance.new("UICorner")
+    local res130 = UDim.new(1, 0)
+    instUICorner129.CornerRadius = res130
+    instUICorner129.Parent = instTextButton124
+    local instUIStroke131 = Instance.new("UIStroke")
+    instUIStroke131.Name = "Border"
+    instUIStroke131.Color = res107
+    instUIStroke131.Thickness = 2.5
+    instUIStroke131.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+    instUIStroke131.Parent = instTextButton124
+    instTextButton124.MouseButton1Click:Connect(function()
+        RunService.Heartbeat:Connect(function() end)
+        flag1 = true 
+    end)
+    local instTextButton146 = Instance.new("TextButton")
+    instTextButton146.Name = "Float_Lock"
+    instTextButton146.Size = UDim2.new(0, 58, 0, 58)
+    instTextButton146.AnchorPoint = Vector2.new(0.5, 0.5)
+    instTextButton146.Position = UDim2.new(1, -260, 1, -134)
+    instTextButton146.BackgroundColor3 = res109
+    instTextButton146.BackgroundTransparency = 0
+    instTextButton146.BorderSizePixel = 0
+    instTextButton146.Text = "\xe4\xbd\x8d\xe7\xbd\xae\xe5\x9b\xba\xe5\xae\x9a\nOFF"
+    local res150 = Color3.fromRGB(255, 255, 255)
+    instTextButton146.TextColor3 = res150
+    instTextButton146.TextSize = 9
+    instTextButton146.Font = Enum.Font.GothamBold
+    instTextButton146.TextWrapped = true
+    instTextButton146.TextStrokeTransparency = 0.3
+    instTextButton146.AutoButtonColor = false
+    instTextButton146.Active = true
+    instTextButton146.Visible = false
+    instTextButton146.ZIndex = 100
+    instTextButton146.Parent = instScreenGui106
+    local instUICorner151 = Instance.new("UICorner")
+    local res152 = UDim.new(1, 0)
+    instUICorner151.CornerRadius = res152
+    instUICorner151.Parent = instTextButton146
+    local instUIStroke153 = Instance.new("UIStroke")
+    instUIStroke153.Name = "Border"
+    instUIStroke153.Color = res107
+    instUIStroke153.Thickness = 2.5
+    instUIStroke153.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+    instUIStroke153.Parent = instTextButton146
+    instTextButton146.MouseButton1Click:Connect(function()
+        local getChildren161 = game.Players.LocalPlayer.Character.HumanoidRootPart:GetChildren()
+        local setNetworkOwner162 = game.Players.LocalPlayer.Character.HumanoidRootPart:SetNetworkOwner(localPlayer11)
+        game.Players.LocalPlayer.Character.Humanoid.PlatformStand = true
+        local instBodyPosition164 = Instance.new("BodyPosition")
+        instBodyPosition164.Name = "LockBodyPosition"
+        instBodyPosition164.MaxForce = Vector3.new(100000, 100000, 100000)
+        instBodyPosition164.Position = Vector3.new(100, 3.299999952316284, 100)
+        instBodyPosition164.P = 8000
+        instBodyPosition164.D = 800
+        instBodyPosition164.Parent = game.Players.LocalPlayer.Character.HumanoidRootPart
+        local instBodyGyro166 = Instance.new("BodyGyro")
+        instBodyGyro166.Name = "LockBodyGyro"
+        instBodyGyro166.MaxTorque = Vector3.new(100000, 100000, 100000)
+        instBodyGyro166.P = 10000
+        instBodyGyro166.D = 500
+        instBodyGyro166.CFrame = CFrame.new(100, 3.3, 100)
+        instBodyGyro166.Parent = game.Players.LocalPlayer.Character.HumanoidRootPart
+        RunService.Heartbeat:Connect(function() end)
+        flag2 = true 
+    end)
+    local toggle15 = leftgroupbox8:AddToggle("Lock", {
+        Text = "\xe4\xbd\x8d\xe7\xbd\xae\xe5\x9b\xba\xe5\xae\x9a [C]",
+        Default = false,
+        Callback = function(state)
+            flag2 = state
+            if state then
+                instTextButton146.Text = "\xe4\xbd\x8d\xe7\xbd\xae\xe5\x9b\xba\xe5\xae\x9a\nON"
+                local res172 = TweenInfo.new(0.25, Enum.EasingStyle.Quad, Enum.EasingDirection.Out)
+                local tween173 = TweenService:Create(instUIStroke153, res172, { Color = res108 })
+                tween173:Play()
+                local completed175 = tween173.Completed
+                completed175:Connect(function() end)
+            else
+                conn169:Disconnect()
+                instBodyPosition164:Destroy()
+                instBodyGyro166:Destroy()
+                game.Players.LocalPlayer.Character.Humanoid.PlatformStand = false
+            end 
+        end
+    })
+    local toggle16 = leftgroupbox8:AddToggle("SilentAim", {
+        Text = "\xe3\x82\xb5\xe3\x82\xa4\xe3\x83\xac\xe3\x83\xb3\xe3\x83\x88\xe3\x82\xa8\xe3\x82\xa4\xe3\x83\xa0",
+        Default = false,
+        Callback = function(state)
+            flag3 = state
+            if state then
+                instFrame23.Visible = true
+            else
+                instFrame23.Visible = false
+            end 
+        end
+    })
+    local button17 = leftgroupbox8:AddButton({
+        Text = "\xe3\x83\x91\xe3\x83\xac\xe3\x83\x83\xe3\x83\x88\xe7\x94\x9f\xe6\x88\x90 [Z]",
+        Func = function()
+            task.spawn(function(...)
+                local waitres186 = RunService.Heartbeat:Wait()
+                task.wait(0.017776666666666666)
+                local cFrame201 = currentCamera12.CFrame
+                local res202, res203, res204 = cFrame201:ToOrientation()
+                local v207 = child48.InvokeServer(child48, "PalletLightBrown", CFrame.new(0, 0, 0.6600000262260437), vector.zero) 
+            end) 
+        end
+    })
+    local toggle18 = leftgroupbox8:AddToggle("PalletLock", {
+        Text = "\xe3\x83\x91\xe3\x83\xac\xe3\x83\x83\xe3\x83\x88\xe3\x83\xad\xe3\x83\x83\xe3\x82\xaf [X]",
+        Default = false,
+        Callback = function(state)
+            flag1 = state
+            local conn214
+            if state then
+                conn144:Disconnect()
+                conn214 = RunService.Heartbeat:Connect(function() end)
+                instTextButton124.Text = "\xe3\x83\x91\xe3\x83\xac\xe3\x83\x83\xe3\x83\x88\n\xe3\x83\xad\xe3\x83\x83\xe3\x82\xaf:ON"
+                local res216 = TweenInfo.new(0.25, Enum.EasingStyle.Quad, Enum.EasingDirection.Out)
+                local tween217 = TweenService:Create(instUIStroke131, res216, { Color = res108 })
+                tween217:Play()
+                local completed219 = tween217.Completed
+                completed219:Connect(function() end)
+            else
+                conn214:Disconnect()
+                game.Players.LocalPlayer.Character.HumanoidRootPart.Velocity = vector.zero
+                game.Players.LocalPlayer.Character.HumanoidRootPart.AssemblyLinearVelocity = vector.zero
+            end 
+        end
+    })
+    local cb224 = function(state) flag4 = state end
+    local toggle19 = leftgroupbox8:AddToggle("LineExtend", {
+        Text = "\xe3\x83\xa9\xe3\x82\xa4\xe3\x83\xb3\xe5\xbb\xb6\xe9\x95\xb7",
+        Default = false,
+        Callback = cb224
+    })
+    local toggle20 = leftgroupbox8:AddToggle("MasslessPallet", {
+        Text = "\xe3\x83\x91\xe3\x83\xac\xe3\x83\x83\xe3\x83\x88 Massless",
+        Default = false,
+        Callback = function(state)
+            flag5 = state
+            if state then
+                Library:Notify({
+                    Title = "Massless Grab",
+                    Content = "\xe3\x83\x91\xe3\x83\xac\xe3\x83\x83\xe3\x83\x88\xe9\x99\x90\xe5\xae\x9a Massless: \xe6\x9c\x89\xe5\x8a\xb9",
+                    Duration = 2
+                })
+            else
+                Library:Notify({
+                    Title = "Massless Grab",
+                    Content = "\xe3\x83\x91\xe3\x83\xac\xe3\x83\x83\xe3\x83\x88\xe9\x99\x90\xe5\xae\x9a Massless: \xe7\x84\xa1\xe5\x8a\xb9",
+                    Duration = 2
+                })
+            end 
+        end
+    })
+    local toggle21 = leftgroupbox8:AddToggle("AntiLagToggle", {
+        Text = "\xe3\x81\x82\xe3\x82\x93\xe2\x99\xa1\xe3\x83\x81\xe3\x83\xa9\xe3\x82\xb0///",
+        Default = false,
+        Callback = function(state) flag6 = state end
+    })
+    local toggle22 = leftgroupbox8:AddToggle("FreeGamepass", {
+        Text = "Free Gamepass",
+        Default = false,
+        Callback = function(state)
+            flag7 = state
+            if state then
+                local origFn241 = hookfunction(function() end, newcclosure(function(...)
+                    local userOwnsGamePass239 = MarketplaceService.UserOwnsGamePassAsync(arg1, arg2, arg3) 
+                end))
+                local origFn243 = hookfunction(function() end, newcclosure(function(...) end))
+                local renv244 = getrenv()
+                task.spawn(function(...) local character246 = localPlayer11.Character end)
+                Library:Notify({
+                    Title = "Free Gamepass",
+                    Content = "\xe6\x9c\x89\xe5\x8a\xb9\xe5\x8c\x96",
+                    Duration = 2
+                })
+            else
+                Library:Notify({
+                    Title = "Free Gamepass",
+                    Content = "\xe7\x84\xa1\xe5\x8a\xb9\xe5\x8c\x96",
+                    Duration = 2
+                })
+            end 
+        end
+    })
+    local cb247 = function(value)
+        instFrame23.Position = UDim2.fromOffset(960, 540)
+        instFrame23.Size = UDim2.fromOffset(200, 200) 
+    end
+    local slider23 = rightgroupbox9:AddSlider("CircleRadius", {
+        Text = "\xe3\x82\xb5\xe3\x83\xbc\xe3\x82\xaf\xe3\x83\xab\xe3\x82\xb5\xe3\x82\xa4\xe3\x82\xba",
+        Default = 100,
+        Max = 400,
+        Min = 20,
+        Rounding = 0,
+        Callback = cb247
+    })
+    local slider24 = rightgroupbox9:AddSlider("Fov", {
+        Text = "\xe3\x82\xab\xe3\x83\xa1\xe3\x83\xa9FOV",
+        Default = 70,
+        Max = 120,
+        Min = 10,
+        Rounding = 0,
+        Callback = function(value) currentCamera12.FieldOfView = 70 end
+    })
+    local slider25 = rightgroupbox9:AddSlider("LineAmount", {
+        Text = "\xe3\x83\xa9\xe3\x82\xa4\xe3\x83\xb3\xe5\xbb\xb6\xe9\x95\xb7\xe9\x87\x8f",
+        Default = 3,
+        Max = 50,
+        Min = 1,
+        Rounding = 0,
+        Callback = function(value) val1 = value end
+    })
+    local dropdown26 = leftgroupbox10:AddDropdown("AntiKickToolSelect", {
+        Text = "\xe4\xbd\xbf\xe7\x94\xa8\xe3\x83\x84\xe3\x83\xbc\xe3\x83\xab",
+        Default = "ToolPickaxe",
+        Values = {
+            "ToolPickaxe",
+            "\xe5\x88\x801",
+            "\xe5\x88\x802",
+            "ToolCleaver",
+            "ToolCleaver2",
+            "ToolPencil",
+            "NinjaKunai",
+            "ToolDiggingForkRusty"
+        },
+        Callback = function(option) val2 = option end
+    })
+    local cb266 = function(state)
+        flag8 = state
+        if state then
+            local child267 = ReplicatedStorage:WaitForChild("GrabEvents")
+        else
+            Library:Notify({
+                Title = "\xe3\x82\xa2\xe3\x83\xb3\xe3\x83\x81\xe3\x82\xad\xe3\x83\x83\xe3\x82\xaf",
+                Content = "\xe7\x84\xa1\xe5\x8a\xb9\xe5\x8c\x96",
+                Duration = 2
+            })
+        end 
+    end
+    local toggle27 = leftgroupbox10:AddToggle("AntiKickToggle", {
+        Text = "\xe3\x82\xa2\xe3\x83\xb3\xe3\x83\x81\xe3\x82\xad\xe3\x83\x83\xe3\x82\xaf\xef\xbc\x88\xe8\x87\xaa\xe5\x88\x86\xef\xbc\x89",
+        Default = false,
+        Callback = cb266
+    })
+    local dropdown28 = leftgroupbox11:AddDropdown("PlotSelect", {
+        Text = "\xe5\xa3\x8a\xe3\x81\x99\xe3\x83\x97\xe3\x83\xad\xe3\x83\x83\xe3\x83\x88\xe3\x82\x92\xe9\x81\xb8\xe6\x8a\x9e",
+        Default = {},
+        Values = {
+            "1: \xe7\xb7\x91\xe3\x81\xae\xe5\xae\xb6",
+            "2: \xe3\x82\xaa\xe3\x83\xac\xe3\x82\xaa\xe3\x83\xac\xe8\xa9\x90\xe6\xac\xba\xe3\x81\xae\xe5\xae\xb6",
+            "3: \xe3\x81\xbe\xe3\x81\x98\xef\xbc\x81\xe3\x81\xae\xe5\xae\xb6",
+            "4: \xe9\x9d\x92\xe8\x89\xb2\xe3\x81\xae\xe5\xae\xb6\xe3\x81\xa0\xe3\x81\xaaw",
+            "5: \xe5\x9c\x9f\xe6\x98\x9f\xe3\x82\xb0\xe3\x83\xab\xe3\x83\xbc\xe3\x83\x97\xe3\x81\xae\xe5\xae\xb6"
+        },
+        Multi = true,
+        Callback = function(option)
+        -- [VDEOBF_UNRECOVERED] no observable side effects (likely local upvalue write inside VM; not recoverable)
+    end
+    })
+    local cb271 = function()
+        Library:Notify({
+            Title = "\xe3\x83\x97\xe3\x83\xad\xe3\x83\x83\xe3\x83\x88\xe3\x83\x96\xe3\x83\xac\xe3\x82\xa4\xe3\x82\xaf",
+            Content = "1 \xe4\xbb\xb6\xe3\x81\xae\xe3\x83\x97\xe3\x83\xad\xe3\x83\x83\xe3\x83\x88\xe3\x82\x92\xe7\xa0\xb4\xe5\xa3\x8a\xe4\xb8\xad...",
+            Duration = 3
+        }) 
+    end
+    local button29 = rightgroupbox12:AddButton({
+        Text = "\xf0\x9f\x94\xa8 \xe3\x82\x81\xe3\x81\xa1\xe3\x82\x83\xe3\x81\x8f\xe3\x81\xa1\xe3\x82\x83\xe3\x81\xab\xe3\x81\x97\xe3\x81\xa1\xe3\x82\x83\xe3\x81\x88///\xe2\x99\xa1",
+        Func = cb271
+    })
+    local toggle30 = leftgroupbox13:AddToggle("BlitzEsp", {
+        Text = "BLITZ ESP",
+        Default = false,
+        Callback = function(state)
+            flag9 = state
+            local conn282
+            if state then
+                local getPlayers280 = Players:GetPlayers()
+                conn282 = Players.PlayerAdded:Connect(function() end)
+            else
+                local getPlayers284 = Players:GetPlayers()
+                conn282:Disconnect()
+            end 
+        end
+    })
+    local label31 = leftgroupbox13:AddLabel("\xe9\xa0\xad\xe4\xb8\x8a\xe3\x81\xab\xe3\x82\xa2\xe3\x83\x90\xe3\x82\xbf\xe3\x83\xbc\xe7\x94\xbb\xe5\x83\x8f\xe3\x81\xa8\xe5\x90\x8d\xe5\x89\x8d\xe3\x82\x92\xe8\xa1\xa8\xe7\xa4\xba\xe3\x81\x97\xe3\x81\xbe\xe3\x81\x99")
+    local toggle32 = leftgroupbox14:AddToggle("ShowFloatingButtons", {
+        Text = "\xe7\x94\xbb\xe9\x9d\xa2\xe4\xb8\x8a\xe3\x81\xab\xe3\x83\x9c\xe3\x82\xbf\xe3\x83\xb3\xe3\x82\x92\xe8\xbf\xbd\xe5\x8a\xa0",
+        Default = false,
+        Callback = function(state)
+            flag10 = state
+            flag11 = state
+            if state then
+                instTextButton110.Visible = true
+                instTextButton124.Visible = true
+                instTextButton146.Visible = true
+            else
+                instTextButton110.Visible = false
+                instTextButton124.Visible = false
+                instTextButton146.Visible = false
+            end 
+        end
+    })
+    local cb292 = function(input, gameProcessedEvent)
+        local getFocusedTextBox293 = UserInputService:GetFocusedTextBox() 
+    end
+    UserInputService.InputBegan:Connect(cb292)
+    local cb296 = function() end
+    RunService.Heartbeat:Connect(cb296)
+    RunService.Heartbeat:Connect(function() end)
+    ThemeManager:SetLibrary(Library)
+    SaveManager:SetLibrary(Library)
+    SaveManager:IgnoreThemeSettings()
+    SaveManager:SetIgnoreIndexes({})
+    ThemeManager:SetFolder("PVPHubV1_85")
+    SaveManager:SetFolder("PVPHubV1_85")
+    ThemeManager:ApplyToTab(tab7)
+    SaveManager:BuildConfigSection(tab7)
+    SaveManager:LoadAutoloadConfig()
+    Library:Notify({
+        Title = "PVP HUB V1.85",
+        Content = "\xe3\x83\xad\xe3\x83\xbc\xe3\x83\x89\xe5\xae\x8c\xe4\xba\x86\xef\xbc\x81",
+        Duration = 4
+    })
+elseif placeId1 == 3385210191 then
+    local localPlayer12 = Players.LocalPlayer
+    local currentCamera13 = Workspace.CurrentCamera
+    local child14 = ReplicatedStorage:WaitForChild("GrabEvents")
+    local isf15 = isfile("PVP HUB V1.85.png")
+    local httpGet16 = game:HttpGet("https://img.icons8.com/?size=160&id=rxwxzMUMsLz6&format=png")
+    local isf17 = isfile("PVP HUB Hammer.png")
+    local httpGet18 = game:HttpGet("https://cdn.creazilla.com/icons/3204912/hammer-icon-md.png")
+    local isf19 = isfile("PVP HUB Blitz.png")
+    local httpGet20 = game:HttpGet("https://cdn.creazilla.com/icons/3256423/eye-icon-md.png")
+    local silentAimCircleGui23 = CoreGui.SilentAimCircleGui
+    silentAimCircleGui23:Destroy()
+    local instScreenGui25 = Instance.new("ScreenGui")
+    instScreenGui25.Name = "SilentAimCircleGui"
+    instScreenGui25.ResetOnSpawn = false
+    instScreenGui25.IgnoreGuiInset = true
+    instScreenGui25.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
+    instScreenGui25.Parent = CoreGui
+    local instFrame26 = Instance.new("Frame")
+    instFrame26.Name = "FOVCircle"
+    local res27 = Vector2.new(0.5, 0.5)
+    instFrame26.AnchorPoint = res27
+    instFrame26.BackgroundTransparency = 0.85
+    local res28 = Color3.fromRGB(255, 255, 255)
+    instFrame26.BackgroundColor3 = res28
+    instFrame26.BorderSizePixel = 0
+    instFrame26.Visible = false
+    instFrame26.Parent = instScreenGui25
+    instFrame26.Position = UDim2.fromOffset(960, 540)
+    instFrame26.Size = UDim2.fromOffset(200, 200)
+    local getPropertyChangedSignal32 = currentCamera13:GetPropertyChangedSignal("ViewportSize")
+    currentCamera13:GetPropertyChangedSignal("ViewportSize"):Connect(function()
+        instFrame26.Position = UDim2.fromOffset(960, 540)
+        instFrame26.Size = UDim2.fromOffset(200, 200) 
+    end)
+    local instUICorner41 = Instance.new("UICorner")
+    instUICorner41.CornerRadius = UDim.new(1, 0)
+    instUICorner41.Parent = instFrame26
+    local instUIStroke43 = Instance.new("UIStroke")
+    instUIStroke43.Color = Color3.fromRGB(0, 255, 255)
+    instUIStroke43.Thickness = 1.5
+    instUIStroke43.Parent = instFrame26
+    local oldMeta46 = hookmetamethod(game, "__namecall", newcclosure(function(self, ...) end))
+    RunService.RenderStepped:Connect(function() end)
+    local child50 = ReplicatedStorage:WaitForChild("MenuToys")
+    local child51 = child50:WaitForChild("SpawnToyRemoteFunction")
+    local instPart52 = Instance.new("Part")
+    instPart52.Name = "NeonTargetIndicator"
+    instPart52.Shape = Enum.PartType.Ball
+    instPart52.Size = Vector3.new(1.5, 1.5, 1.5)
+    instPart52.Material = Enum.Material.Neon
+    instPart52.Color = Color3.fromRGB(255, 0, 0)
+    instPart52.CanCollide = false
+    instPart52.Anchored = true
+    instPart52.Parent = Workspace
+    RunService.RenderStepped:Connect(function() end)
+    task.spawn(function(...)
+        while true do
+            task.wait() 
+        end 
+    end)
+    local cb62 = function() end
+    RunService.Heartbeat:Connect(cb62)
+    task.spawn(function(...)
+        task.wait()
+        while true do
+            task.wait() 
+        end
+        while true do
+            local character_1 = localPlayer12.Character 
+        end 
+    end)
+    localPlayer12.CharacterAdded:Connect(function() end)
+    local instScreenGui66 = Instance.new("ScreenGui")
+    instScreenGui66.Name = "PVPHubHolder"
+    instScreenGui66.ResetOnSpawn = false
+    instScreenGui66.IgnoreGuiInset = true
+    instScreenGui66.Parent = CoreGui
+    local instImageButton67 = Instance.new("ImageButton")
+    instImageButton67.Size = UDim2.new(0, 45, 0, 45)
+    local res69 = UDim2.new(1, -70, 1, -259)
+    instImageButton67.Position = res69
+    instImageButton67.Image = "rbxassetid://97166444"
+    instImageButton67.BackgroundTransparency = 1
+    instImageButton67.ImageTransparency = 0.2
+    local res70 = Color3.fromRGB(142, 142, 142)
+    instImageButton67.ImageColor3 = res70
+    instImageButton67.Visible = false
+    instImageButton67.Parent = instScreenGui66
+    local instImageButton71 = Instance.new("ImageButton")
+    instImageButton71.Size = UDim2.new(0, 45, 0, 45)
+    instImageButton71.Position = UDim2.new(1, -70, 1, -211)
+    instImageButton71.Image = "rbxassetid://97166444"
+    instImageButton71.BackgroundTransparency = 1
+    instImageButton71.ImageTransparency = 0.2
+    instImageButton71.ImageColor3 = Color3.fromRGB(142, 142, 142)
+    instImageButton71.Visible = false
+    instImageButton71.Parent = instScreenGui66
+    local cb77 = function() end
+    Workspace.ChildAdded:Connect(cb77)
+    local cb80 = function() end
+    Workspace.ChildRemoved:Connect(cb80)
+    local cb83 = function(input, gameProcessedEvent) end
+    instImageButton67.InputBegan:Connect(cb83)
+    local cb86 = function(input, gameProcessedEvent) end
+    instImageButton67.InputEnded:Connect(cb86)
+    local cb89 = function(input, gameProcessedEvent) end
+    instImageButton71.InputBegan:Connect(cb89)
+    local cb92 = function(input, gameProcessedEvent) end
+    instImageButton71.InputEnded:Connect(cb92)
+    local cb95 = function(input, gameProcessedEvent) end
+    UserInputService.InputChanged:Connect(cb95)
+    Workspace.ChildAdded:Connect(function() end)
+    local Library = loadstring(game:HttpGet("https://raw.githubusercontent.com/deividcomsono/Obsidian/main/Library.lua"))()
+    local ThemeManager = loadstring(game:HttpGet("https://raw.githubusercontent.com/deividcomsono/Obsidian/main/addons/ThemeManager.lua"))()
+    local SaveManager = loadstring(game:HttpGet("https://raw.githubusercontent.com/deividcomsono/Obsidian/main/addons/SaveManager.lua"))()
+    local window1 = Library:CreateWindow({
+        Title = "PVP HUB V1.85",
+        Footer = "PVP HUB V1.85",
+        Icon = "rbxassetid://6031068426",
+        NotifySide = "Right",
+        ShowCustomCursor = true
+    })
+    local res102 = Color3.fromRGB(220, 30, 30)
+    local res103 = Color3.fromRGB(140, 20, 20)
+    local res104 = Color3.fromRGB(255, 90, 90)
+    local res105 = Color3.fromRGB(18, 18, 20)
+    local res107 = Color3.fromRGB(240, 240, 240)
+    local res108 = Color3.fromRGB(160, 160, 160)
+    local settheme2 = Library.ThemeManager:SetTheme({
+        Name = "RedTheme",
+        Text = res107,
+        Accent = res102,
+        AccentDark = res103,
+        AccentLight = res104,
+        Background = res105,
+        Outline = Color3.fromRGB(120, 30, 30),
+        TextDark = res108
+    })
+    local tab3 = window1:AddTab("\xe3\x83\xa1\xe3\x82\xa4\xe3\x83\xb3", "rbxassetid://6031068426")
+    local tab4 = window1:AddTab("\xe3\x82\xa2\xe3\x83\xb3\xe3\x83\x81\xe3\x82\xad\xe3\x83\x83\xe3\x82\xaf", "rbxassetid://6031075931")
+    local tab5 = window1:AddTab("\xe3\x83\x97\xe3\x83\xad\xe3\x83\x83\xe3\x83\x88\xe3\x83\x96\xe3\x83\xac\xe3\x82\xa4\xe3\x82\xaf", "rbxassetid://6031068426")
+    local tab6 = window1:AddTab("BLITZ ESP", "rbxassetid://6031068426")
+    local tab7 = window1:AddTab("\xe8\xa8\xad\xe5\xae\x9a", "rbxassetid://6031091004")
+    local leftgroupbox8 = tab3:AddLeftGroupbox("\xe6\xa9\x9f\xe8\x83\xbd")
+    local rightgroupbox9 = tab3:AddRightGroupbox("\xe8\xaa\xbf\xe6\x95\xb4")
+    local leftgroupbox10 = tab4:AddLeftGroupbox("\xe3\x82\xa2\xe3\x83\xb3\xe3\x83\x81\xe3\x82\xad\xe3\x83\x83\xe3\x82\xaf\xe8\xa8\xad\xe5\xae\x9a")
+    local leftgroupbox11 = tab5:AddLeftGroupbox("\xe5\xaf\xbe\xe8\xb1\xa1\xe3\x83\x97\xe3\x83\xad\xe3\x83\x83\xe3\x83\x88")
+    local rightgroupbox12 = tab5:AddRightGroupbox("\xe5\xae\x9f\xe8\xa1\x8c")
+    local leftgroupbox13 = tab6:AddLeftGroupbox("BLITZ ESP \xe8\xa8\xad\xe5\xae\x9a")
+    local leftgroupbox14 = tab7:AddLeftGroupbox("\xe8\xa1\xa8\xe7\xa4\xba\xe8\xa8\xad\xe5\xae\x9a")
+    local instScreenGui109 = Instance.new("ScreenGui")
+    instScreenGui109.Name = "PVPHubFloatingButtons"
+    instScreenGui109.ResetOnSpawn = false
+    instScreenGui109.IgnoreGuiInset = true
+    instScreenGui109.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
+    instScreenGui109.DisplayOrder = 100
+    instScreenGui109.Parent = CoreGui
+    local res110 = Color3.fromRGB(150, 70, 255)
+    local res111 = Color3.fromRGB(0, 200, 255)
+    local res112 = Color3.fromRGB(0, 0, 0)
+    local instTextButton113 = Instance.new("TextButton")
+    instTextButton113.Name = "Float_PalletSpawn"
+    local res114 = UDim2.new(0, 58, 0, 58)
+    instTextButton113.Size = res114
+    instTextButton113.AnchorPoint = Vector2.new(0.5, 0.5)
+    local res116 = UDim2.new(1, -260, 1, -70)
+    instTextButton113.Position = res116
+    instTextButton113.BackgroundColor3 = res112
+    instTextButton113.BackgroundTransparency = 0
+    instTextButton113.BorderSizePixel = 0
+    instTextButton113.Text = "\xe3\x83\x91\xe3\x83\xac\xe3\x83\x83\xe3\x83\x88\n\xe7\x94\x9f\xe6\x88\x90"
+    instTextButton113.TextColor3 = Color3.fromRGB(255, 255, 255)
+    instTextButton113.TextSize = 9
+    instTextButton113.Font = Enum.Font.GothamBold
+    instTextButton113.TextWrapped = true
+    instTextButton113.TextStrokeTransparency = 0.3
+    instTextButton113.AutoButtonColor = false
+    instTextButton113.Active = true
+    instTextButton113.Visible = false
+    instTextButton113.ZIndex = 100
+    instTextButton113.Parent = instScreenGui109
+    local instUICorner118 = Instance.new("UICorner")
+    instUICorner118.CornerRadius = UDim.new(1, 0)
+    instUICorner118.Parent = instTextButton113
+    local instUIStroke120 = Instance.new("UIStroke")
+    instUIStroke120.Name = "Border"
+    instUIStroke120.Color = res110
+    instUIStroke120.Thickness = 2.5
+    instUIStroke120.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+    instUIStroke120.Parent = instTextButton113
+    instTextButton113.MouseButton1Click:Connect(function()
+        task.spawn(function(...)
+            local waitres126 = RunService.Heartbeat:Wait()
+            task.wait(0.018146666666666665)
+            local cFrame202 = currentCamera13.CFrame
+            local res203, res204, res205 = cFrame202:ToOrientation()
+            local v208 = child51.InvokeServer(child51, "PalletLightBrown", CFrame.new(0, 0, 0.6600000262260437), vector.zero) 
+        end) 
+    end)
+    local instTextButton127 = Instance.new("TextButton")
+    instTextButton127.Name = "Float_PalletLock"
+    local res128 = UDim2.new(0, 58, 0, 58)
+    instTextButton127.Size = res128
+    instTextButton127.AnchorPoint = Vector2.new(0.5, 0.5)
+    local res130 = UDim2.new(1, -324, 1, -70)
+    instTextButton127.Position = res130
+    instTextButton127.BackgroundColor3 = res112
+    instTextButton127.BackgroundTransparency = 0
+    instTextButton127.BorderSizePixel = 0
+    instTextButton127.Text = "\xe3\x83\x91\xe3\x83\xac\xe3\x83\x83\xe3\x83\x88\n\xe3\x83\xad\xe3\x83\x83\xe3\x82\xaf:OFF"
+    instTextButton127.TextColor3 = Color3.fromRGB(255, 255, 255)
+    instTextButton127.TextSize = 9
+    instTextButton127.Font = Enum.Font.GothamBold
+    instTextButton127.TextWrapped = true
+    instTextButton127.TextStrokeTransparency = 0.3
+    instTextButton127.AutoButtonColor = false
+    instTextButton127.Active = true
+    instTextButton127.Visible = false
+    instTextButton127.ZIndex = 100
+    instTextButton127.Parent = instScreenGui109
+    local instUICorner132 = Instance.new("UICorner")
+    instUICorner132.CornerRadius = UDim.new(1, 0)
+    instUICorner132.Parent = instTextButton127
+    local instUIStroke134 = Instance.new("UIStroke")
+    instUIStroke134.Name = "Border"
+    instUIStroke134.Color = res110
+    instUIStroke134.Thickness = 2.5
+    instUIStroke134.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+    instUIStroke134.Parent = instTextButton127
+    instTextButton127.MouseButton1Click:Connect(function()
+        RunService.Heartbeat:Connect(function() end)
+        flag12 = true 
+    end)
+    local instTextButton149 = Instance.new("TextButton")
+    instTextButton149.Name = "Float_Lock"
+    local res150 = UDim2.new(0, 58, 0, 58)
+    instTextButton149.Size = res150
+    instTextButton149.AnchorPoint = Vector2.new(0.5, 0.5)
+    local res152 = UDim2.new(1, -260, 1, -134)
+    instTextButton149.Position = res152
+    instTextButton149.BackgroundColor3 = res112
+    instTextButton149.BackgroundTransparency = 0
+    instTextButton149.BorderSizePixel = 0
+    instTextButton149.Text = "\xe4\xbd\x8d\xe7\xbd\xae\xe5\x9b\xba\xe5\xae\x9a\nOFF"
+    instTextButton149.TextColor3 = Color3.fromRGB(255, 255, 255)
+    instTextButton149.TextSize = 9
+    instTextButton149.Font = Enum.Font.GothamBold
+    instTextButton149.TextWrapped = true
+    instTextButton149.TextStrokeTransparency = 0.3
+    instTextButton149.AutoButtonColor = false
+    instTextButton149.Active = true
+    instTextButton149.Visible = false
+    instTextButton149.ZIndex = 100
+    instTextButton149.Parent = instScreenGui109
+    local instUICorner154 = Instance.new("UICorner")
+    instUICorner154.CornerRadius = UDim.new(1, 0)
+    instUICorner154.Parent = instTextButton149
+    local instUIStroke156 = Instance.new("UIStroke")
+    instUIStroke156.Name = "Border"
+    instUIStroke156.Color = res110
+    instUIStroke156.Thickness = 2.5
+    instUIStroke156.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+    instUIStroke156.Parent = instTextButton149
+    instTextButton149.MouseButton1Click:Connect(function()
+        local getChildren164 = child301:GetChildren()
+        local setNetworkOwner165 = child301:SetNetworkOwner(localPlayer12)
+        game.Players.LocalPlayer.Character.Humanoid.PlatformStand = true
+        local instBodyPosition167 = Instance.new("BodyPosition")
+        instBodyPosition167.Name = "LockBodyPosition"
+        instBodyPosition167.MaxForce = Vector3.new(100000, 100000, 100000)
+        instBodyPosition167.Position = Vector3.new(100, 3.299999952316284, 100)
+        instBodyPosition167.P = 8000
+        instBodyPosition167.D = 800
+        instBodyPosition167.Parent = child301
+        local instBodyGyro169 = Instance.new("BodyGyro")
+        instBodyGyro169.Name = "LockBodyGyro"
+        instBodyGyro169.MaxTorque = Vector3.new(100000, 100000, 100000)
+        instBodyGyro169.P = 10000
+        instBodyGyro169.D = 500
+        instBodyGyro169.CFrame = CFrame.new(100, 3.3, 100)
+        instBodyGyro169.Parent = child301
+        RunService.Heartbeat:Connect(function() end)
+        flag13 = true 
+    end)
+    local toggle15 = leftgroupbox8:AddToggle("Lock", {
+        Text = "\xe4\xbd\x8d\xe7\xbd\xae\xe5\x9b\xba\xe5\xae\x9a [C]",
+        Default = false,
+        Callback = function(state)
+            flag13 = state
+            if state then
+                instTextButton149.Text = "\xe4\xbd\x8d\xe7\xbd\xae\xe5\x9b\xba\xe5\xae\x9a\nON"
+                local res175 = TweenInfo.new(0.25, Enum.EasingStyle.Quad, Enum.EasingDirection.Out)
+                local tween176 = TweenService:Create(instUIStroke156, res175, { Color = res111 })
+                tween176:Play()
+                local completed178 = tween176.Completed
+                completed178:Connect(function() end)
+            else
+                conn172:Disconnect()
+                instBodyPosition167:Destroy()
+                instBodyGyro169:Destroy()
+                game.Players.LocalPlayer.Character.Humanoid.PlatformStand = false
+            end 
+        end
+    })
+    local toggle16 = leftgroupbox8:AddToggle("SilentAim", {
+        Text = "\xe3\x82\xb5\xe3\x82\xa4\xe3\x83\xac\xe3\x83\xb3\xe3\x83\x88\xe3\x82\xa8\xe3\x82\xa4\xe3\x83\xa0",
+        Default = false,
+        Callback = function(state)
+            flag14 = state
+            if state then
+                instFrame26.Visible = true
+            else
+                instFrame26.Visible = false
+            end 
+        end
+    })
+    local button17 = leftgroupbox8:AddButton({
+        Text = "\xe3\x83\x91\xe3\x83\xac\xe3\x83\x83\xe3\x83\x88\xe7\x94\x9f\xe6\x88\x90 [Z]",
+        Func = function()
+            task.spawn(function(...)
+                local waitres189 = RunService.Heartbeat:Wait()
+                task.wait(0.018516666666666667)
+                local cFrame210 = currentCamera13.CFrame
+                local res211, res212, res213 = cFrame210:ToOrientation()
+                local v216 = child51.InvokeServer(child51, "PalletLightBrown", CFrame.new(0, 0, 0.6600000262260437), vector.zero) 
+            end) 
+        end
+    })
+    local toggle18 = leftgroupbox8:AddToggle("PalletLock", {
+        Text = "\xe3\x83\x91\xe3\x83\xac\xe3\x83\x83\xe3\x83\x88\xe3\x83\xad\xe3\x83\x83\xe3\x82\xaf [X]",
+        Default = false,
+        Callback = function(state)
+            flag12 = state
+            local conn223
+            if state then
+                conn147:Disconnect()
+                local cb224 = function() end
+                conn223 = RunService.Heartbeat:Connect(cb224)
+                instTextButton127.Text = "\xe3\x83\x91\xe3\x83\xac\xe3\x83\x83\xe3\x83\x88\n\xe3\x83\xad\xe3\x83\x83\xe3\x82\xaf:ON"
+                local res225 = TweenInfo.new(0.25, Enum.EasingStyle.Quad, Enum.EasingDirection.Out)
+                local tween226 = TweenService:Create(instUIStroke134, res225, { Color = res111 })
+                tween226:Play()
+                local completed228 = tween226.Completed
+                completed228:Connect(function() end)
+            else
+                conn223:Disconnect()
+                child301.Velocity = vector.zero
+                child301.AssemblyLinearVelocity = vector.zero
+            end 
+        end
+    })
+    local toggle19 = leftgroupbox8:AddToggle("LineExtend", {
+        Text = "\xe3\x83\xa9\xe3\x82\xa4\xe3\x83\xb3\xe5\xbb\xb6\xe9\x95\xb7",
+        Default = false,
+        Callback = function(state) flag15 = state end
+    })
+    local toggle20 = leftgroupbox8:AddToggle("MasslessPallet", {
+        Text = "\xe3\x83\x91\xe3\x83\xac\xe3\x83\x83\xe3\x83\x88 Massless",
+        Default = false,
+        Callback = function(state)
+            flag16 = state
+            if state then
+                Library:Notify({
+                    Title = "Massless Grab",
+                    Content = "\xe3\x83\x91\xe3\x83\xac\xe3\x83\x83\xe3\x83\x88\xe9\x99\x90\xe5\xae\x9a Massless: \xe6\x9c\x89\xe5\x8a\xb9",
+                    Duration = 2
+                })
+            else
+                Library:Notify({
+                    Title = "Massless Grab",
+                    Content = "\xe3\x83\x91\xe3\x83\xac\xe3\x83\x83\xe3\x83\x88\xe9\x99\x90\xe5\xae\x9a Massless: \xe7\x84\xa1\xe5\x8a\xb9",
+                    Duration = 2
+                })
+            end 
+        end
+    })
+    local toggle21 = leftgroupbox8:AddToggle("AntiLagToggle", {
+        Text = "\xe3\x81\x82\xe3\x82\x93\xe2\x99\xa1\xe3\x83\x81\xe3\x83\xa9\xe3\x82\xb0///",
+        Default = false,
+        Callback = function(state) flag17 = state end
+    })
+    local toggle22 = leftgroupbox8:AddToggle("FreeGamepass", {
+        Text = "Free Gamepass",
+        Default = false,
+        Callback = function(state)
+            flag18 = state
+            if state then
+                local cb247 = function(...)
+                    local userOwnsGamePass248 = MarketplaceService.UserOwnsGamePassAsync(arg1, arg2, arg3) 
+                end
+                local origFn250 = hookfunction(function() end, newcclosure(cb247))
+                local origFn252 = hookfunction(function() end, newcclosure(function(...) end))
+                local renv253 = getrenv()
+                task.spawn(function(...) local character255 = localPlayer12.Character end)
+                Library:Notify({
+                    Title = "Free Gamepass",
+                    Content = "\xe6\x9c\x89\xe5\x8a\xb9\xe5\x8c\x96",
+                    Duration = 2
+                })
+            else
+                Library:Notify({
+                    Title = "Free Gamepass",
+                    Content = "\xe7\x84\xa1\xe5\x8a\xb9\xe5\x8c\x96",
+                    Duration = 2
+                })
+            end 
+        end
+    })
+    local slider23 = rightgroupbox9:AddSlider("CircleRadius", {
+        Text = "\xe3\x82\xb5\xe3\x83\xbc\xe3\x82\xaf\xe3\x83\xab\xe3\x82\xb5\xe3\x82\xa4\xe3\x82\xba",
+        Default = 100,
+        Max = 400,
+        Min = 20,
+        Rounding = 0,
+        Callback = function(value)
+            instFrame26.Position = UDim2.fromOffset(960, 540)
+            instFrame26.Size = UDim2.fromOffset(200, 200) 
+        end
+    })
+    local cb266 = function(value) currentCamera13.FieldOfView = 120 end
+    local slider24 = rightgroupbox9:AddSlider("Fov", {
+        Text = "\xe3\x82\xab\xe3\x83\xa1\xe3\x83\xa9FOV",
+        Default = 120,
+        Max = 120,
+        Min = 10,
+        Rounding = 0,
+        Callback = cb266
+    })
+    local cb271 = function(value) val3 = value end
+    local slider25 = rightgroupbox9:AddSlider("LineAmount", {
+        Text = "\xe3\x83\xa9\xe3\x82\xa4\xe3\x83\xb3\xe5\xbb\xb6\xe9\x95\xb7\xe9\x87\x8f",
+        Default = 3,
+        Max = 50,
+        Min = 1,
+        Rounding = 0,
+        Callback = cb271
+    })
+    local dropdown26 = leftgroupbox10:AddDropdown("AntiKickToolSelect", {
+        Text = "\xe4\xbd\xbf\xe7\x94\xa8\xe3\x83\x84\xe3\x83\xbc\xe3\x83\xab",
+        Default = "ToolPickaxe",
+        Values = {
+            "ToolPickaxe",
+            "\xe5\x88\x801",
+            "\xe5\x88\x802",
+            "ToolCleaver",
+            "ToolCleaver2",
+            "ToolPencil",
+            "NinjaKunai",
+            "ToolDiggingForkRusty"
+        },
+        Callback = function(option) val4 = option end
+    })
+    local toggle27 = leftgroupbox10:AddToggle("AntiKickToggle", {
+        Text = "\xe3\x82\xa2\xe3\x83\xb3\xe3\x83\x81\xe3\x82\xad\xe3\x83\x83\xe3\x82\xaf\xef\xbc\x88\xe8\x87\xaa\xe5\x88\x86\xef\xbc\x89",
+        Default = false,
+        Callback = function(state)
+            flag19 = state
+            if state then
+                local child274 = ReplicatedStorage:WaitForChild("GrabEvents")
+            else
+                Library:Notify({
+                    Title = "\xe3\x82\xa2\xe3\x83\xb3\xe3\x83\x81\xe3\x82\xad\xe3\x83\x83\xe3\x82\xaf",
+                    Content = "\xe7\x84\xa1\xe5\x8a\xb9\xe5\x8c\x96",
+                    Duration = 2
+                })
+            end 
+        end
+    })
+    local dropdown28 = leftgroupbox11:AddDropdown("PlotSelect", {
+        Text = "\xe5\xa3\x8a\xe3\x81\x99\xe3\x83\x97\xe3\x83\xad\xe3\x83\x83\xe3\x83\x88\xe3\x82\x92\xe9\x81\xb8\xe6\x8a\x9e",
+        Default = {},
+        Values = {
+            "1: \xe7\xb7\x91\xe3\x81\xae\xe5\xae\xb6",
+            "2: \xe3\x82\xaa\xe3\x83\xac\xe3\x82\xaa\xe3\x83\xac\xe8\xa9\x90\xe6\xac\xba\xe3\x81\xae\xe5\xae\xb6",
+            "3: \xe3\x81\xbe\xe3\x81\x98\xef\xbc\x81\xe3\x81\xae\xe5\xae\xb6",
+            "4: \xe9\x9d\x92\xe8\x89\xb2\xe3\x81\xae\xe5\xae\xb6\xe3\x81\xa0\xe3\x81\xaaw",
+            "5: \xe5\x9c\x9f\xe6\x98\x9f\xe3\x82\xb0\xe3\x83\xab\xe3\x83\xbc\xe3\x83\x97\xe3\x81\xae\xe5\xae\xb6"
+        },
+        Multi = true,
+        Callback = function(option)
+    end
+    })
+    local button29 = rightgroupbox12:AddButton({
+        Text = "\xf0\x9f\x94\xa8 \xe3\x82\x81\xe3\x81\xa1\xe3\x82\x83\xe3\x81\x8f\xe3\x81\xa1\xe3\x82\x83\xe3\x81\xab\xe3\x81\x97\xe3\x81\xa1\xe3\x82\x83\xe3\x81\x88///\xe2\x99\xa1",
+        Func = function()
+            Library:Notify({
+                Title = "\xe3\x83\x97\xe3\x83\xad\xe3\x83\x83\xe3\x83\x88\xe3\x83\x96\xe3\x83\xac\xe3\x82\xa4\xe3\x82\xaf",
+                Content = "1 \xe4\xbb\xb6\xe3\x81\xae\xe3\x83\x97\xe3\x83\xad\xe3\x83\x83\xe3\x83\x88\xe3\x82\x92\xe7\xa0\xb4\xe5\xa3\x8a\xe4\xb8\xad...",
+                Duration = 3
+            }) 
+        end
+    })
+    local cb292 = function(state)
+        flag20 = state
+        local conn295
+        if state then
+            local getPlayers293 = Players:GetPlayers()
+            local cb296 = function() end
+            conn295 = Players.PlayerAdded:Connect(cb296)
+        else
+            local getPlayers297 = Players:GetPlayers()
+            for _, p in ipairs(getPlayers297) do
+                local child301 = game.Players.LocalPlayer.Character.Head:FindFirstChild("TransparentAvatar_Billboard") 
+            end
+            conn295:Disconnect()
+        end 
+    end
+    local toggle30 = leftgroupbox13:AddToggle("BlitzEsp", { Text = "BLITZ ESP", Default = false, Callback = cb292 })
+    local label31 = leftgroupbox13:AddLabel("\xe9\xa0\xad\xe4\xb8\x8a\xe3\x81\xab\xe3\x82\xa2\xe3\x83\x90\xe3\x82\xbf\xe3\x83\xbc\xe7\x94\xbb\xe5\x83\x8f\xe3\x81\xa8\xe5\x90\x8d\xe5\x89\x8d\xe3\x82\x92\xe8\xa1\xa8\xe7\xa4\xba\xe3\x81\x97\xe3\x81\xbe\xe3\x81\x99")
+    local toggle32 = leftgroupbox14:AddToggle("ShowFloatingButtons", {
+        Text = "\xe7\x94\xbb\xe9\x9d\xa2\xe4\xb8\x8a\xe3\x81\xab\xe3\x83\x9c\xe3\x82\xbf\xe3\x83\xb3\xe3\x82\x92\xe8\xbf\xbd\xe5\x8a\xa0",
+        Default = false,
+        Callback = function(state)
+            flag21 = state
+            flag22 = state
+            if state then
+                instTextButton113.Visible = true
+                instTextButton127.Visible = true
+                instTextButton149.Visible = true
+            else
+                instTextButton113.Visible = false
+                instTextButton127.Visible = false
+                instTextButton149.Visible = false
+            end 
+        end
+    })
+    UserInputService.InputBegan:Connect(function(input, gameProcessedEvent)
+        local getFocusedTextBox306 = UserInputService:GetFocusedTextBox() 
+    end)
+    RunService.Heartbeat:Connect(function() end)
+    RunService.Heartbeat:Connect(function() end)
+    ThemeManager:SetLibrary(Library)
+    SaveManager:SetLibrary(Library)
+    SaveManager:IgnoreThemeSettings()
+    SaveManager:SetIgnoreIndexes({})
+    ThemeManager:SetFolder("PVPHubV1_85")
+    SaveManager:SetFolder("PVPHubV1_85")
+    ThemeManager:ApplyToTab(tab7)
+    SaveManager:BuildConfigSection(tab7)
+    SaveManager:LoadAutoloadConfig()
+    Library:Notify({
+        Title = "PVP HUB V1.85",
+        Content = "\xe3\x83\xad\xe3\x83\xbc\xe3\x83\x89\xe5\xae\x8c\xe4\xba\x86\xef\xbc\x81",
+        Duration = 4
+    })
+else
+    local placeId2 = game.PlaceId
+end
