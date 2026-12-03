@@ -1,0 +1,266 @@
+local val1 = "Noclip"
+local val2 = "Plot1"
+local flag1 = false
+local flag2 = false
+local flag3 = false
+local flag4 = false
+local flag5 = false
+local flag6 = true
+local val3 = 159
+local val4 = 12455557495566
+local val5 = nil
+local val6 = 3
+local flag7 = false
+setfpscap(999)
+print("\t\t\xe2\x96\x91\xe2\x96\x88\xe2\x96\x88\xe2\x96\x88\xe2\x96\x88\xe2\x96\x88\xe2\x96\x88\xe2\x95\x97\xe2\x96\x88\xe2\x96\x88\xe2\x95\x97\xe2\x96\x91\xe2\x96\x91\xe2\x96\x88\xe2\x96\x88\xe2\x95\x97\xe2\x96\x88\xe2\x96\x88\xe2\x95\x97\xe2\x96\x88\xe2\x96\x88\xe2\x96\x88\xe2\x96\x88\xe2\x96\x88\xe2\x96\x88\xe2\x95\x97\xe2\x96\x91\n\t\t\xe2\x96\x88\xe2\x96\x88\xe2\x95\x94\xe2\x95\x90\xe2\x95\x90\xe2\x95\x90\xe2\x95\x90\xe2\x95\x9d\xe2\x96\x88\xe2\x96\x88\xe2\x95\x91\xe2\x96\x91\xe2\x96\x88\xe2\x96\x88\xe2\x95\x94\xe2\x95\x9d\xe2\x96\x88\xe2\x96\x88\xe2\x95\x91\xe2\x96\x88\xe2\x96\x88\xe2\x95\x94\xe2\x95\x90\xe2\x95\x90\xe2\x96\x88\xe2\x96\x88\xe2\x95\x97\n\t\t\xe2\x95\x9a\xe2\x96\x88\xe2\x96\x88\xe2\x96\x88\xe2\x96\x88\xe2\x96\x88\xe2\x95\x97\xe2\x96\x91\xe2\x96\x88\xe2\x96\x88\xe2\x96\x88\xe2\x96\x88\xe2\x96\x88\xe2\x95\x90\xe2\x95\x9d\xe2\x96\x91\xe2\x96\x88\xe2\x96\x88\xe2\x95\x91\xe2\x96\x88\xe2\x96\x88\xe2\x95\x91\xe2\x96\x91\xe2\x96\x91\xe2\x96\x88\xe2\x96\x88\xe2\x95\x91\n\t\t\xe2\x96\x91\xe2\x95\x9a\xe2\x95\x90\xe2\x95\x90\xe2\x95\x90\xe2\x96\x88\xe2\x96\x88\xe2\x95\x97\xe2\x96\x88\xe2\x96\x88\xe2\x95\x94\xe2\x95\x90\xe2\x96\x88\xe2\x96\x88\xe2\x95\x97\xe2\x96\x91\xe2\x96\x88\xe2\x96\x88\xe2\x95\x91\xe2\x96\x88\xe2\x96\x88\xe2\x95\x91\xe2\x96\x91\xe2\x96\x91\xe2\x96\x88\xe2\x96\x88\xe2\x95\x91\n\t\t\xe2\x96\x88\xe2\x96\x88\xe2\x96\x88\xe2\x96\x88\xe2\x96\x88\xe2\x96\x88\xe2\x95\x94\xe2\x95\x9d\xe2\x96\x88\xe2\x96\x88\xe2\x95\x91\xe2\x96\x91\xe2\x95\x9a\xe2\x96\x88\xe2\x96\x88\xe2\x95\x97\xe2\x96\x88\xe2\x96\x88\xe2\x95\x91\xe2\x96\x88\xe2\x96\x88\xe2\x96\x88\xe2\x96\x88\xe2\x96\x88\xe2\x96\x88\xe2\x95\x94\xe2\x95\x9d\n\t\t\xe2\x95\x9a\xe2\x95\x90\xe2\x95\x90\xe2\x95\x90\xe2\x95\x90\xe2\x95\x90\xe2\x95\x9d\xe2\x96\x91\xe2\x95\x9a\xe2\x95\x90\xe2\x95\x9d\xe2\x96\x91\xe2\x96\x91\xe2\x95\x9a\xe2\x95\x90\xe2\x95\x9d\xe2\x95\x9a\xe2\x95\x90\xe2\x95\x90\xe2\x95\x90\xe2\x95\x90\xe2\x95\x9d\xe2\x95\x9a\xe2\x95\x90\xe2\x95\x90\xe2\x95\x90\xe2\x95\x90\xe2\x95\x90\xe2\x95\x9d\xe2\x96\x91\n")
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local RunService = game:GetService("RunService")
+local UserInputService = game:GetService("UserInputService")
+local child5 = ReplicatedStorage:WaitForChild("CharacterEvents")
+local child6 = ReplicatedStorage:WaitForChild("GrabEvents")
+local child7 = ReplicatedStorage:WaitForChild("PlayerEvents")
+local child8 = child7:WaitForChild("StickyPartEvent")
+local child9 = child6:WaitForChild("SetNetworkOwner")
+local LocalPlayer = Players.LocalPlayer
+local child13 = workspace:WaitForChild("LocalPlayerSpawnedInToys", 10)
+LocalPlayer.CharacterAdded:Connect(function() end)
+RunService.Heartbeat:Connect(function() end)
+task.spawn(function(...)
+    while true do
+        task.wait(0.25) 
+    end 
+end)
+local OrionLib = loadstring(game:HttpGet("https://raw.githubusercontent.com/jadpy/suki/refs/heads/main/orion"))()
+local window1 = OrionLib:MakeWindow({
+    Name = "Break Hub",
+    ConfigFolder = "BreakHubConfig",
+    HidePremium = false,
+    SaveConfig = true
+})
+local tab2 = window1:MakeTab({
+    Name = "Breaker",
+    Icon = "rbxassetid://4483345998",
+    PremiumOnly = false
+})
+local tab3 = window1:MakeTab({
+    Name = "Plot & Flood",
+    Icon = "rbxassetid://4483345998",
+    PremiumOnly = false
+})
+local tab4 = window1:MakeTab({
+    Name = "Visual & Lag",
+    Icon = "rbxassetid://4483345998",
+    PremiumOnly = false
+})
+local tab5 = window1:MakeTab({
+    Name = "Settings",
+    Icon = "rbxassetid://4483345998",
+    PremiumOnly = false
+})
+local section6 = tab2:AddSection({ Name = "Map Objects Control" })
+local paragraph7 = section6:AddParagraph("Selected Parts", "Selected Parts: 0")
+local dropdown8 = section6:AddDropdown({
+    Name = "Break Mode",
+    Default = "Noclip",
+    Options = { "Noclip", "Kick" },
+    Callback = function(option) val1 = option end
+})
+local colorpicker9 = section6:AddColorpicker({
+    Name = "Selected Parts Color",
+    Default = Color3.fromRGB(0, 0, 0),
+    Callback = function(value)
+    end
+})
+local button10 = section6:AddButton({
+    Name = "Break Part",
+    Callback = function()
+        local makenotification11 = OrionLib:MakeNotification({
+            Title = "Break Hub",
+            Content = "Grab Part to select...",
+            Time = 1.5,
+            Image = "rbxassetid://4483345998"
+        })
+        local conn27 = workspace.ChildAdded:Connect(function() end) 
+    end
+})
+local button12 = section6:AddButton({
+    Name = "Fix All",
+    Callback = function()
+        paragraph7:Set("Selected Parts")
+        local makenotification13 = OrionLib:MakeNotification({
+            Title = "Break Hub",
+            Content = "Fixed All Parts",
+            Time = 1.5,
+            Image = "rbxassetid://4483345998"
+        }) 
+    end
+})
+local section14 = tab3:AddSection({ Name = "Plot, Flood & Barrier Controls" })
+local dropdown15 = section14:AddDropdown({
+    Name = "Target Plot",
+    Default = "Plot1",
+    Options = { "Plot1", "Plot2", "Plot3", "Plot4", "Plot5" },
+    Callback = function(option) val2 = option end
+})
+local button16 = section14:AddButton({
+    Name = "Plot Break",
+    Callback = function()
+        local makenotification17 = OrionLib:MakeNotification({
+            Title = "Break Hub",
+            Content = "Executing Plot Break -> Plot1",
+            Time = 1.5,
+            Image = "rbxassetid://4483345998"
+        })
+        task.spawn(function(...)
+            local makenotification18 = OrionLib:MakeNotification({
+                Title = "Break Hub",
+                Content = "Plot1 not found",
+                Time = 2,
+                Image = "rbxassetid://4483345998"
+            }) 
+        end) 
+    end
+})
+local button19 = section14:AddButton({
+    Name = "Trigger Flood (Tsunami)",
+    Callback = function()
+        local makenotification20 = OrionLib:MakeNotification({
+            Title = "Break Hub",
+            Content = "Spawning Tsunami shurikens...",
+            Time = 1.5,
+            Image = "rbxassetid://4483345998"
+        })
+        task.spawn(function(...)
+            local waitres35 = RunService.RenderStepped:Wait()
+            task.wait(0.017406666666666668) 
+        end) 
+    end
+})
+local paragraph21 = section14:AddParagraph("Barrier Status", "Barrier Status: Working \xf0\x9f\x94\xb4")
+local toggle22 = section14:AddToggle({
+    Name = "Break Barrier",
+    Default = false,
+    Callback = function(state)
+        flag1 = state
+        if state then
+            task.spawn(function(...)
+                task.wait()
+                task.wait()
+                task.spawn(function(...)
+                    local SpawnToyRemoteFunction111 = ReplicatedStorage.MenuToys.SpawnToyRemoteFunction
+                    local v113 = SpawnToyRemoteFunction111:InvokeServer("FoodHamburger", CFrame.new(0, 1000, 0), vector.zero)
+                    task.wait(0.1)
+                    local SpawnToyRemoteFunction115 = ReplicatedStorage.MenuToys.SpawnToyRemoteFunction
+                    local v117 = SpawnToyRemoteFunction115:InvokeServer("FoodHamburger", CFrame.new(0, 1000, 0), vector.zero)
+                    task.wait(0.1)
+                    local SpawnToyRemoteFunction119 = ReplicatedStorage.MenuToys.SpawnToyRemoteFunction
+                    local v121 = SpawnToyRemoteFunction119:InvokeServer("FoodHamburger", CFrame.new(0, 1000, 0), vector.zero)
+                    task.spawn(function(...)
+                        local SpawnToyRemoteFunction123 = ReplicatedStorage.MenuToys.SpawnToyRemoteFunction
+                        local v125 = SpawnToyRemoteFunction123:InvokeServer("FoodHamburger", CFrame.new(0, 1000, 0), vector.zero) 
+                    end)
+                    task.wait(0.1)
+                    task.spawn(function(...)
+                        local SpawnToyRemoteFunction127 = ReplicatedStorage.MenuToys.SpawnToyRemoteFunction
+                        local v129 = SpawnToyRemoteFunction127:InvokeServer("FoodHamburger", CFrame.new(0, 1000, 0), vector.zero) 
+                    end)
+                    task.spawn(function(...)
+                        local SpawnToyRemoteFunction131 = ReplicatedStorage.MenuToys.SpawnToyRemoteFunction
+                        local v133 = SpawnToyRemoteFunction131:InvokeServer("FoodHamburger", CFrame.new(0, 1000, 0), vector.zero) 
+                    end)
+                    task.spawn(function(...)
+                        local SpawnToyRemoteFunction135 = ReplicatedStorage.MenuToys.SpawnToyRemoteFunction
+                        local v137 = SpawnToyRemoteFunction135:InvokeServer("FoodHamburger", CFrame.new(0, 1000, 0), vector.zero) 
+                    end) 
+                end)
+                local SpawnToyRemoteFunction106 = ReplicatedStorage.MenuToys.SpawnToyRemoteFunction
+                local v108 = SpawnToyRemoteFunction106:InvokeServer("FoodHamburger", CFrame.new(0, 1000, 0), vector.zero)
+                task.wait(0.1) 
+            end)
+        end 
+    end
+})
+local section23 = tab4:AddSection({ Name = "Camera & Lag Controls" })
+local toggle24 = section23:AddToggle({
+    Name = "Third Person",
+    Default = false,
+    Callback = function(state)
+        flag2 = state
+        local cameraMinZoomDistance48
+        if state then
+            RunService.RenderStepped:Connect(function() end)
+            cameraMinZoomDistance48 = LocalPlayer.CameraMinZoomDistance
+        else
+            LocalPlayer.CameraMode = Enum.CameraMode.Classic
+            LocalPlayer.CameraMaxZoomDistance = 128
+            LocalPlayer.CameraMinZoomDistance = cameraMinZoomDistance48
+        end 
+    end
+})
+local toggle25 = section23:AddToggle({
+    Name = "Arm Visible",
+    Default = false,
+    Callback = function(state) flag3 = state end
+})
+local toggle26 = section23:AddToggle({
+    Name = "Anti Lag",
+    Default = false,
+    Callback = function(state)
+        flag4 = state
+        flag5 = state
+        local conn56
+        if state then
+            conn56 = workspace.DescendantAdded:Connect(function() end)
+            task.delay(1.5, function(...) local getPlayers73 = Players:GetPlayers() end)
+        else
+            conn56:Disconnect()
+        end 
+    end
+})
+local toggle27 = section23:AddToggle({
+    Name = "Auto Anti Lag",
+    Default = true,
+    Callback = function(state) flag6 = state end
+})
+local slider28 = section23:AddSlider({
+    Name = "Auto Anti Lag FPS Threshold",
+    Default = 3,
+    Max = 20,
+    Min = 3,
+    Increment = 1,
+    ValueName = "FPS",
+    Callback = function(value)
+        val3 = 192
+        val4 = 19818310140277
+        val5 = "sensFps"
+        val6 = value 
+    end
+})
+local toggle29 = section23:AddToggle({
+    Name = "PCLD Break",
+    Default = false,
+    Callback = function(state)
+        flag7 = state
+        if state then
+            task.spawn(function(...)
+                LocalPlayer.Character.Humanoid.Health = 0
+                local changeState95 = LocalPlayer.Character.Humanoid:ChangeState(Enum.HumanoidStateType.Dead)
+                local waitres97 = LocalPlayer.CharacterAdded:Wait() 
+            end)
+        end 
+    end
+})
+local section30 = tab5:AddSection({ Name = "Script Management" })
+local button31 = section30:AddButton({
+    Name = "Script Delete (Unload)",
+    Callback = function()
+        conn27:Disconnect()
+        LocalPlayer.CameraMode = Enum.CameraMode.Classic
+        LocalPlayer.CameraMaxZoomDistance = 128
+        LocalPlayer.CameraMinZoomDistance = 0.5
+        OrionLib:Destroy()
+        print("Break Hub successfully unloaded.") 
+    end
+})
+OrionLib:Init()
