@@ -1,0 +1,924 @@
+local val1 = 52
+local val2 = 17895395215665
+local val3 = nil
+local val4 = 16
+local val5 = nil
+local val6 = 50
+local flag1 = false
+local flag2 = false
+local flag3 = false
+local val7 = nil
+local val8 = nil
+local val9 = 12
+local flag4 = false
+local flag5 = false
+local val10 = nil
+local val11 = 50
+local flag6 = false
+local val12 = nil
+local val13 = 5
+local val14 = nil
+local val15 = 8
+local val16 = nil
+local val17 = 90
+local val18 = nil
+local val19 = 15
+local flag7 = false
+local val20 = nil
+local val21 = 30
+local flag8 = false
+local flag9 = false
+local val22 = nil
+local val23 = 19
+local val24 = nil
+local val25 = 12
+local val26 = nil
+local val27 = 40
+local val28 = nil
+local val29 = 0
+local val30 = nil
+local val31 = 2
+local val32 = nil
+local val33 = 0.8
+local flag10 = false
+local val34 = nil
+local val35 = 200
+local flag11 = false
+local val36 = nil
+local val37 = -80
+local flag12 = false
+local flag13 = true
+local flag14 = true
+local flag15 = true
+local val38 = nil
+local val39 = 0.65
+local val40 = nil
+local val41 = 0.25
+local flag16 = false
+local flag17 = false
+local flag18 = false
+local flag19 = false
+local flag20 = false
+local flag21 = false
+local flag22 = false
+local flag23 = false
+local flag24 = false
+local Players = game:GetService("Players")
+local RunService = game:GetService("RunService")
+local UserInputService = game:GetService("UserInputService")
+local Workspace = game:GetService("Workspace")
+local CoreGui = game:GetService("CoreGui")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local LocalPlayer = Players.LocalPlayer
+local heartbeat9 = RunService.Heartbeat
+local OrionLib = loadstring(game:HttpGet("https://raw.githubusercontent.com/BlizTBr/scripts/main/Orion%20X"))()
+local genv11 = getgenv()
+RunService.Heartbeat:Connect(function() end)
+LocalPlayer.CharacterAdded:Connect(function() end)
+local window1 = OrionLib:MakeWindow({
+    Name = "mitu hub beta",
+    ConfigFolder = "mitu_hub_beta",
+    HidePremium = false,
+    SaveConfig = true
+})
+local tab2 = window1:MakeTab({
+    Name = "Main",
+    Icon = "rbxassetid://7733960981",
+    PremiumOnly = false
+})
+local tab3 = window1:MakeTab({
+    Name = "Player",
+    Icon = "rbxassetid://7743875962",
+    PremiumOnly = false
+})
+local tab4 = window1:MakeTab({
+    Name = "Kick",
+    Icon = "rbxassetid://10734975486",
+    PremiumOnly = false
+})
+local tab5 = window1:MakeTab({
+    Name = "Kill",
+    Icon = "rbxassetid://7734058599",
+    PremiumOnly = false
+})
+local tab6 = window1:MakeTab({
+    Name = "ESP",
+    Icon = "rbxassetid://7733655755",
+    PremiumOnly = false
+})
+local tab7 = window1:MakeTab({
+    Name = "Defense",
+    Icon = "rbxassetid://7734056608",
+    PremiumOnly = false
+})
+local tab8 = window1:MakeTab({
+    Name = "Language",
+    Icon = "rbxassetid://7733655755",
+    PremiumOnly = false
+})
+local getPlayers24 = Players:GetPlayers()
+local dropdown9 = tab2:AddDropdown({
+    Name = "Select Player",
+    Default = "",
+    Options = {},
+    Callback = function(option)
+        local makenotification10 = OrionLib:MakeNotification({
+            Name = "Target",
+            Content = "option",
+            Time = 3,
+            Image = "rbxassetid://7733655755"
+        }) 
+    end
+})
+local button11 = tab2:AddButton({
+    Name = "Refresh List",
+    Callback = function()
+        local makenotification12 = OrionLib:MakeNotification({
+            Name = "mitu hub beta",
+            Content = "Re-execute",
+            Time = 3,
+            Image = "rbxassetid://7733655755"
+        }) 
+    end
+})
+local button13 = tab2:AddButton({
+    Name = "Spawn Blobman",
+    Callback = function()
+        local makenotification14 = OrionLib:MakeNotification({
+            Name = "Blobman",
+            Content = "Cannot spawn",
+            Time = 3,
+            Image = "rbxassetid://7733655755"
+        }) 
+    end
+})
+local paragraph15 = tab2:AddParagraph("Tip", "Grab/Release + Lock = MAX")
+local slider16 = tab3:AddSlider({
+    Name = "WalkSpeed",
+    Default = 16,
+    Max = 200,
+    Min = 16,
+    Increment = 1,
+    Callback = function(value)
+        val1 = 209
+        val2 = 11014832795901
+        val3 = "WalkSpeed"
+        val4 = value 
+    end
+})
+local slider17 = tab3:AddSlider({
+    Name = "JumpPower",
+    Default = 50,
+    Max = 500,
+    Min = 50,
+    Increment = 5,
+    Callback = function(value)
+        val1 = 163
+        val2 = 24008099047333
+        val5 = "JumpPower"
+        val6 = value 
+    end
+})
+local toggle18 = tab3:AddToggle({
+    Name = "Infinite Jump",
+    Default = false,
+    Callback = function(state)
+        flag1 = state
+        local conn35
+        if state then
+            local jumpRequest34 = UserInputService.JumpRequest
+            conn35 = jumpRequest34:Connect(function() end)
+        else
+            conn35:Disconnect()
+        end 
+    end
+})
+local toggle19 = tab3:AddToggle({
+    Name = "Noclip",
+    Default = false,
+    Callback = function(state)
+        flag2 = state
+        local conn39
+        if state then
+            conn39 = RunService.Stepped:Connect(function() end)
+        else
+            conn39:Disconnect()
+        end 
+    end
+})
+local toggle20 = tab3:AddToggle({
+    Name = "Third Person",
+    Default = false,
+    Callback = function(state)
+        flag3 = state
+        local conn220
+        if state then
+            LocalPlayer.CameraMode = Enum.CameraMode.Classic
+            LocalPlayer.CameraMinZoomDistance = val9
+            LocalPlayer.CameraMaxZoomDistance = 40.0023193359375
+            conn220 = RunService.RenderStepped:Connect(function() end)
+        else
+            conn220:Disconnect()
+            LocalPlayer.CameraMinZoomDistance = 0.5
+            LocalPlayer.CameraMaxZoomDistance = 128
+        end 
+    end
+})
+local slider21 = tab3:AddSlider({
+    Name = "TP Distance",
+    Default = 12,
+    Max = 30,
+    Min = 5,
+    Increment = 1,
+    Callback = function(value)
+        val1 = 214
+        val2 = 4611693565134
+        val7 = "ThirdPerson"
+        val8 = "ThirdPersonDistance"
+        val9 = value 
+    end
+})
+local toggle22 = tab3:AddToggle({
+    Name = "Water Walk",
+    Default = false,
+    Callback = function(state)
+        flag4 = state
+        local conn47
+        if state then
+            conn47 = heartbeat9:Connect(function() end)
+        else
+            conn47:Disconnect()
+        end 
+    end
+})
+local toggle23 = tab3:AddToggle({
+    Name = "Fly",
+    Default = false,
+    Callback = function(state)
+        flag5 = state
+        local instBodyVelocity56
+        local instBodyGyro58
+        local conn61
+        if state then
+            LocalPlayer.Character.Humanoid.PlatformStand = false
+            LocalPlayer.Character.Humanoid.PlatformStand = true
+            instBodyVelocity56 = Instance.new("BodyVelocity")
+            instBodyVelocity56.MaxForce = Vector3.new(9000000000, 9000000000, 9000000000)
+            instBodyVelocity56.Velocity = vector.zero
+            instBodyVelocity56.Parent = LocalPlayer.Character.HumanoidRootPart
+            instBodyGyro58 = Instance.new("BodyGyro")
+            instBodyGyro58.MaxTorque = Vector3.new(9000000000, 9000000000, 9000000000)
+            instBodyGyro58.P = 90000
+            instBodyGyro58.Parent = LocalPlayer.Character.HumanoidRootPart
+            conn61 = RunService.RenderStepped:Connect(function() end)
+        else
+            conn61:Disconnect()
+            instBodyVelocity56:Destroy()
+            instBodyGyro58:Destroy()
+            LocalPlayer.Character.Humanoid.PlatformStand = false
+        end 
+    end
+})
+local slider24 = tab3:AddSlider({
+    Name = "Fly Speed",
+    Default = 50,
+    Max = 200,
+    Min = 20,
+    Increment = 5,
+    Callback = function(value)
+        val1 = 90
+        val2 = 26868978480383
+        val10 = "FlySpeed"
+        val11 = value 
+    end
+})
+local toggle25 = tab3:AddToggle({
+    Name = "Spin Character",
+    Default = false,
+    Callback = function(state)
+        flag6 = state
+        local conn71
+        if state then
+            conn71 = RunService.RenderStepped:Connect(function() end)
+        else
+            conn71:Disconnect()
+        end 
+    end
+})
+local slider26 = tab3:AddSlider({
+    Name = "Spin Speed",
+    Default = 5,
+    Max = 50,
+    Min = 1,
+    Increment = 1,
+    Callback = function(value)
+        val1 = 14
+        val2 = 35142681511542
+        val12 = "SpinSpeed"
+        val13 = value 
+    end
+})
+local toggle27 = tab3:AddToggle({
+    Name = "Wing (Pallet Flap)",
+    Default = false,
+    Callback = function(state)
+        if state then
+            local makenotification28 = OrionLib:MakeNotification({
+                Name = "Wing",
+                Content = "Failed",
+                Time = 3,
+                Image = "rbxassetid://7733655755"
+            })
+        end 
+    end
+})
+local slider29 = tab3:AddSlider({
+    Name = "Flap Speed",
+    Default = 8,
+    Max = 20,
+    Min = 2,
+    Increment = 1,
+    Callback = function(value)
+        val1 = 48
+        val2 = 32976623748997
+        val14 = "FlapSpeed"
+        val15 = value 
+    end
+})
+local slider30 = tab3:AddSlider({
+    Name = "Flap Power",
+    Default = 90,
+    Max = 200,
+    Min = 20,
+    Increment = 5,
+    Callback = function(value)
+        val1 = 170
+        val2 = 5349474970450
+        val16 = "FlapPower"
+        val17 = value 
+    end
+})
+local paragraph31 = tab4:AddParagraph("MAX STRENGTH", "x32 grab / KickHeight")
+local slider32 = tab4:AddSlider({
+    Name = "Kick Height",
+    Default = 15,
+    Max = 50,
+    Min = 5,
+    Increment = 1,
+    Callback = function(value)
+        val1 = 148
+        val2 = 22194133840618
+        val18 = "KickHeight"
+        val19 = value 
+    end
+})
+local toggle33 = tab4:AddToggle({
+    Name = "Line Lag (Selected)",
+    Default = false,
+    Callback = function(state)
+        if state then
+            local makenotification34 = OrionLib:MakeNotification({
+                Name = "Error",
+                Content = "Select a player first",
+                Time = 3,
+                Image = "rbxassetid://7733655755"
+            })
+        end 
+    end
+})
+local toggle35 = tab4:AddToggle({
+    Name = "Line Lag (Everyone)",
+    Default = false,
+    Callback = function(state)
+        flag7 = state
+        if state then local conn81 = heartbeat9:Connect(function() end) end 
+    end
+})
+local slider36 = tab4:AddSlider({
+    Name = "Lag Intensity",
+    Default = 30,
+    Max = 40,
+    Min = 10,
+    Increment = 1,
+    Callback = function(value)
+        val1 = 53
+        val2 = 16440400292495
+        val20 = "LagIntensity"
+        val21 = value 
+    end
+})
+local toggle37 = tab4:AddToggle({
+    Name = "No Blob Kick (Selected)",
+    Default = false,
+    Callback = function(state)
+        if state then
+            local makenotification38 = OrionLib:MakeNotification({
+                Name = "Error",
+                Content = "Select a player first",
+                Time = 3,
+                Image = "rbxassetid://7733655755"
+            })
+        end 
+    end
+})
+local toggle39 = tab4:AddToggle({
+    Name = "No Blob Kick (Everyone)",
+    Default = false,
+    Callback = function(state)
+        flag8 = state
+        local co89
+        if state then
+            co89 = task.spawn(function(...)
+                local getPlayers87 = Players:GetPlayers()
+                task.wait(0.25)
+                local getPlayers88 = Players:GetPlayers()
+                task.wait(0.25) 
+            end)
+        else
+            task.cancel(co89)
+        end 
+    end
+})
+local toggle40 = tab4:AddToggle({
+    Name = "Blob Spam (Selected)",
+    Default = false,
+    Callback = function(state)
+        if state then
+            local makenotification41 = OrionLib:MakeNotification({
+                Name = "Error",
+                Content = "Select a player first",
+                Time = 3,
+                Image = "rbxassetid://7733655755"
+            })
+        end 
+    end
+})
+local toggle42 = tab4:AddToggle({
+    Name = "Blob Spam (Everyone)",
+    Default = false,
+    Callback = function(state)
+        flag9 = state
+        local co97
+        if state then
+            co97 = task.spawn(function(...)
+                local waitres94 = heartbeat9:Wait()
+                task.wait(0.017406666666666668)
+                local waitres96 = heartbeat9:Wait()
+                task.wait(0.017776666666666666) 
+            end)
+        else
+            task.cancel(co97)
+        end 
+    end
+})
+local toggle43 = tab4:AddToggle({
+    Name = "Drift Kick (Selected)",
+    Default = false,
+    Callback = function(state)
+        if state then
+            local makenotification44 = OrionLib:MakeNotification({
+                Name = "Drift",
+                Content = "Select a player first",
+                Time = 3,
+                Image = "rbxassetid://7733655755"
+            })
+        else
+            local makenotification45 = OrionLib:MakeNotification({
+                Name = "Drift",
+                Content = "Stopped",
+                Time = 3,
+                Image = "rbxassetid://7733655755"
+            })
+        end 
+    end
+})
+local toggle46 = tab4:AddToggle({
+    Name = "Drift Kick ALL (Air)",
+    Default = false,
+    Callback = function(state)
+        if state then
+            local getChildren102 = Workspace:GetChildren()
+            local makenotification47 = OrionLib:MakeNotification({
+                Name = "Drift All",
+                Content = "Blobman failed",
+                Time = 3,
+                Image = "rbxassetid://7733655755"
+            })
+        else
+            local makenotification48 = OrionLib:MakeNotification({
+                Name = "Drift All",
+                Content = "Stopped",
+                Time = 3,
+                Image = "rbxassetid://7733655755"
+            })
+        end 
+    end
+})
+local slider49 = tab4:AddSlider({
+    Name = "Drift Radius",
+    Default = 19,
+    Max = 80,
+    Min = 5,
+    Increment = 1,
+    Callback = function(value)
+        val1 = 184
+        val2 = 3539942588933
+        val22 = "Radius"
+        val23 = value 
+    end
+})
+local slider50 = tab4:AddSlider({
+    Name = "Drift Speed",
+    Default = 12,
+    Max = 50,
+    Min = 1,
+    Increment = 1,
+    Callback = function(value)
+        val1 = 160
+        val2 = 27838417183650
+        val24 = "Speed"
+        val25 = value 
+    end
+})
+local slider51 = tab4:AddSlider({
+    Name = "Center Height",
+    Default = 40,
+    Max = 120,
+    Min = 10,
+    Increment = 1,
+    Callback = function(value)
+        val1 = 223
+        val2 = 3922541487882
+        val26 = "CenterHeight"
+        val27 = value 
+    end
+})
+local slider52 = tab4:AddSlider({
+    Name = "Height Offset",
+    Default = 0,
+    Max = 50,
+    Min = -20,
+    Increment = 1,
+    Callback = function(value)
+        val1 = 82
+        val2 = 7912046798801
+        val28 = "HeightOffset"
+        val29 = value 
+    end
+})
+local slider53 = tab4:AddSlider({
+    Name = "Grab Drops",
+    Default = 2,
+    Max = 20,
+    Min = 1,
+    Increment = 1,
+    Callback = function(value)
+        val1 = 241
+        val2 = 25289217102287
+        val30 = "GrabCount"
+        val31 = value 
+    end
+})
+local slider54 = tab4:AddSlider({
+    Name = "Grab Interval",
+    Default = 8,
+    Max = 50,
+    Min = 1,
+    Increment = 1,
+    Callback = function(value)
+        val2 = 7081673072763
+        val32 = "GrabInterval"
+        val33 = 0.9 
+    end
+})
+local toggle55 = tab4:AddToggle({
+    Name = "Snowball (Ragdoll)",
+    Default = false,
+    Callback = function(state)
+        if state then
+            local makenotification56 = OrionLib:MakeNotification({
+                Name = "Error",
+                Content = "Select a player first",
+                Time = 3,
+                Image = "rbxassetid://7733655755"
+            })
+        end 
+    end
+})
+local toggle57 = tab4:AddToggle({
+    Name = "Pencil Kill",
+    Default = false,
+    Callback = function(state)
+        if state then
+            local makenotification58 = OrionLib:MakeNotification({
+                Name = "Error",
+                Content = "Select a player first",
+                Time = 3,
+                Image = "rbxassetid://7733655755"
+            })
+        end 
+    end
+})
+local toggle59 = tab4:AddToggle({
+    Name = "Blob Kill",
+    Default = false,
+    Callback = function(state)
+        if state then
+            local makenotification60 = OrionLib:MakeNotification({
+                Name = "Error",
+                Content = "Select a player first",
+                Time = 3,
+                Image = "rbxassetid://7733655755"
+            })
+        end 
+    end
+})
+local toggle61 = tab4:AddToggle({
+    Name = "AntiKick Breaker",
+    Default = false,
+    Callback = function(state)
+        if state then
+            local makenotification62 = OrionLib:MakeNotification({
+                Name = "Error",
+                Content = "Select a player first",
+                Time = 3,
+                Image = "rbxassetid://7733655755"
+            })
+        end 
+    end
+})
+local button63 = tab4:AddButton({
+    Name = "Break Gucci",
+    Callback = function()
+        local makenotification64 = OrionLib:MakeNotification({
+            Name = "Breaker",
+            Content = "Gucci/Vehicle attempt",
+            Time = 3,
+            Image = "rbxassetid://7733655755"
+        }) 
+    end
+})
+local toggle65 = tab4:AddToggle({
+    Name = "Packet Lag (Everyone)",
+    Default = false,
+    Callback = function(state)
+        flag10 = state
+        local conn148
+        if state then
+            conn148 = heartbeat9:Connect(function() end)
+        else
+            conn148:Disconnect()
+        end 
+    end
+})
+local slider66 = tab4:AddSlider({
+    Name = "Packet Lag Strength",
+    Default = 200,
+    Max = 500,
+    Min = 50,
+    Increment = 10,
+    Callback = function(value)
+        val1 = 251
+        val2 = 23136127377728
+        val34 = "PacketLagStrength"
+        val35 = value 
+    end
+})
+local button67 = tab4:AddButton({
+    Name = "STOP ALL KICK",
+    Callback = function()
+        conn81:Disconnect()
+        local makenotification68 = OrionLib:MakeNotification({
+            Name = "mitu hub beta",
+            Content = "Stopped",
+            Time = 3,
+            Image = "rbxassetid://7733655755"
+        }) 
+    end
+})
+local toggle69 = tab5:AddToggle({
+    Name = "Kill (Selected)",
+    Default = false,
+    Callback = function(state)
+        if state then
+            local makenotification70 = OrionLib:MakeNotification({
+                Name = "Error",
+                Content = "Select a player first",
+                Time = 3,
+                Image = "rbxassetid://7733655755"
+            })
+        end 
+    end
+})
+local toggle71 = tab5:AddToggle({
+    Name = "Kill (Everyone)",
+    Default = false,
+    Callback = function(state)
+        flag11 = state
+        local co159
+        if state then
+            heartbeat9:Connect(function() end)
+            co159 = task.spawn(function(...)
+                local getPlayers157 = Players:GetPlayers()
+                task.wait(0.2)
+                local getPlayers158 = Players:GetPlayers()
+                task.wait(0.2) 
+            end)
+        else
+            task.cancel(co159)
+        end 
+    end
+})
+local slider72 = tab5:AddSlider({
+    Name = "Void Height",
+    Default = -80,
+    Max = -20,
+    Min = -200,
+    Increment = 10,
+    Callback = function(value)
+        val1 = 214
+        val2 = 3135997412630
+        val36 = "SeaY"
+        val37 = value 
+    end
+})
+local button73 = tab5:AddButton({
+    Name = "STOP KILL",
+    Callback = function()
+        local makenotification74 = OrionLib:MakeNotification({
+            Name = "mitu hub beta",
+            Content = "Stopped",
+            Time = 3,
+            Image = "rbxassetid://7733655755"
+        }) 
+    end
+})
+local toggle75 = tab6:AddToggle({
+    Name = "Enable ESP",
+    Default = false,
+    Callback = function(state)
+        flag12 = state
+        local instFolder163
+        local conn165
+        if state then
+            instFolder163 = Instance.new("Folder")
+            instFolder163.Name = "mitu_ESP"
+            instFolder163.Parent = CoreGui
+            local getPlayers164 = Players:GetPlayers()
+            conn165 = heartbeat9:Connect(function() end)
+        else
+            conn165:Disconnect()
+            instFolder163:Destroy()
+        end 
+    end
+})
+local toggle76 = tab6:AddToggle({
+    Name = "ESP Name",
+    Default = true,
+    Callback = function(state) flag13 = state end
+})
+local toggle77 = tab6:AddToggle({
+    Name = "ESP Distance",
+    Default = true,
+    Callback = function(state) flag14 = state end
+})
+local toggle78 = tab6:AddToggle({
+    Name = "ESP Highlight",
+    Default = true,
+    Callback = function(state) flag15 = state end
+})
+local colorpicker79 = tab6:AddColorpicker({
+    Name = "Fill Color",
+    Default = Color3.fromRGB(100, 180, 255),
+    Callback = function(value)
+    end
+})
+local colorpicker80 = tab6:AddColorpicker({
+    Name = "Outline Color",
+    Default = Color3.fromRGB(255, 255, 255),
+    Callback = function(value)
+    end
+})
+local slider81 = tab6:AddSlider({
+    Name = "Fill Transparency",
+    Default = 0.65,
+    Max = 1,
+    Min = 0,
+    Increment = 0.05,
+    Callback = function(value)
+        val1 = 217
+        val2 = 6177578473900
+        val38 = "ESPFillTransparency"
+        val39 = value 
+    end
+})
+local slider82 = tab6:AddSlider({
+    Name = "Outline Transparency",
+    Default = 0.25,
+    Max = 1,
+    Min = 0,
+    Increment = 0.05,
+    Callback = function(value)
+        val1 = 191
+        val2 = 34188178368774
+        val40 = "ESPOutlineTransparency"
+        val41 = value 
+    end
+})
+local toggle83 = tab7:AddToggle({
+    Name = "Anti Grab",
+    Default = false,
+    Callback = function(state)
+        flag16 = state
+        local conn178
+        if state then
+            conn178 = heartbeat9:Connect(function() end)
+        else
+            conn178:Disconnect()
+        end 
+    end
+})
+local toggle84 = tab7:AddToggle({
+    Name = "Anti Fire",
+    Default = false,
+    Callback = function(state)
+        flag17 = state
+        local conn181
+        if state then
+            conn181 = heartbeat9:Connect(function() end)
+        else
+            conn181:Disconnect()
+        end 
+    end
+})
+local toggle85 = tab7:AddToggle({
+    Name = "Anti Ownership",
+    Default = false,
+    Callback = function(state)
+        flag18 = state
+        local conn184
+        if state then
+            conn184 = heartbeat9:Connect(function() end)
+        else
+            conn184:Disconnect()
+        end 
+    end
+})
+local toggle86 = tab7:AddToggle({
+    Name = "Anti Kick",
+    Default = false,
+    Callback = function(state)
+        flag19 = state
+        if state then heartbeat9:Connect(function() end) end 
+    end
+})
+local toggle87 = tab7:AddToggle({
+    Name = "Anti Lag",
+    Default = false,
+    Callback = function(state) flag20 = state end
+})
+local toggle88 = tab7:AddToggle({
+    Name = "Anti Snowball",
+    Default = false,
+    Callback = function(state)
+        flag21 = state
+        if state then heartbeat9:Connect(function() end) end 
+    end
+})
+local toggle89 = tab7:AddToggle({
+    Name = "Anti Banana",
+    Default = false,
+    Callback = function(state) flag22 = state end
+})
+local toggle90 = tab7:AddToggle({
+    Name = "Anti Void",
+    Default = false,
+    Callback = function(state) flag23 = state end
+})
+local toggle91 = tab7:AddToggle({
+    Name = "Anti Paint",
+    Default = false,
+    Callback = function(state) flag24 = state end
+})
+local paragraph92 = tab8:AddParagraph("UI Language", "Change language then re-execute")
+local dropdown93 = tab8:AddDropdown({
+    Name = "UI Language",
+    Default = "English",
+    Options = { "English", "\xe6\x97\xa5\xe6\x9c\xac\xe8\xaa\x9e" },
+    Callback = function(option)
+        getgenv().MituLang = "en"
+        local makenotification94 = OrionLib:MakeNotification({
+            Name = "mitu hub beta",
+            Content = "English \xe2\x86\x92 re-execute",
+            Time = 3,
+            Image = "rbxassetid://7733655755"
+        }) 
+    end
+})
+local makenotification95 = OrionLib:MakeNotification({
+    Name = "mitu hub beta",
+    Content = "Loaded",
+    Time = 5,
+    Image = "rbxassetid://7733655755"
+})
+OrionLib:Init()
