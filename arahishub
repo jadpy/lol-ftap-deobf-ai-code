@@ -1,0 +1,566 @@
+local OrionLib = loadstring(game:HttpGet("https://raw.githubusercontent.com/jensonhirst/Orion/main/source"))()
+local window1 = OrionLib:MakeWindow({
+    Name = "Fling things and people",
+    ConfigFolder = "OrionTest",
+    FreeMouse = true,
+    HidePremium = false,
+    IntroEnabled = false,
+    KeyToOpenWindow = "Delete",
+    SaveConfig = true
+})
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local HttpService = game:GetService("HttpService")
+local RunService = game:GetService("RunService")
+local service5 = game:GetService("Players")
+local UserInputService = game:GetService("UserInputService")
+local Debris = game:GetService("Debris")
+local child8 = ReplicatedStorage:WaitForChild("GrabEvents")
+local child9 = ReplicatedStorage:WaitForChild("MenuToys")
+local child10 = ReplicatedStorage:WaitForChild("CharacterEvents")
+local child11 = child8:WaitForChild("SetNetworkOwner")
+local child12 = child10:WaitForChild("Struggle")
+local child13 = child9:WaitForChild("DestroyToy")
+local LocalPlayer = service5.LocalPlayer
+local character15 = LocalPlayer.Character
+LocalPlayer.CharacterAdded:Connect(function() end)
+_G.strength = 400
+_G.ToyToLoad = "BombMissile"
+_G.MaxMissiles = 9
+_G.BlobmanDelay = 0.005
+local child19 = LocalPlayer:WaitForChild("PlayerGui")
+local child20 = child19:WaitForChild("MenuGui")
+local child21 = child20:WaitForChild("Menu")
+local child22 = child21:WaitForChild("TabContents")
+local child23 = child22:WaitForChild("Toys")
+local child24 = child23:WaitForChild("Contents")
+local getChildren25 = child24:GetChildren()
+local child26 = workspace:FindFirstChild("LocalPlayerSpawnedInToys")
+local map30 = workspace.Map
+local isA32 = v:IsA("Part")
+_G.AntiAFK = isA32
+_G.WalkAntiAFK = false
+local VirtualUser = game:GetService("VirtualUser")
+local localPlayer35 = service5.LocalPlayer
+local idled36 = localPlayer35.Idled
+idled36:Connect(function() end)
+local CoreGui = game:GetService("CoreGui")
+local TweenService = game:GetService("TweenService")
+local Stats = game:GetService("Stats")
+local arahisWatermark45 = CoreGui.ArahisWatermark
+arahisWatermark45:Destroy()
+local instScreenGui47 = Instance.new("ScreenGui")
+instScreenGui47.Name = "ArahisWatermark"
+instScreenGui47.Parent = CoreGui
+instScreenGui47.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
+local instFrame48 = Instance.new("Frame")
+instFrame48.Name = "MainFrame"
+instFrame48.Parent = instScreenGui47
+instFrame48.BackgroundColor3 = Color3.fromRGB(25, 25, 25)
+instFrame48.BorderSizePixel = 0
+instFrame48.Position = UDim2.new(0, 20, 0, 20)
+instFrame48.Size = UDim2.new(0, 310, 0, 30)
+local instUICorner52 = Instance.new("UICorner")
+instUICorner52.CornerRadius = UDim.new(0, 5)
+instUICorner52.Parent = instFrame48
+local instUIStroke54 = Instance.new("UIStroke")
+instUIStroke54.Color = Color3.fromRGB(45, 45, 45)
+instUIStroke54.Thickness = 1
+instUIStroke54.Parent = instFrame48
+local instUIListLayout56 = Instance.new("UIListLayout")
+instUIListLayout56.Parent = instFrame48
+instUIListLayout56.FillDirection = Enum.FillDirection.Horizontal
+instUIListLayout56.HorizontalAlignment = Enum.HorizontalAlignment.Center
+instUIListLayout56.VerticalAlignment = Enum.VerticalAlignment.Center
+instUIListLayout56.SortOrder = Enum.SortOrder.LayoutOrder
+instUIListLayout56.Padding = UDim.new(0, 8)
+local instTextLabel59 = Instance.new("TextLabel")
+instTextLabel59.Name = "HubTitle"
+instTextLabel59.BackgroundTransparency = 1
+instTextLabel59.Font = Enum.Font.GothamBold
+instTextLabel59.Text = "Arahis Hub"
+instTextLabel59.TextColor3 = Color3.fromRGB(160, 130, 255)
+instTextLabel59.TextSize = 13
+instTextLabel59.AutomaticSize = Enum.AutomaticSize.X
+instTextLabel59.Size = UDim2.new(0, 0, 1, 0)
+instTextLabel59.LayoutOrder = 1
+instTextLabel59.Parent = instFrame48
+local instTextLabel62 = Instance.new("TextLabel")
+instTextLabel62.Name = "Sep1"
+instTextLabel62.BackgroundTransparency = 1
+instTextLabel62.Font = Enum.Font.GothamBold
+instTextLabel62.Text = "|"
+instTextLabel62.TextColor3 = Color3.fromRGB(60, 60, 60)
+instTextLabel62.TextSize = 13
+instTextLabel62.AutomaticSize = Enum.AutomaticSize.X
+instTextLabel62.Size = UDim2.new(0, 0, 1, 0)
+instTextLabel62.LayoutOrder = 2
+instTextLabel62.Parent = instFrame48
+local localPlayer64 = service5.LocalPlayer
+local instTextLabel66 = Instance.new("TextLabel")
+instTextLabel66.Name = "UserLabel"
+instTextLabel66.BackgroundTransparency = 1
+instTextLabel66.Font = Enum.Font.GothamBold
+instTextLabel66.Text = "LocalPlayer"
+instTextLabel66.TextColor3 = Color3.fromRGB(200, 200, 200)
+instTextLabel66.TextSize = 13
+instTextLabel66.AutomaticSize = Enum.AutomaticSize.X
+instTextLabel66.Size = UDim2.new(0, 0, 1, 0)
+instTextLabel66.LayoutOrder = 3
+instTextLabel66.Parent = instFrame48
+local instTextLabel69 = Instance.new("TextLabel")
+instTextLabel69.Name = "Sep2"
+instTextLabel69.BackgroundTransparency = 1
+instTextLabel69.Font = Enum.Font.GothamBold
+instTextLabel69.Text = "|"
+instTextLabel69.TextColor3 = Color3.fromRGB(60, 60, 60)
+instTextLabel69.TextSize = 13
+instTextLabel69.AutomaticSize = Enum.AutomaticSize.X
+instTextLabel69.Size = UDim2.new(0, 0, 1, 0)
+instTextLabel69.LayoutOrder = 4
+instTextLabel69.Parent = instFrame48
+local instTextLabel72 = Instance.new("TextLabel")
+instTextLabel72.Name = "FpsLabel"
+instTextLabel72.BackgroundTransparency = 1
+instTextLabel72.Font = Enum.Font.GothamBold
+instTextLabel72.Text = "FPS: --"
+instTextLabel72.TextColor3 = Color3.fromRGB(200, 200, 200)
+instTextLabel72.TextSize = 13
+instTextLabel72.AutomaticSize = Enum.AutomaticSize.X
+instTextLabel72.Size = UDim2.new(0, 0, 1, 0)
+instTextLabel72.LayoutOrder = 5
+instTextLabel72.Parent = instFrame48
+local instTextLabel75 = Instance.new("TextLabel")
+instTextLabel75.Name = "Sep3"
+instTextLabel75.BackgroundTransparency = 1
+instTextLabel75.Font = Enum.Font.GothamBold
+instTextLabel75.Text = "|"
+instTextLabel75.TextColor3 = Color3.fromRGB(60, 60, 60)
+instTextLabel75.TextSize = 13
+instTextLabel75.AutomaticSize = Enum.AutomaticSize.X
+instTextLabel75.Size = UDim2.new(0, 0, 1, 0)
+instTextLabel75.LayoutOrder = 6
+instTextLabel75.Parent = instFrame48
+local instTextLabel78 = Instance.new("TextLabel")
+instTextLabel78.Name = "PingLabel"
+instTextLabel78.BackgroundTransparency = 1
+instTextLabel78.Font = Enum.Font.GothamBold
+instTextLabel78.Text = "Ping: -- ms"
+instTextLabel78.TextColor3 = Color3.fromRGB(200, 200, 200)
+instTextLabel78.TextSize = 13
+instTextLabel78.AutomaticSize = Enum.AutomaticSize.X
+instTextLabel78.Size = UDim2.new(0, 0, 1, 0)
+instTextLabel78.LayoutOrder = 7
+instTextLabel78.Parent = instFrame48
+local res80 = os.clock()
+RunService.RenderStepped:Connect(function() end)
+local tab2 = window1:MakeTab({
+    Name = "Home",
+    Icon = "rbxassetid://10723407389",
+    PremiumOnly = false
+})
+local paragraph3 = tab2:AddParagraph("UI / Orion Lib", "Interface written to Orion Library")
+local paragraph4 = tab2:AddParagraph("Welcome!", "Welcome to Arahis hub, LocalPlayer! Thanks for using the script.")
+local toggle5 = tab2:AddToggle({
+    Name = "Anti AFK",
+    Default = true,
+    Callback = function(state) _G.AntiAFK = state end
+})
+local toggle6 = tab2:AddToggle({
+    Name = "Walk AFK",
+    Default = false,
+    Callback = function(state)
+        if state then
+            _G.WalkAntiAFK = true
+            task.spawn(function(...)
+                local move91 = localPlayer64.Character.Humanoid:Move(Vector3.new(0, 0, 0.10000000149011612))
+                task.wait(0.2)
+                local move93 = localPlayer64.Character.Humanoid:Move(Vector3.new(0, 0, -0.10000000149011612))
+                task.wait(10) 
+            end)
+        else
+            _G.WalkAntiAFK = false
+        end 
+    end
+})
+local tab7 = window1:MakeTab({
+    Name = "Combat",
+    Icon = "rbxassetid://10723404472",
+    PremiumOnly = false
+})
+local paragraph8 = tab7:AddParagraph("Combat Settings", "Adjust throwing force and extra effects")
+local slider9 = tab7:AddSlider({
+    Name = "Strength Power",
+    Default = 300,
+    Max = 10000,
+    Min = 300,
+    Increment = 1,
+    Color = Color3.fromRGB(255, 255, 255),
+    ValueName = "",
+    Callback = function(value) _G.strength = value end
+})
+local toggle10 = tab7:AddToggle({
+    Name = "Strength",
+    Default = false,
+    Callback = function(state)
+        local conn98
+        if state then
+            conn98 = workspace.ChildAdded:Connect(function() end)
+        else
+            conn98:Disconnect()
+        end 
+    end
+})
+local toggle11 = tab7:AddToggle({
+    Name = "Poison Grab",
+    Default = false,
+    Callback = function(state) if state then task.wait(0.03333333333333333) end end
+})
+local toggle12 = tab7:AddToggle({
+    Name = "Radioactive Grab",
+    Default = false,
+    Callback = function(state) if state then task.wait(0.03333333333333333) end end
+})
+local toggle13 = tab7:AddToggle({
+    Name = "Fire Grab",
+    Default = false,
+    Callback = function(state)
+        if state then
+            local child115 = workspace:FindFirstChild("GrabParts")
+            local child116 = child115:FindFirstChild("GrabPart")
+            local child117 = child116:FindFirstChild("WeldConstraint")
+            local child119 = child117:FindFirstChild("Head")
+            local child121 = child26:FindFirstChild("Campfire")
+            local child122 = child121:FindFirstChild("FirePlayerPart")
+            child122.Size = Vector3.new(7, 7, 7)
+            local position124 = child119.Position
+            child122.Position = position124
+            task.wait(0.3)
+        end 
+    end
+})
+local toggle14 = tab7:AddToggle({
+    Name = "Noclip Grab",
+    Default = false,
+    Callback = function(state)
+        if state then
+            local child126 = workspace:FindFirstChild("GrabParts")
+            local child127 = child126:FindFirstChild("GrabPart")
+            local child128 = child127:FindFirstChild("WeldConstraint")
+            local getChildren132 = child128:GetChildren()
+            workspace.GrabParts.GrabPart.WeldConstraint.Part1.CanCollide = false
+            child103.Head.CanCollide = false
+            workspace.GrabParts.GrabPart.WeldConstraint.HumanoidRootPart.CanCollide = false
+            task.wait(0.03333333333333333)
+        end 
+    end
+})
+local toggle15 = tab7:AddToggle({
+    Name = "Kick Grab",
+    Default = false,
+    Callback = function(state)
+        local conn146
+        local conn157
+        local conn160
+        if state then
+            local getPlayers137 = service5:GetPlayers()
+            local child142 = localPlayer64.Character.HumanoidRootPart:FindFirstChild("FirePlayerPart")
+            child142.Size = Vector3.new(4.5, 5.5, 4.5)
+            child142.CollisionGroup = "1"
+            child142.CanQuery = true
+            conn146 = localPlayer64.CharacterAdded:Connect(function() end)
+            local child150 = Players.OtherPlayer.Character:FindFirstChild("HumanoidRootPart")
+            local child153 = child150:FindFirstChild("FirePlayerPart")
+            child153.Size = Vector3.new(4.5, 5.5, 4.5)
+            child153.CollisionGroup = "1"
+            child153.CanQuery = true
+            conn157 = Players.OtherPlayer.CharacterAdded:Connect(function() end)
+            conn160 = service5.PlayerAdded:Connect(function() end)
+        else
+            conn146:Disconnect()
+            conn157:Disconnect()
+            conn160:Disconnect()
+            local getPlayers162 = service5:GetPlayers()
+            local child167 = localPlayer64.Character.HumanoidRootPart:FindFirstChild("FirePlayerPart")
+            child167.Size = Vector3.new(2.5, 5.5, 2.5)
+            child167.CollisionGroup = "Default"
+            child167.CanQuery = false
+            local child172 = Players.OtherPlayer.Character:FindFirstChild("HumanoidRootPart")
+            local child175 = child172:FindFirstChild("FirePlayerPart")
+            child175.Size = Vector3.new(2.5, 5.5, 2.5)
+            child175.CollisionGroup = "Default"
+            child175.CanQuery = false
+        end 
+    end
+})
+local toggle16 = tab7:AddToggle({
+    Name = "Kick Grab Anchor",
+    Default = false,
+    Callback = function(state) if state then task.wait(0.03333333333333333) end end
+})
+local toggle17 = tab7:AddToggle({
+    Name = "Fire All",
+    Default = false,
+    Callback = function(state)
+        if state then
+            local child187 = child26:FindFirstChild("Campfire")
+            child13:FireServer(child187)
+            task.wait(0.5)
+        end 
+    end
+})
+local tab18 = window1:MakeTab({
+    Name = "Local Player",
+    Icon = "rbxassetid://10747373176",
+    PremiumOnly = false
+})
+local toggle19 = tab18:AddToggle({
+    Name = "Crouch Speed",
+    Default = false,
+    Callback = function(state)
+        if state then
+            task.wait(0.03333333333333333)
+        else
+            localPlayer64.Character.Humanoid.WalkSpeed = 16
+        end 
+    end
+})
+local slider20 = tab18:AddSlider({
+    Name = "Set Crouch Speed",
+    Default = 300,
+    Max = 1000,
+    Min = 6,
+    Increment = 1,
+    Color = Color3.fromRGB(255, 255, 255),
+    ValueName = "",
+    Callback = function(value) upvalState1[68] = value end
+})
+local toggle21 = tab18:AddToggle({
+    Name = "Crouch Jump Power",
+    Default = false,
+    Callback = function(state)
+        if state then
+            task.wait(0.03333333333333333)
+        else
+            localPlayer64.Character.Humanoid.JumpPower = 24
+        end 
+    end
+})
+local slider22 = tab18:AddSlider({
+    Name = "Set Crouch Jump Power",
+    Default = 300,
+    Max = 1000,
+    Min = 6,
+    Increment = 1,
+    Color = Color3.fromRGB(255, 255, 255),
+    ValueName = "",
+    Callback = function(value) upvalState1[82] = value end
+})
+local tab23 = window1:MakeTab({
+    Name = "Object Grab",
+    Icon = "rbxassetid://10709782497",
+    PremiumOnly = false
+})
+local toggle24 = tab23:AddToggle({
+    Name = "Anchor Grab",
+    Default = false,
+    Callback = function(state)
+        if state then
+            local child198 = workspace:FindFirstChild("GrabParts")
+            local child199 = child198:FindFirstChild("GrabPart")
+            local child200 = child199:FindFirstChild("WeldConstraint")
+            local getChildren207 = service5:GetChildren()
+            local instHighlight212 = Instance.new("Highlight")
+            instHighlight212.DepthMode = Enum.HighlightDepthMode.Occluded
+            instHighlight212.FillTransparency = 1
+            instHighlight212.Name = "Highlight"
+            instHighlight212.OutlineColor = Color3.new(0, 0, 1)
+            instHighlight212.OutlineTransparency = 0.5
+            instHighlight212.Parent = child200
+            workspace.GrabParts.GrabPart.WeldConstraint.SoundPart:Destroy()
+            task.wait(0.03333333333333333)
+        end 
+    end
+})
+local button25 = tab23:AddButton({ Name = "Unanchor Parts", Callback = function()
+    end })
+local button26 = tab23:AddButton({ Name = "Disassemble Parts", Callback = function()
+    end })
+local toggle27 = tab23:AddToggle({
+    Name = "Auto Recover Dropped Parts",
+    Default = false,
+    Callback = function(state) if state then task.wait(0.02) end end
+})
+local button28 = tab23:AddButton({ Name = "Unanchor Header Part", Callback = function()
+    end })
+local tab29 = window1:MakeTab({
+    Name = "Anti Grab",
+    Icon = "rbxassetid://10734951847",
+    PremiumOnly = false
+})
+local toggle30 = tab29:AddToggle({
+    Name = "Anti Grab",
+    Default = false,
+    Callback = function(state)
+        local conn238
+        if state then
+            conn238 = RunService.Heartbeat:Connect(function() end)
+        else
+            conn238:Disconnect()
+        end 
+    end
+})
+local toggle31 = tab29:AddToggle({
+    Name = "Anti Kick Grab",
+    Default = false,
+    Callback = function(state)
+        local conn242
+        if state then
+            conn242 = RunService.Heartbeat:Connect(function() end)
+        else
+            conn242:Disconnect()
+        end 
+    end
+})
+local toggle32 = tab29:AddToggle({
+    Name = "Anti Explosion",
+    Default = false,
+    Callback = function(state)
+        local conn250
+        local conn270
+        if state then
+            local child247 = character15:WaitForChild("Humanoid")
+            local child248 = localPlayer64.Character.Humanoid:FindFirstChild("Ragdolled")
+            local getPropertyChangedSignal249 = child248:GetPropertyChangedSignal("Value")
+            conn250 = child248:GetPropertyChangedSignal("Value"):Connect(function()
+                local getChildren252 = character15:GetChildren()
+                local value254 = child248.Value
+                localPlayer64.Character.Head.Anchored = value254
+                local value256 = child248.Value
+                localPlayer64.Character.Torso.Anchored = value256
+                local value258 = child248.Value
+                localPlayer64.Character.HumanoidRootPart.Anchored = value258
+                local value260 = child248.Value
+                localPlayer64.Character["Left Leg"].Anchored = value260
+                local value262 = child248.Value
+                localPlayer64.Character["Right Leg"].Anchored = value262
+                local value264 = child248.Value
+                localPlayer64.Character["Left Arm"].Anchored = value264
+                local value266 = child248.Value
+                localPlayer64.Character["Right Arm"].Anchored = value266 
+            end)
+            conn270 = localPlayer64.CharacterAdded:Connect(function() end)
+        else
+            conn250:Disconnect()
+            conn270:Disconnect()
+        end 
+    end
+})
+local toggle33 = tab29:AddToggle({
+    Name = "Self Defense / Air Suspend",
+    Default = false,
+    Callback = function(state) if state then task.wait(0.02) end end
+})
+local tab34 = window1:MakeTab({
+    Name = "Blob Man",
+    Icon = "rbxassetid://10709782230",
+    PremiumOnly = false
+})
+local toggle35 = tab34:AddToggle({
+    Name = "Destroy Server",
+    Default = false,
+    Callback = function(state)
+        if state then
+            local makenotification36 = OrionLib:MakeNotification({
+                Name = "Error",
+                Content = "You must be mounted upon a blobman! Toggling off.",
+                Time = 4
+            })
+        end 
+    end
+})
+local slider37 = tab34:AddSlider({
+    Name = "Destroy Server Speed",
+    Default = 0.5,
+    Max = 1,
+    Min = 0.05,
+    Increment = 0.01,
+    Color = Color3.fromRGB(255, 255, 255),
+    ValueName = "",
+    Callback = function(value) _G.BlobmanDelay = value end
+})
+local tab38 = window1:MakeTab({
+    Name = "Fun / Troll",
+    Icon = "rbxassetid://10734964441",
+    PremiumOnly = false
+})
+local textbox39 = tab38:AddTextbox({
+    Name = "Number of coins",
+    Default = "",
+    TextDisappear = false,
+    Callback = function(text) end
+})
+local button40 = tab38:AddButton({
+    Name = "Get Coin",
+    Callback = function()
+        localPlayer64.PlayerGui.MenuGui.TopRight.CoinsFrame.CoinsDisplay.Coins.Text = tostring(0) 
+    end
+})
+local slider41 = tab38:AddSlider({
+    Name = "Offset",
+    Default = 10,
+    Max = 10,
+    Min = 1,
+    Increment = 5,
+    Color = Color3.fromRGB(255, 255, 255),
+    ValueName = "",
+    Callback = function(value) upvalState1[94] = value end
+})
+local textbox42 = tab38:AddTextbox({
+    Name = "Circle Radius",
+    Default = "",
+    TextDisappear = false,
+    Callback = function(text) end
+})
+local button43 = tab38:AddButton({
+    Name = "Decoy Follow",
+    Callback = function()
+        local items1 = {
+            Terrain,
+            workspace.Baseplate,
+            workspace.SpawnLocation,
+            character15,
+            localPlayer64.Character.Head,
+            localPlayer64.Character.Torso,
+            localPlayer64.Character.HumanoidRootPart,
+            localPlayer64.Character.HumanoidRootPart.FirePlayerPart,
+            localPlayer64.Character["Left Leg"],
+            localPlayer64.Character["Right Leg"],
+            localPlayer64.Character["Left Arm"],
+            localPlayer64.Character["Right Arm"],
+            localPlayer64.Character.Humanoid,
+            localPlayer64.Character.Humanoid.Ragdolled,
+            localPlayer64.Character.Animate,
+            workspace.CurrentCamera,
+            child26,
+            child26.Campfire,
+            child121.FirePlayerPart,
+            map30,
+            workspace.GrabParts,
+            child101.GrabPart,
+            child102.WeldConstraint,
+            workspace.GrabParts.GrabPart.WeldConstraint.Part1,
+            child103.Head,
+            workspace.GrabParts.GrabPart.WeldConstraint.HumanoidRootPart,
+            instHighlight212,
+            child102.WeldConstraint.Humanoid
+        }
+        local makenotification44 = OrionLib:MakeNotification({ Name = "Units Info", Content = "Got 0 units.", Time = 4 }) 
+    end
+})
+local button45 = tab38:AddButton({ Name = "Toggle Mode", Callback = function()
+print("error")
+    end })
+local button46 = tab38:AddButton({ Name = "Disconnect Clones", Callback = function()
+        print("error")
+    end })
+OrionLib:Init()
