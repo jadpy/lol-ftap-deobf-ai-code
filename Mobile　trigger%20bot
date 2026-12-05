@@ -1,0 +1,445 @@
+local flag1 = false
+local val1 = 117
+local val2 = 12385462382331
+local val3 = nil
+local val4 = nil
+local val5 = "Classic"
+local flag2 = false
+local flag3 = false
+local flag4 = true
+local val6 = 5
+local val7 = 1
+local flag5 = false
+local val8 = nil
+local val9 = 29.3
+local val10 = nil
+local val11 = 0.00001
+local val12 = nil
+local val13 = 0.05
+local val14 = nil
+local val15 = 0.1
+local val16 = nil
+local val17 = 0.008
+loadstring(game:HttpGet("https://raw.githubusercontent.com/GoofedLord/Ui/refs/heads/main/Repobackup"))()
+local LocalPlayer = game.Players.LocalPlayer
+local chatVersion10 = game:GetService("TextChatService").ChatVersion
+local chatted11 = LocalPlayer.Chatted
+chatted11:Connect(function() end)
+game.Players.PlayerAdded:Connect(function() end)
+local Library = loadstring(game:HttpGet("https://raw.githubusercontent.com/deividcomsono/Obsidian/main/Library.lua"))()
+local updatecolorsusingregistry1 = Library:UpdateColorsUsingRegistry()
+local window2 = Library:CreateWindow({
+    Title = "Mobile Trigger Bot",
+    Footer = "made by someone",
+    NotifySide = "Right",
+    Acrylic = false,
+    ShowCustomCursor = true,
+    Size = UDim2.new(0, 450, 0, 380),
+    ToggleKeybind = Enum.KeyCode.RightShift
+})
+local tab3 = window2:AddTab("Trigger", "rbxassetid://10709751830")
+local tab4 = window2:AddTab("Misc", "rbxassetid://10709751830")
+local tab5 = window2:AddTab("Discord", "rbxassetid://10747383819")
+local leftgroupbox6 = tab5:AddLeftGroupbox("Community")
+local label7 = leftgroupbox6:AddLabel("Join the Discord to meet other players")
+local label8 = leftgroupbox6:AddLabel("or friends to play with in FTAP")
+local label9 = leftgroupbox6:AddLabel("and get ranked!")
+local rightgroupbox10 = tab5:AddRightGroupbox("Invite Link")
+local button11 = rightgroupbox10:AddButton("Join Discord", function()
+    setclipboard("https://discord.gg/YFtzwDhxhQ")
+    Library:Notify() 
+end)
+local label12 = rightgroupbox10:AddLabel("Click the button above to copy")
+local label13 = rightgroupbox10:AddLabel("the Discord invite link.")
+local ambient18 = game.Lighting.Ambient
+local outdoorAmbient19 = game.Lighting.OutdoorAmbient
+local leftgroupbox14 = tab4:AddLeftGroupbox("Visual Shaders")
+local toggle15 = leftgroupbox14:AddToggle("ShaderMasterToggle", {
+    Text = "Enable Shader",
+    Default = false,
+    Tooltip = "Applies the selected preset. Turn off to reset lighting.",
+    Callback = function(state)
+        flag1 = state
+        if state then
+            game.Lighting.Brightness = 2
+            game.Lighting.ExposureCompensation = 0
+            game.Lighting.ClockTime = 14
+            game.Lighting.ColorShift_Bottom = Color3.fromRGB(0, 0, 0)
+            game.Lighting.ColorShift_Top = Color3.fromRGB(0, 0, 0)
+            game.Lighting.OutdoorAmbient = Color3.fromRGB(200, 200, 200)
+            game.Lighting.FogColor = Color3.fromRGB(192, 192, 192)
+            game.Lighting.FogEnd = 100000
+            game.Lighting.FogStart = 0
+            game.Lighting.ShadowSoftness = 0
+            game.Lighting.Ambient = Color3.fromRGB(120, 120, 120)
+            game.Lighting.Brightness = 2.25
+            game.Lighting.ExposureCompensation = 0.1
+            game.Lighting.ClockTime = 17.55
+            Library:Notify()
+        else
+            game.Lighting.Brightness = 2
+            game.Lighting.ExposureCompensation = 0
+            game.Lighting.ClockTime = 14
+            game.Lighting.ColorShift_Bottom = Color3.fromRGB(0, 0, 0)
+            game.Lighting.ColorShift_Top = Color3.fromRGB(0, 0, 0)
+            game.Lighting.OutdoorAmbient = outdoorAmbient19
+            game.Lighting.FogColor = Color3.fromRGB(192, 192, 192)
+            game.Lighting.FogEnd = 100000
+            game.Lighting.FogStart = 0
+            game.Lighting.ShadowSoftness = 0
+            game.Lighting.Ambient = ambient18
+            game.Lighting.GlobalShadows = true
+            Library:Notify()
+        end 
+    end
+})
+local dropdown16 = leftgroupbox14:AddDropdown("ShaderPresetDrop", {
+    Text = "Preset",
+    Default = "Classic",
+    Values = { "Classic", "Twilight", "Luminous", "Sandstorm", "Arctic" },
+    Multi = false,
+    Callback = function(option)
+        val1 = 54
+        val2 = 30637327487863
+        val3 = "active"
+        val4 = "selected"
+        val5 = option 
+    end
+})
+local leftgroupbox17 = tab4:AddLeftGroupbox("Gamepass")
+local toggle18 = leftgroupbox17:AddToggle("ReachToggle", {
+    Text = "Farther Reach",
+    Default = false,
+    Tooltip = "Forces the Farther Reach gamepass to apply. Auto-reapplies on respawn.",
+    Callback = function(state)
+        flag2 = state
+        if state then
+            local instBoolValue31 = Instance.new("BoolValue")
+            instBoolValue31.Name = "FartherReach"
+            instBoolValue31.Parent = LocalPlayer
+            instBoolValue31.Value = true
+            task.spawn(function(...)
+                instBoolValue31.Value = true
+                task.wait(0.3)
+                instBoolValue31.Value = true
+                task.wait(0.3) 
+            end)
+        else
+            local localPlayer34 = game.Players.LocalPlayer
+        end 
+    end
+})
+local localPlayer35 = game.Players.LocalPlayer
+localPlayer35.CharacterAdded:Connect(function() end)
+local toggle19 = leftgroupbox17:AddToggle("ColorsToggle", {
+    Text = "Colors",
+    Default = false,
+    Tooltip = "Enables the Multicolor Line gamepass.",
+    Callback = function(state)
+        flag3 = state
+        if state then task.spawn(function(...) task.wait(0.5) end) end 
+    end
+})
+local localPlayer40 = game.Players.LocalPlayer
+localPlayer40.CharacterAdded:Connect(function() end)
+local rightgroupbox20 = tab4:AddRightGroupbox("Beam Controls")
+local label21 = rightgroupbox20:AddLabel("\xe2\x96\xbc Color Modes")
+local toggle22 = rightgroupbox20:AddToggle("Rainbow", {
+    Text = "Rainbow Mode",
+    Default = false,
+    Tooltip = "Full spectrum rainbow animation",
+    Callback = function(state)
+        local conn46
+        if state then
+            Library:Notify()
+            conn46 = game:GetService("RunService").Heartbeat:Connect(function() end)
+        else
+            conn46:Disconnect()
+        end 
+    end
+})
+local divider23 = rightgroupbox20:AddDivider()
+local label24 = rightgroupbox20:AddLabel("\xe2\x96\xbc Texture Line")
+local dropdown25 = rightgroupbox20:AddDropdown("TextureSelect", {
+    Text = "Select Texture",
+    Default = "Gamepass",
+    Values = {
+        [1] = "Low Quality",
+        [10] = "Circle",
+        [11] = "Circle-Outline",
+        [12] = "Triangle",
+        [13] = "Triangle-Outline",
+        [14] = "Square",
+        [15] = "Square-Outline",
+        [16] = "Heart",
+        [17] = "Heart-Outline",
+        [18] = "Moon",
+        [19] = "Dots",
+        [2] = "Non-Gamepass",
+        [20] = "Bubble",
+        [21] = "Star",
+        [22] = "Robux",
+        [23] = "Roblox-Logo",
+        [24] = "Brick",
+        [25] = "Studs",
+        [26] = "Fire",
+        [27] = "Lazar",
+        [28] = "Spider-Web",
+        [29] = "Smoke",
+        [3] = "Gamepass",
+        [30] = "Audio-Visualiser",
+        [31] = "Pulse",
+        [32] = "Arrow",
+        [33] = "Arrow 2",
+        [4] = "Chain",
+        [5] = "Chain 2",
+        [6] = "Chain 3",
+        [7] = "Chain 4",
+        [8] = "Rope",
+        [9] = "Spring"
+    },
+    Multi = false,
+    Tooltip = "Choose which texture to apply",
+    Callback = function(option) Library:Notify() end
+})
+local toggle26 = rightgroupbox20:AddToggle("TextureLine", {
+    Text = "Enable Texture Line",
+    Default = true,
+    Tooltip = "Turn on the selected texture",
+    Callback = function(state)
+        flag4 = state
+        if state then Library:Notify() end 
+    end
+})
+local slider27 = rightgroupbox20:AddSlider("TextureSpeed", {
+    Text = "Scroll Speed",
+    Default = 5,
+    Max = 20,
+    Min = 0,
+    Rounding = 1,
+    Compact = true,
+    Tooltip = "How fast texture moves along beam",
+    Callback = function(value) val6 = value end
+})
+local divider28 = rightgroupbox20:AddDivider()
+local label29 = rightgroupbox20:AddLabel("\xe2\x96\xbc 3-Color Animation")
+local dropdown30 = rightgroupbox20:AddDropdown("Color1", {
+    Text = "Color 1",
+    Default = "Red",
+    Values = {
+        [1] = "Red",
+        [10] = "Black",
+        [2] = "Orange",
+        [3] = "Yellow",
+        [4] = "Green",
+        [5] = "Cyan",
+        [6] = "Blue",
+        [7] = "Purple",
+        [8] = "Pink",
+        [9] = "White"
+    },
+    Multi = false,
+    Callback = function(option)
+    end
+})
+local dropdown31 = rightgroupbox20:AddDropdown("Color2", {
+    Text = "Color 2",
+    Default = "Black",
+    Values = {
+        [1] = "Red",
+        [10] = "Black",
+        [2] = "Orange",
+        [3] = "Yellow",
+        [4] = "Green",
+        [5] = "Cyan",
+        [6] = "Blue",
+        [7] = "Purple",
+        [8] = "Pink",
+        [9] = "White"
+    },
+    Multi = false,
+    Callback = function(option)
+    end
+})
+local dropdown32 = rightgroupbox20:AddDropdown("Color3", {
+    Text = "Color 3",
+    Default = "White",
+    Values = {
+        [1] = "Red",
+        [10] = "Black",
+        [2] = "Orange",
+        [3] = "Yellow",
+        [4] = "Green",
+        [5] = "Cyan",
+        [6] = "Blue",
+        [7] = "Purple",
+        [8] = "Pink",
+        [9] = "White"
+    },
+    Multi = false,
+    Callback = function(option)
+    end
+})
+local slider33 = rightgroupbox20:AddSlider("AnimSpeed", {
+    Text = "Anim Speed",
+    Default = 1,
+    Max = 5,
+    Min = 0.1,
+    Rounding = 1,
+    Compact = true,
+    Tooltip = "Speed of color cycle",
+    Callback = function(value) val7 = value end
+})
+local toggle34 = rightgroupbox20:AddToggle("CustomAnim", {
+    Text = "Enable 3-Color Animation",
+    Default = false,
+    Tooltip = "Animate between 3 chosen colors",
+    Callback = function(state)
+        local conn57
+        if state then
+            Library:Notify()
+            conn57 = game:GetService("RunService").Heartbeat:Connect(function() end)
+        else
+            conn57:Disconnect()
+        end 
+    end
+})
+local divider35 = rightgroupbox20:AddDivider()
+local label36 = rightgroupbox20:AddLabel("\xe2\x96\xbc Custom Texture ID")
+local input37 = rightgroupbox20:AddInput("TextureID", {
+    Text = "Texture ID",
+    Default = "",
+    Placeholder = "e.g. 446111271",
+    Tooltip = "Enter rbxassetid:// number or just numbers",
+    Finished = true,
+    Numeric = false,
+    Callback = function(text) end
+})
+local button38 = rightgroupbox20:AddButton({
+    Text = "Apply Texture",
+    Tooltip = "Apply texture to your beams",
+    DoubleClick = false,
+    Func = function() Library:Notify() end
+})
+local button39 = rightgroupbox20:AddButton({
+    Text = "Remove Texture",
+    Tooltip = "Reset to default beam texture",
+    DoubleClick = false,
+    Func = function() Library:Notify() end
+})
+workspace.DescendantAdded:Connect(function() end)
+local character66 = localPlayer40.Character
+character66.DescendantAdded:Connect(function() end)
+character66.ChildAdded:Connect(function() end)
+localPlayer40.CharacterAdded:Connect(function() end)
+game:GetService("RunService").Heartbeat:Connect(function() end)
+task.spawn(function(...)
+    local CheckForGamepass81 = game.ReplicatedStorage.GamepassEvents.CheckForGamepass
+    local v83 = CheckForGamepass81:InvokeServer(20837132) 
+end)
+local leftgroupbox40 = tab3:AddLeftGroupbox("Trigger Bot")
+local rightgroupbox41 = tab3:AddRightGroupbox("Status")
+local label42 = rightgroupbox41:AddLabel("Status: Disabled")
+local label43 = rightgroupbox41:AddLabel("Cooldown: 0.55s (after release)")
+local toggle44 = leftgroupbox40:AddToggle("EnableTriggerBot", {
+    Text = "Enable Trigger Bot",
+    Default = false,
+    Tooltip = "Toggle trigger bot on/off",
+    Callback = function(state)
+        flag5 = state
+        local conn86
+        if state then
+            conn86 = game:GetService("RunService").Heartbeat:Connect(function() end)
+            label42:SetText("Status: Active")
+        else
+            conn86:Disconnect()
+            label42:SetText("Status: Disabled")
+        end 
+    end
+})
+local slider45 = leftgroupbox40:AddSlider("MaxDistance", {
+    Text = "Max Distance",
+    Default = 29.3,
+    Max = 30,
+    Min = 10,
+    Rounding = 1,
+    Tooltip = "Maximum grab range",
+    Callback = function(value)
+        val1 = 256
+        val2 = 23715687483805
+        val8 = "maxDistance"
+        val9 = value 
+    end
+})
+local slider46 = leftgroupbox40:AddSlider("PreGrabDelay", {
+    Text = "Pre Grab Delay",
+    Default = 0.00001,
+    Max = 0.5,
+    Min = 0,
+    Rounding = 5,
+    Tooltip = "Delay before grab (prediction)",
+    Callback = function(value)
+        val1 = 224
+        val2 = 8054713742965
+        val10 = "preGrabDelay"
+        val11 = value 
+    end
+})
+local slider47 = leftgroupbox40:AddSlider("PostGrabDelay", {
+    Text = "Post Grab Delay",
+    Default = 0.05,
+    Max = 0.5,
+    Min = 0,
+    Rounding = 2,
+    Tooltip = "Delay after grab release",
+    Callback = function(value)
+        val1 = 89
+        val2 = 8925756062389
+        val12 = "postGrabDelay"
+        val13 = value 
+    end
+})
+local slider48 = leftgroupbox40:AddSlider("TargetMemory", {
+    Text = "Target Memory",
+    Default = 0.1,
+    Max = 1,
+    Min = 0,
+    Rounding = 2,
+    Tooltip = "How long to remember target after losing sight",
+    Callback = function(value)
+        val1 = 197
+        val2 = 15746164803002
+        val14 = "targetMemoryDuration"
+        val15 = value 
+    end
+})
+local slider49 = leftgroupbox40:AddSlider("CheckThrottle", {
+    Text = "Check Throttle",
+    Default = 0.008,
+    Max = 0.1,
+    Min = 0.001,
+    Rounding = 3,
+    Tooltip = "Time between target checks",
+    Callback = function(value)
+        val1 = 8
+        val2 = 29924263776073
+        val16 = "checkThrottle"
+        val17 = value 
+    end
+})
+local slider50 = leftgroupbox40:AddSlider("Cooldown", {
+    Text = "Cooldown",
+    Default = 0.55,
+    Max = 3,
+    Min = 0.1,
+    Rounding = 2,
+    Tooltip = "Seconds between grabs (starts after release)",
+    Callback = function(value) label43:SetText("Cooldown: 0.55s (after release)") end
+})
+local label51 = rightgroupbox41:AddLabel("Pc but mobile")
+local label52 = rightgroupbox41:AddLabel("Dont mess with with the other stuff")
+local label53 = rightgroupbox41:AddLabel("Only use cooldown")
+local label54 = rightgroupbox41:AddLabel("Mobile fps are bad ")
+local label55 = rightgroupbox41:AddLabel("wont grab correctly due to 60fps")
+localPlayer40.CharacterAdded:Connect(function() end)
+task.spawn(function(...) task.wait(0.15) end)
