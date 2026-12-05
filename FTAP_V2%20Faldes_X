@@ -1,0 +1,645 @@
+local flag1 = false
+local val1 = 225
+local val2 = 17258779598667
+local val3 = nil
+local val4 = nil
+local Library = loadstring(game:HttpGet("https://raw.githubusercontent.com/deividcomsono/Obsidian/main/Library.lua"))()
+local ThemeManager = loadstring(game:HttpGet("https://raw.githubusercontent.com/deividcomsono/Obsidian/main/addons/ThemeManager.lua"))()
+local SaveManager = loadstring(game:HttpGet("https://raw.githubusercontent.com/deividcomsono/Obsidian/main/addons/SaveManager.lua"))()
+local players1 = game.Players
+local localPlayer4 = players1.LocalPlayer
+local touchEnabled6 = game:GetService("UserInputService").TouchEnabled
+print("Get Version...")
+local _http_res = game:HttpGet("https://raw.githubusercontent.com/Artss1/Faldes_X/refs/heads/main/Version")
+print("Version: 3")
+print("Current Version: 3")
+local map7 = workspace.Map
+local hole8 = map7.Hole
+local poisonBigHole9 = hole8.PoisonBigHole
+poisonBigHole9.ExtinguishPart.Size = Vector3.new(0.5, 0.5, 0.5)
+poisonBigHole9.ExtinguishPart.Transparency = 1
+local tex10 = poisonBigHole9.ExtinguishPart.Tex
+tex10.Transparency = 1
+task.spawn(function(...)
+    local waitres12 = game:GetService("RunService").Heartbeat:Wait()
+    task.wait(0.017406666666666668) 
+end)
+localPlayer4.CharacterAdded:Connect(function() end)
+local character17 = localPlayer4.Character
+local died18 = localPlayer4.Character.Humanoid.Died
+died18:Connect(function() flag1 = true end)
+local window1 = Library:CreateWindow({
+    Title = "Faldes_X   V3",
+    Footer = "Hello!suudaze155",
+    Icon = 92147420968826,
+    NotifySide = "Right",
+    AlwaysOnTop = true,
+    ShowCustomCursor = true
+})
+local tab2 = window1:AddTab("Main", "landmark")
+local tab3 = window1:AddTab("Combat", "hand-fist")
+local tab4 = window1:AddTab("Player", "user-round")
+local tab5 = window1:AddTab("Defense", "shield")
+local tab6 = window1:AddTab("Target", "crosshair")
+local tab7 = window1:AddTab("Aura", "shield-alert")
+local tab8 = window1:AddTab("Fun", "face-grinning")
+local tab9 = window1:AddTab("Keybind", "keyboard")
+local tab10 = window1:AddTab("Server", "server")
+local tab11 = window1:AddTab("Mics", "layout-dashboard")
+local tab12 = window1:AddTab("UI Settings", "settings")
+local groupbox13 = tab2:AddGroupbox({
+    Name = "Inf",
+    Description = "\xd0\x9e\xd0\xbf\xd0\xb8\xd1\x81\xd0\xb0\xd0\xbd\xd0\xb8\xd0\xb5",
+    IconName = "boxes",
+    Side = "Left",
+    Collapsed = false,
+    DisableCollapsing = false
+})
+local toggle14 = groupbox13:AddToggle("St", {
+    Text = "Rejoin",
+    Default = false,
+    Tooltip = "\xd0\x92\xd0\xba\xd0\xbb\xd1\x8e\xd1\x87\xd0\xb5\xd0\xbd\xd0\xb8\xd0\xb5 \xd1\x81\xd0\xb8\xd0\xbb\xd1\x8b",
+    DisabledTooltip = "\xd0\x9f\xd0\xbe\xd0\xb4\xd1\x81\xd0\xba\xd0\xb0\xd0\xb7\xd0\xba\xd0\xb0 \xd0\xba\xd0\xbe\xd0\xb3\xd0\xb4\xd0\xb0 \xd0\xbe\xd1\x82\xd0\xba\xd0\xbb\xd1\x8e\xd1\x87\xd0\xb5\xd0\xbd\xd0\xbe",
+    Disabled = false,
+    Visible = true,
+    Risky = false,
+    Callback = function(state)
+        -- [VDEOBF_UNRECOVERED] no observable side effects (likely local upvalue write inside VM; not recoverable)
+    end
+})
+local groupbox15 = tab3:AddGroupbox({
+    Name = "LineSetting",
+    Description = "\xd0\xbd\xd0\xb0\xd0\xb9\xd1\x82\xd1\x80\xd0\xbe\xd0\xb9\xd0\xba\xd0\xb0 \xd0\xbb\xd0\xb8\xd0\xbd\xd0\xb8\xd0\xb8\xd0\xb9 \xd0\xb8 \xd0\xb4\xd1\x80\xd1\x83\xd0\xb3\xd0\xbe\xd0\xb5",
+    IconName = "triangle-alert",
+    Side = "Left",
+    Collapsed = false,
+    DisableCollapsing = false
+})
+local slider16 = groupbox15:AddSlider("Str", {
+    Text = "Set Strengh",
+    Default = 0,
+    Max = 40000,
+    Min = 1,
+    Rounding = 1,
+    Compact = false,
+    Suffix = "%",
+    HideMax = false,
+    FormatDisplayValue = function(slider, value) end,
+    Callback = function(value)
+        val1 = 29
+        val2 = 7357976923447
+        val3 = "strength"
+        val4 = "Grab" 
+    end
+})
+local toggle17 = groupbox15:AddToggle("St", {
+    Text = "Toggle Strenght",
+    Default = false,
+    Tooltip = "\xd0\x92\xd0\xba\xd0\xbb\xd1\x8e\xd1\x87\xd0\xb5\xd0\xbd\xd0\xb8\xd0\xb5 \xd1\x81\xd0\xb8\xd0\xbb\xd1\x8b",
+    DisabledTooltip = "\xd0\x9f\xd0\xbe\xd0\xb4\xd1\x81\xd0\xba\xd0\xb0\xd0\xb7\xd0\xba\xd0\xb0 \xd0\xba\xd0\xbe\xd0\xb3\xd0\xb4\xd0\xb0 \xd0\xbe\xd1\x82\xd0\xba\xd0\xbb\xd1\x8e\xd1\x87\xd0\xb5\xd0\xbd\xd0\xbe",
+    Disabled = false,
+    Visible = true,
+    Risky = false,
+    Callback = function(state)
+        -- [VDEOBF_UNRECOVERED] no observable side effects (likely local upvalue write inside VM; not recoverable)
+    end
+})
+local groupbox18 = tab3:AddGroupbox({
+    Name = "Grab",
+    Description = "Grabs",
+    IconName = "boxes",
+    Side = "Right",
+    Collapsed = false,
+    DisableCollapsing = false
+})
+local toggle19 = groupbox18:AddToggle("St1", {
+    Text = "Trax Grab",
+    Default = false,
+    Tooltip = "\xd1\x82\xd1\x80\xd0\xb0\xd1\x85\xd0\xb0\xd0\xb5\xd0\xbc",
+    DisabledTooltip = "\xd0\x9f\xd0\xbe\xd0\xb4\xd1\x81\xd0\xba\xd0\xb0\xd0\xb7\xd0\xba\xd0\xb0 \xd0\xba\xd0\xbe\xd0\xb3\xd0\xb4\xd0\xb0 \xd0\xbe\xd1\x82\xd0\xba\xd0\xbb\xd1\x8e\xd1\x87\xd0\xb5\xd0\xbd\xd0\xbe",
+    Disabled = false,
+    Visible = true,
+    Risky = true,
+    Callback = function(state)
+        if state then
+            task.spawn(function(...)
+                workspace.suudaze155SpawnedInToys.InstrumentDrumSnare.SoundPart.CanCollide = false
+                workspace.suudaze155SpawnedInToys.InstrumentDrumSnare.SoundPart.Anchored = false
+                game:GetService("RunService").Heartbeat:Connect(function() end) 
+            end)
+        else
+            for _, v in pairs(stateMap1) do
+                for _, v2 in pairs(stateMap1) do
+                    v2.CanCollide = true 
+                end 
+            end
+        end 
+    end
+})
+local toggle20 = groupbox18:AddToggle("St2", {
+    Text = "VoidGrab",
+    Default = false,
+    Tooltip = "\xd0\xb2 \xd0\xb0\xd0\xb4",
+    DisabledTooltip = "\xd0\x9f\xd0\xbe\xd0\xb4\xd1\x81\xd0\xba\xd0\xb0\xd0\xb7\xd0\xba\xd0\xb0 \xd0\xba\xd0\xbe\xd0\xb3\xd0\xb4\xd0\xb0 \xd0\xbe\xd1\x82\xd0\xba\xd0\xbb\xd1\x8e\xd1\x87\xd0\xb5\xd0\xbd\xd0\xbe",
+    Disabled = false,
+    Visible = true,
+    Risky = false,
+    Callback = function(state)
+        -- [VDEOBF_UNRECOVERED] no observable side effects (likely local upvalue write inside VM; not recoverable)
+    end
+})
+local toggle21 = groupbox18:AddToggle("St3", {
+    Text = "Sky Grab",
+    Default = false,
+    Tooltip = "\xd0\xba \xd0\xb1\xd0\xbe\xd0\xb3\xd1\x83",
+    DisabledTooltip = "\xd0\x9f\xd0\xbe\xd0\xb4\xd1\x81\xd0\xba\xd0\xb0\xd0\xb7\xd0\xba\xd0\xb0 \xd0\xba\xd0\xbe\xd0\xb3\xd0\xb4\xd0\xb0 \xd0\xbe\xd1\x82\xd0\xba\xd0\xbb\xd1\x8e\xd1\x87\xd0\xb5\xd0\xbd\xd0\xbe",
+    Disabled = false,
+    Visible = true,
+    Risky = false,
+    Callback = function(state)
+        -- [VDEOBF_UNRECOVERED] no observable side effects (likely local upvalue write inside VM; not recoverable)
+    end
+})
+local toggle22 = groupbox18:AddToggle("St4", {
+    Text = "Spin Grab",
+    Default = false,
+    Tooltip = "\xd1\x81\xd0\xbf\xd0\xb8\xd0\xbd\xd0\xb5\xd1\x80",
+    DisabledTooltip = "\xd0\x9f\xd0\xbe\xd0\xb4\xd1\x81\xd0\xba\xd0\xb0\xd0\xb7\xd0\xba\xd0\xb0 \xd0\xba\xd0\xbe\xd0\xb3\xd0\xb4\xd0\xb0 \xd0\xbe\xd1\x82\xd0\xba\xd0\xbb\xd1\x8e\xd1\x87\xd0\xb5\xd0\xbd\xd0\xbe",
+    Disabled = false,
+    Visible = true,
+    Risky = false,
+    Callback = function(state)
+        -- [VDEOBF_UNRECOVERED] no observable side effects (likely local upvalue write inside VM; not recoverable)
+    end
+})
+local toggle23 = groupbox18:AddToggle("St5", {
+    Text = "Fling Grab",
+    Default = false,
+    Tooltip = "\xd1\x84\xd0\xbb\xd0\xb8\xd0\xbd\xd0\xb3",
+    DisabledTooltip = "\xd0\x9f\xd0\xbe\xd0\xb4\xd1\x81\xd0\xba\xd0\xb0\xd0\xb7\xd0\xba\xd0\xb0 \xd0\xba\xd0\xbe\xd0\xb3\xd0\xb4\xd0\xb0 \xd0\xbe\xd1\x82\xd0\xba\xd0\xbb\xd1\x8e\xd1\x87\xd0\xb5\xd0\xbd\xd0\xbe",
+    Disabled = false,
+    Visible = true,
+    Risky = false,
+    Callback = function(state)
+        -- [VDEOBF_UNRECOVERED] no observable side effects (likely local upvalue write inside VM; not recoverable)
+    end
+})
+local toggle24 = groupbox18:AddToggle("St5", {
+    Text = "InfZoom",
+    Default = false,
+    Tooltip = "\xd0\xbe\xd1\x82\xd1\x8f\xd0\xb6\xd0\xba\xd0\xb0",
+    DisabledTooltip = "\xd0\x9f\xd0\xbe\xd0\xb4\xd1\x81\xd0\xba\xd0\xb0\xd0\xb7\xd0\xba\xd0\xb0 \xd0\xba\xd0\xbe\xd0\xb3\xd0\xb4\xd0\xb0 \xd0\xbe\xd1\x82\xd0\xba\xd0\xbb\xd1\x8e\xd1\x87\xd0\xb5\xd0\xbd\xd0\xbe",
+    Disabled = false,
+    Visible = true,
+    Risky = false,
+    Callback = function(state)
+        local conn43
+        local conn46
+        if state then
+            conn43 = game:GetService("UserInputService").InputChanged:Connect(function(input, gameProcessedEvent) end)
+            conn46 = workspace.ChildAdded:Connect(function() end)
+        else
+            conn43:Disconnect()
+            conn46:Disconnect()
+        end 
+    end
+})
+local toggle25 = groupbox18:AddToggle("St5", {
+    Text = "NoclipGrab",
+    Default = false,
+    Tooltip = "\xd0\xbd\xd0\xbe\xd1\x83\xd0\xba\xd0\xbb\xd0\xb8\xd0\xbf \xd1\x87\xd0\xb5 \xd0\xbd\xd0\xb5\xd0\xbf\xd0\xbe\xd0\xbd\xd1\x8f\xd1\x82\xd0\xbd\xd0\xbe\xd0\xb3\xd0\xbe",
+    DisabledTooltip = "\xd0\x9f\xd0\xbe\xd0\xb4\xd1\x81\xd0\xba\xd0\xb0\xd0\xb7\xd0\xba\xd0\xb0 \xd0\xba\xd0\xbe\xd0\xb3\xd0\xb4\xd0\xb0 \xd0\xbe\xd1\x82\xd0\xba\xd0\xbb\xd1\x8e\xd1\x87\xd0\xb5\xd0\xbd\xd0\xbe",
+    Disabled = false,
+    Visible = true,
+    Risky = false,
+    Callback = function(state)
+        -- [VDEOBF_UNRECOVERED] no observable side effects (likely local upvalue write inside VM; not recoverable)
+    end
+})
+local toggle26 = groupbox18:AddToggle("St5", {
+    Text = "MasslessGrab",
+    Default = false,
+    Tooltip = "\xd1\x81\xd0\xb8\xd0\xbb\xd0\xb0\xd1\x87",
+    DisabledTooltip = "\xd0\x9f\xd0\xbe\xd0\xb4\xd1\x81\xd0\xba\xd0\xb0\xd0\xb7\xd0\xba\xd0\xb0 \xd0\xba\xd0\xbe\xd0\xb3\xd0\xb4\xd0\xb0 \xd0\xbe\xd1\x82\xd0\xba\xd0\xbb\xd1\x8e\xd1\x87\xd0\xb5\xd0\xbd\xd0\xbe",
+    Disabled = false,
+    Visible = true,
+    Risky = false,
+    Callback = function(state)
+        if state then
+            task.spawn(function(...)
+                for _, v in pairs(stateMap1) do
+                    workspace.GrabParts.DragPart.AlignOrientation.MaxAngularVelocity = math.huge
+                    workspace.GrabParts.DragPart.AlignOrientation.MaxTorque = math.huge
+                    workspace.GrabParts.DragPart.AlignOrientation.Responsiveness = 9999999999999
+                    workspace.GrabParts.DragPart.AlignPosition.MaxAxesForce = Vector3.new(math.huge, math.huge, math.huge)
+                    workspace.GrabParts.DragPart.AlignPosition.MaxForce = math.huge
+                    workspace.GrabParts.DragPart.AlignPosition.MaxVelocity = math.huge
+                    workspace.GrabParts.DragPart.AlignPosition.Responsiveness = 9999999999999
+                    v.AlignOrientation.MaxAngularVelocity = math.huge
+                    v.AlignOrientation.MaxTorque = math.huge
+                    v.AlignOrientation.Responsiveness = 9999999999999
+                    v.AlignPosition.MaxAxesForce = Vector3.new(math.huge, math.huge, math.huge)
+                    v.AlignPosition.MaxForce = math.huge
+                    v.AlignPosition.MaxVelocity = math.huge
+                    v.AlignPosition.Responsiveness = 9999999999999 
+                end
+                task.wait()
+                for _, v in pairs(stateMap1) do
+                    workspace.GrabParts.DragPart.AlignOrientation.MaxAngularVelocity = math.huge
+                    workspace.GrabParts.DragPart.AlignOrientation.MaxTorque = math.huge
+                    workspace.GrabParts.DragPart.AlignOrientation.Responsiveness = 9999999999999
+                    workspace.GrabParts.DragPart.AlignPosition.MaxAxesForce = Vector3.new(math.huge, math.huge, math.huge)
+                    workspace.GrabParts.DragPart.AlignPosition.MaxForce = math.huge
+                    workspace.GrabParts.DragPart.AlignPosition.MaxVelocity = math.huge
+                    workspace.GrabParts.DragPart.AlignPosition.Responsiveness = 9999999999999
+                    v.AlignOrientation.MaxAngularVelocity = math.huge
+                    v.AlignOrientation.MaxTorque = math.huge
+                    v.AlignOrientation.Responsiveness = 9999999999999
+                    v.AlignPosition.MaxAxesForce = Vector3.new(math.huge, math.huge, math.huge)
+                    v.AlignPosition.MaxForce = math.huge
+                    v.AlignPosition.MaxVelocity = math.huge
+                    v.AlignPosition.Responsiveness = 9999999999999 
+                end
+                task.wait() 
+            end)
+        end 
+    end
+})
+local groupbox27 = tab5:AddGroupbox({
+    Name = "Defense",
+    Description = "Def",
+    IconName = "boxes",
+    Side = "Left",
+    Collapsed = false,
+    DisableCollapsing = false
+})
+local toggle28 = groupbox27:AddToggle("St5", {
+    Text = "Anti Grab V1",
+    Default = false,
+    Tooltip = "Anti-Grab V1 \xd1\x85\xd0\xbe\xd1\x80\xd0\xbe\xd1\x88\xd0\xbe \xd1\x80\xd0\xb0\xd0\xb1\xd0\xbe\xd1\x82\xd0\xb0\xd0\xb5\xd1\x82 \xd0\xb2 \xd1\x81\xd0\xb2\xd1\x8f\xd0\xb7\xd0\xba\xd0\xb5 \xd1\x81 V2",
+    DisabledTooltip = "\xd0\x9f\xd0\xbe\xd0\xb4\xd1\x81\xd0\xba\xd0\xb0\xd0\xb7\xd0\xba\xd0\xb0 \xd0\xba\xd0\xbe\xd0\xb3\xd0\xb4\xd0\xb0 \xd0\xbe\xd1\x82\xd0\xba\xd0\xbb\xd1\x8e\xd1\x87\xd0\xb5\xd0\xbd\xd0\xbe",
+    Disabled = false,
+    Visible = true,
+    Risky = false,
+    Callback = function(state)
+        -- [VDEOBF_UNRECOVERED] no observable side effects (likely local upvalue write inside VM; not recoverable)
+    end
+})
+local toggle29 = groupbox27:AddToggle("St5", {
+    Text = "Anti Grab V2",
+    Default = false,
+    Tooltip = "Anti Grab V2",
+    DisabledTooltip = "\xd0\x9f\xd0\xbe\xd0\xb4\xd1\x81\xd0\xba\xd0\xb0\xd0\xb7\xd0\xba\xd0\xb0 \xd0\xba\xd0\xbe\xd0\xb3\xd0\xb4\xd0\xb0 \xd0\xbe\xd1\x82\xd0\xba\xd0\xbb\xd1\x8e\xd1\x87\xd0\xb5\xd0\xbd\xd0\xbe",
+    Disabled = false,
+    Visible = true,
+    Risky = false,
+    Callback = function(state)
+        local conn53
+        if state then
+            conn53 = game:GetService("RunService").Heartbeat:Connect(function() end)
+        else
+            conn53:Disconnect()
+        end 
+    end
+})
+local toggle30 = groupbox27:AddToggle("St5", {
+    Text = "Anti Grab House Tp",
+    Default = false,
+    Tooltip = "Anti Grab \xd1\x82\xd0\xb5\xd0\xbf\xd0\xb0\xd0\xb5\xd1\x82 \xd0\xba \xd0\xb4\xd0\xbe\xd0\xbc\xd1\x83",
+    DisabledTooltip = "PATCHED",
+    Disabled = true,
+    Visible = true,
+    Risky = false,
+    Callback = function(state)
+        local conn57
+        local conn60
+        if state then
+            conn57 = game:GetService("RunService").Heartbeat:Connect(function() end)
+            conn60 = localPlayer4.CharacterAdded:Connect(function() end)
+        else
+            conn57:Disconnect()
+            conn60:Disconnect()
+        end 
+    end
+})
+local toggle31 = groupbox27:AddToggle("St5", {
+    Text = "FightBack",
+    Default = false,
+    Tooltip = "\xd0\x9d\xd0\xb0\xd0\xb7\xd0\xb0\xd0\xb4 \xd0\xb2 \xd0\xb1\xd0\xbe\xd0\xb9",
+    DisabledTooltip = "\xd0\x9f\xd0\xbe\xd0\xb4\xd1\x81\xd0\xba\xd0\xb0\xd0\xb7\xd0\xba\xd0\xb0 \xd0\xba\xd0\xbe\xd0\xb3\xd0\xb4\xd0\xb0 \xd0\xbe\xd1\x82\xd0\xba\xd0\xbb\xd1\x8e\xd1\x87\xd0\xb5\xd0\xbd\xd0\xbe",
+    Disabled = false,
+    Visible = true,
+    Risky = false,
+    Callback = function(state)
+        if state then
+            task.spawn(function(...)
+                task.wait()
+                task.wait(0.1) 
+            end)
+        end 
+    end
+})
+local toggle32 = groupbox27:AddToggle("St5", {
+    Text = "Destroy All Gucci",
+    Default = false,
+    Tooltip = "Destroy All Gucci",
+    DisabledTooltip = "PATCHED",
+    Disabled = true,
+    Visible = true,
+    Risky = false,
+    Callback = function(state)
+        if state then
+            task.spawn(function(...)
+                while true do
+                    task.wait(2) 
+                end 
+            end)
+        end 
+    end
+})
+local toggle33 = groupbox27:AddToggle("St5", {
+    Text = "Anti Scticky",
+    Default = false,
+    Tooltip = "Anti Scticky",
+    DisabledTooltip = "\xd0\x9f\xd0\xbe\xd0\xb4\xd1\x81\xd0\xba\xd0\xb0\xd0\xb7\xd0\xba\xd0\xb0 \xd0\xba\xd0\xbe\xd0\xb3\xd0\xb4\xd0\xb0 \xd0\xbe\xd1\x82\xd0\xba\xd0\xbb\xd1\x8e\xd1\x87\xd0\xb5\xd0\xbd\xd0\xbe",
+    Disabled = false,
+    Visible = true,
+    Risky = false,
+    Callback = function(state)
+        if state then
+            localPlayer4.Character.Head.CanTouch = false
+            localPlayer4.Character.Head.CanQuery = false
+            localPlayer4.Character.Torso.CanTouch = false
+            localPlayer4.Character.Torso.CanQuery = false
+            localPlayer4.Character.HumanoidRootPart.CanTouch = false
+            localPlayer4.Character.HumanoidRootPart.CanQuery = false
+            localPlayer4.Character["Left Leg"].CanTouch = false
+            localPlayer4.Character["Left Leg"].CanQuery = false
+            localPlayer4.Character["Right Leg"].CanTouch = false
+            localPlayer4.Character["Right Leg"].CanQuery = false
+            localPlayer4.Character["Left Arm"].CanTouch = false
+            localPlayer4.Character["Left Arm"].CanQuery = false
+            localPlayer4.Character["Right Arm"].CanTouch = false
+            localPlayer4.Character["Right Arm"].CanQuery = false
+            localPlayer4.Character.CamPart.CanTouch = false
+            localPlayer4.Character.CamPart.CanQuery = false
+        else
+            localPlayer4.Character.Head.CanTouch = true
+            localPlayer4.Character.Head.CanQuery = true
+            localPlayer4.Character.Torso.CanTouch = true
+            localPlayer4.Character.Torso.CanQuery = true
+            localPlayer4.Character.HumanoidRootPart.CanTouch = true
+            localPlayer4.Character.HumanoidRootPart.CanQuery = true
+            localPlayer4.Character["Left Leg"].CanTouch = true
+            localPlayer4.Character["Left Leg"].CanQuery = true
+            localPlayer4.Character["Right Leg"].CanTouch = true
+            localPlayer4.Character["Right Leg"].CanQuery = true
+            localPlayer4.Character["Left Arm"].CanTouch = true
+            localPlayer4.Character["Left Arm"].CanQuery = true
+            localPlayer4.Character["Right Arm"].CanTouch = true
+            localPlayer4.Character["Right Arm"].CanQuery = true
+            localPlayer4.Character.CamPart.CanTouch = true
+            localPlayer4.Character.CamPart.CanQuery = true
+        end 
+    end
+})
+local toggle34 = groupbox27:AddToggle("St5", {
+    Text = "Anti Lag",
+    Default = false,
+    Tooltip = "Anti Lag",
+    DisabledTooltip = "\xd0\x9f\xd0\xbe\xd0\xb4\xd1\x81\xd0\xba\xd0\xb0\xd0\xb7\xd0\xba\xd0\xb0 \xd0\xba\xd0\xbe\xd0\xb3\xd0\xb4\xd0\xb0 \xd0\xbe\xd1\x82\xd0\xba\xd0\xbb\xd1\x8e\xd1\x87\xd0\xb5\xd0\xbd\xd0\xbe",
+    Disabled = false,
+    Visible = true,
+    Risky = false,
+    Callback = function(state)
+        localPlayer4.PlayerScripts.CharacterAndBeamMove.Disabled = state 
+    end
+})
+game:GetService("UserInputService").InputBegan:Connect(function(input, gameProcessedEvent) end)
+local toggle35 = groupbox27:AddToggle("St5", {
+    Text = "Anti Gucci (Blobman)",
+    Default = false,
+    Tooltip = "Anti Gucci (Blobman)",
+    DisabledTooltip = "\xd0\x9f\xd0\xbe\xd0\xb4\xd1\x81\xd0\xba\xd0\xb0\xd0\xb7\xd0\xba\xd0\xb0 \xd0\xba\xd0\xbe\xd0\xb3\xd0\xb4\xd0\xb0 \xd0\xbe\xd1\x82\xd0\xba\xd0\xbb\xd1\x8e\xd1\x87\xd0\xb5\xd0\xbd\xd0\xbe",
+    Disabled = false,
+    Visible = true,
+    Risky = false,
+    Callback = function(state)
+        if state then
+            localPlayer4.Character.HumanoidRootPart.CFrame = CFrame.new(0, 2, 0)
+            task.wait()
+            task.spawn(function(...)
+                while true do
+                    task.wait(0.035) 
+                end 
+            end)
+            local waitres91 = game:GetService("RunService").Heartbeat:Wait()
+            task.wait(0.017776666666666666)
+            local waitres93 = game:GetService("RunService").Heartbeat:Wait()
+            task.wait(0.018146666666666665)
+            local waitres95 = game:GetService("RunService").Heartbeat:Wait()
+            task.wait(0.018516666666666667)
+            local waitres97 = game:GetService("RunService").Heartbeat:Wait()
+            task.wait(0.017036666666666665)
+            local waitres99 = game:GetService("RunService").Heartbeat:Wait()
+        else
+            localPlayer4.Character.HumanoidRootPart.CFrame = CFrame.new(-30.386215209960938, -7.350404262542725, 25.320579528808594, 0, 0, 1, 0, 1, 0, -1, 0, 0)
+            localPlayer4.Character.Humanoid.Sit = false
+            task.wait(0.1)
+        end 
+    end
+})
+local toggle36 = groupbox27:AddToggle("St5", {
+    Text = "AntiGucciTrain",
+    Default = false,
+    Tooltip = "Anti Gucci (Blobman)",
+    DisabledTooltip = "\xd0\x9f\xd0\xbe\xd0\xb4\xd1\x81\xd0\xba\xd0\xb0\xd0\xb7\xd0\xba\xd0\xb0 \xd0\xba\xd0\xbe\xd0\xb3\xd0\xb4\xd0\xb0 \xd0\xbe\xd1\x82\xd0\xba\xd0\xbb\xd1\x8e\xd1\x87\xd0\xb5\xd0\xbd\xd0\xbe",
+    Disabled = false,
+    Visible = true,
+    Risky = false,
+    Callback = function(state)
+        local conn113
+        local conn116
+        if state then
+            conn113 = game:GetService("RunService").Heartbeat:Connect(function() end)
+            conn116 = localPlayer4.CharacterAdded:Connect(function() end)
+            task.spawn(function(...)
+                localPlayer4.Character.HumanoidRootPart.CFrame = CFrame.new(73.89628601074219, 368.99615478515625, 521.174072265625, -0.5266809463500977, -0.14396364986896515, -0.8377837538719177, 0.11308952420949936, 0.9649279713630676, -0.23690678179264069, 0.8425068855285645, -0.21951888501644135, -0.4919283986091614)
+                task.wait(0.1)
+                localPlayer4.Character.Humanoid.Sit = false
+                task.wait(0.05) 
+            end)
+        else
+            conn113:Disconnect()
+            conn116:Disconnect()
+            localPlayer4.Character.Humanoid.Sit = false
+        end 
+    end
+})
+local toggle37 = groupbox27:AddToggle("St5", {
+    Text = "AntiRagdoll",
+    Default = false,
+    Tooltip = "AntiRagdoll",
+    DisabledTooltip = "\xd0\x9f\xd0\xbe\xd0\xb4\xd1\x81\xd0\xba\xd0\xb0\xd0\xb7\xd0\xba\xd0\xb0 \xd0\xba\xd0\xbe\xd0\xb3\xd0\xb4\xd0\xb0 \xd0\xbe\xd1\x82\xd0\xba\xd0\xbb\xd1\x8e\xd1\x87\xd0\xb5\xd0\xbd\xd0\xbe",
+    Disabled = false,
+    Visible = true,
+    Risky = false,
+    Callback = function(state)
+        local conn141
+        local conn145
+        local conn150
+        local conn153
+        if state then
+            localPlayer4.Character.Humanoid.BreakJointsOnDeath = false
+            localPlayer4.Character.Humanoid.AutoRotate = true
+            conn141 = localPlayer4.Character.Humanoid:GetPropertyChangedSignal("AutoRotate"):Connect(function()
+                local autoRotate143 = localPlayer4.Character.Humanoid.AutoRotate 
+            end)
+            conn145 = localPlayer4.Character.Humanoid:GetPropertyChangedSignal("PlatformStand"):Connect(function()
+                local platformStand147 = localPlayer4.Character.Humanoid.PlatformStand 
+            end)
+            conn150 = game:GetService("RunService").RenderStepped:Connect(function() end)
+            conn153 = localPlayer4.CharacterAdded:Connect(function() end)
+        else
+            conn153:Disconnect()
+            conn141:Disconnect()
+            conn145:Disconnect()
+            conn150:Disconnect()
+            localPlayer4.Character.Humanoid.BreakJointsOnDeath = true
+        end 
+    end
+})
+local toggle38 = groupbox27:AddToggle("St5", {
+    Text = "AntiKillHamburger",
+    Default = false,
+    Tooltip = "AntiKillHamburger",
+    DisabledTooltip = "\xd0\x9f\xd0\xbe\xd0\xb4\xd1\x81\xd0\xba\xd0\xb0\xd0\xb7\xd0\xba\xd0\xb0 \xd0\xba\xd0\xbe\xd0\xb3\xd0\xb4\xd0\xb0 \xd0\xbe\xd1\x82\xd0\xba\xd0\xbb\xd1\x8e\xd1\x87\xd0\xb5\xd0\xbd\xd0\xbe",
+    Disabled = false,
+    Visible = true,
+    Risky = false,
+    Callback = function(state)
+        local conn158
+        if state then
+            conn158 = game:GetService("RunService").Heartbeat:Connect(function() end)
+        else
+            conn158:Disconnect()
+            local res162 = workspace.suudaze155SpawnedInToys.FoodHamburger.HoldPart.DropItemRemoteFunction:InvokeServer(workspace.suudaze155SpawnedInToys.FoodHamburger, CFrame.new(0, 300, 0), vector.zero)
+        end 
+    end
+})
+local toggle39 = groupbox27:AddToggle("St5", {
+    Text = "AntiBlobman Kill",
+    Default = false,
+    Tooltip = "AntiBlobman Kill",
+    DisabledTooltip = "\xd0\x9f\xd0\xbe\xd0\xb4\xd1\x81\xd0\xba\xd0\xb0\xd0\xb7\xd0\xba\xd0\xb0 \xd0\xba\xd0\xbe\xd0\xb3\xd0\xb4\xd0\xb0 \xd0\xbe\xd1\x82\xd0\xba\xd0\xbb\xd1\x8e\xd1\x87\xd0\xb5\xd0\xbd\xd0\xbe",
+    Disabled = false,
+    Visible = true,
+    Risky = false,
+    Callback = function(state)
+        local conn165
+        if state then
+            conn165 = game:GetService("RunService").Heartbeat:Connect(function() end)
+        else
+            conn165:Disconnect()
+        end 
+    end
+})
+local toggle40 = groupbox27:AddToggle("St5", {
+    Text = "removeAllAntiInput",
+    Default = false,
+    Tooltip = "remove All Anti-Input",
+    DisabledTooltip = "\xd0\x9f\xd0\xbe\xd0\xb4\xd1\x81\xd0\xba\xd0\xb0\xd0\xb7\xd0\xba\xd0\xb0 \xd0\xba\xd0\xbe\xd0\xb3\xd0\xb4\xd0\xb0 \xd0\xbe\xd1\x82\xd0\xba\xd0\xbb\xd1\x8e\xd1\x87\xd0\xb5\xd0\xbd\xd0\xbe",
+    Disabled = false,
+    Visible = true,
+    Risky = false,
+    Callback = function(state)
+        if state then
+            task.spawn(function(...)
+                workspace.DescendantAdded:Connect(function() end)
+                local holdPart172 = workspace["NOT New"].InstrumentWoodwindOcarina.HoldPart
+                local holdItemRemoteFunction173 = workspace["NOT New"].InstrumentWoodwindOcarina.HoldPart.HoldItemRemoteFunction
+                local res174 = workspace["NOT New"].InstrumentWoodwindOcarina.HoldPart.HoldItemRemoteFunction:InvokeServer(workspace["NOT New"].InstrumentWoodwindOcarina, character17) 
+            end)
+        end 
+    end
+})
+local toggle41 = groupbox27:AddToggle("St5", {
+    Text = "AntiPaint",
+    Default = false,
+    Tooltip = "\xd0\x92\xd0\xb0\xd1\x81 \xd0\xbd\xd0\xb5 \xd0\xbf\xd0\xbe\xd0\xba\xd1\x80\xd0\xb0\xd1\x81\xd1\x8f\xd1\x82",
+    DisabledTooltip = "\xd0\x9f\xd0\xbe\xd0\xb4\xd1\x81\xd0\xba\xd0\xb0\xd0\xb7\xd0\xba\xd0\xb0 \xd0\xba\xd0\xbe\xd0\xb3\xd0\xb4\xd0\xb0 \xd0\xbe\xd1\x82\xd0\xba\xd0\xbb\xd1\x8e\xd1\x87\xd0\xb5\xd0\xbd\xd0\xbe",
+    Disabled = false,
+    Visible = true,
+    Risky = false,
+    Callback = function(state)
+        local conn177
+        if state then
+            PaintPlayerPart.Archivable = true
+            conn177 = workspace.DescendantAdded:Connect(function() end)
+        else
+            conn177:Disconnect()
+            PaintPlayerPart.Parent = workspace["NOT New"].OvenMicrowaveWhite
+        end 
+    end
+})
+local toggle42 = groupbox27:AddToggle("St5", {
+    Text = "Anti Fire",
+    Default = false,
+    Tooltip = "\xd0\x90\xd0\xbd\xd1\x82\xd0\xb8 \xd0\xbe\xd0\xb3\xd0\xbe\xd0\xbd\xd1\x8c",
+    DisabledTooltip = "\xd0\x9f\xd0\xbe\xd0\xb4\xd1\x81\xd0\xba\xd0\xb0\xd0\xb7\xd0\xba\xd0\xb0 \xd0\xba\xd0\xbe\xd0\xb3\xd0\xb4\xd0\xb0 \xd0\xbe\xd1\x82\xd0\xba\xd0\xbb\xd1\x8e\xd1\x87\xd0\xb5\xd0\xbd\xd0\xbe",
+    Disabled = false,
+    Visible = true,
+    Risky = false,
+    Callback = function(state)
+        local conn188
+        if state then
+            conn188 = game:GetService("RunService").Heartbeat:Connect(function() end)
+        else
+            conn188:Disconnect()
+            poisonBigHole9.ExtinguishPart.CFrame = CFrame.new(58.0753173828125, -71.446044921875, 271.346923828125, -1.1920928955078125e-07, 0, -1.0000001192092896, 0, 1, 0, 1.0000001192092896, 0, -1.1920928955078125e-07)
+        end 
+    end
+})
+local toggle43 = groupbox27:AddToggle("St5", {
+    Text = "Anti Explosion",
+    Default = false,
+    Tooltip = "Anti Explosion",
+    DisabledTooltip = "\xd0\x9f\xd0\xbe\xd0\xb4\xd1\x81\xd0\xba\xd0\xb0\xd0\xb7\xd0\xba\xd0\xb0 \xd0\xba\xd0\xbe\xd0\xb3\xd0\xb4\xd0\xb0 \xd0\xbe\xd1\x82\xd0\xba\xd0\xbb\xd1\x8e\xd1\x87\xd0\xb5\xd0\xbd\xd0\xbe",
+    Disabled = false,
+    Visible = true,
+    Risky = false,
+    Callback = function(state)
+        local conn200
+        local conn203
+        if state then
+            conn200 = workspace.ChildAdded:Connect(function() end)
+            conn203 = localPlayer4.CharacterAdded:Connect(function() end)
+        else
+            conn200:Disconnect()
+            conn203:Disconnect()
+        end 
+    end
+})
+local toggle44 = groupbox27:AddToggle("St5", {
+    Text = "Anti Void",
+    Default = false,
+    Tooltip = "Anti Void",
+    DisabledTooltip = "\xd0\x9f\xd0\xbe\xd0\xb4\xd1\x81\xd0\xba\xd0\xb0\xd0\xb7\xd0\xba\xd0\xb0 \xd0\xba\xd0\xbe\xd0\xb3\xd0\xb4\xd0\xb0 \xd0\xbe\xd1\x82\xd0\xba\xd0\xbb\xd1\x8e\xd1\x87\xd0\xb5\xd0\xbd\xd0\xbe",
+    Disabled = false,
+    Visible = true,
+    Risky = false,
+    Callback = function(state)
+        if state then
+            workspace.FallenPartsDestroyHeight = -1000
+        else
+            workspace.FallenPartsDestroyHeight = -100
+        end 
+    end
+})
+local cb206 = function(state)
+    if not state then
+        for _, v in pairs(stateMap1) do
+            v.Anchored = false 
+        end
+    end 
+end
