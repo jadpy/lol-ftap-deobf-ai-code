@@ -1,0 +1,2134 @@
+    upv_24 = game:GetService("Players")
+    upv_25 = game:GetService("RunService")
+    upv_26 = game:GetService("UserInputService")
+    upv_27 = game:GetService("ReplicatedStorage")
+    upv_28 = upv_24.LocalPlayer
+    upv_29 = upv_28:WaitForChild("PlayerGui")
+    x = { "Stickman", "UFO", "Sword", "Spider" }
+    for i, val in ipairs(x) do
+        pcall(function()
+            upv_29:FindFirstChild(val):Destroy()
+        end)
+    end
+    upv_26.MouseIconEnabled = true
+    upv_31 = upv_26.TouchEnabled and not upv_26.MouseEnabled
+    upv_32 = Instance.new("ScreenGui")
+    upv_32.Name = "Stickman"
+    upv_32.ResetOnSpawn = false
+    upv_32.DisplayOrder = 100
+    upv_32.Parent = upv_29
+    X = Instance.new("Frame")
+    X.Size = UDim2.fromOffset(280, 560)
+    X.Position = UDim2.new(0.1, 0, 0.14, 0)
+    X.BackgroundColor3 = Color3.fromRGB(16, 16, 22)
+    X.BorderSizePixel = 0
+    X.Active = true
+    r_54 = function(arg1, arg2)
+        return math.atan2(math.sin(arg2 - arg1), math.cos(arg2 - arg1))
+    end
+    X.Draggable = not upv_31
+    X.Parent = upv_32
+    Instance.new("UICorner", X).CornerRadius = UDim.new(0, 10)
+    x = Instance.new("TextLabel")
+    x.Size = UDim2.new(1, -40, 0, 26)
+    x.Position = UDim2.fromOffset(12, 6)
+    x.BackgroundTransparency = 1
+    x.Text = "Stickman"
+    x.TextColor3 = Color3.fromRGB(240, 240, 255)
+    x.TextSize = 15
+    r_46 = function(arg1, arg2)
+        for i, val in ipairs(arg1:GetDescendants()) do
+            if val:IsA("BasePart") then
+                val.Anchored = false
+                val.CanCollide = arg2
+                val.AssemblyLinearVelocity = Vector3.zero
+                val.AssemblyAngularVelocity = Vector3.zero
+                val.Massless = true
+                pcall(function()
+                    val:SetNetworkOwner(upv_28)
+                end)
+            end
+        end
+    end
+    r_49 = function(arg1)
+        local upv_192
+        for idx, val in ipairs(arg1) do
+            if val and val.Parent then
+                for i, val in ipairs(val:GetDescendants()) do
+                    upv_192 = val
+                    if upv_192:IsA("BasePart") then
+                        pcall(function()
+                            upv_192.CanCollide = true
+                            upv_192:SetNetworkOwner(nil)
+                        end)
+                    end
+                end
+            end
+        end
+    end
+    x.Font = Enum.Font.GothamBold
+    x.TextXAlignment = Enum.TextXAlignment.Left
+    x.Parent = X
+    textButton = Instance.new("TextButton")
+    textButton.Size = UDim2.fromOffset(24, 24)
+    textButton.Position = UDim2.new(1, -30, 0, 6)
+    textButton.BackgroundColor3 = Color3.fromRGB(190, 40, 40)
+    textButton.Text = "X"
+    textButton.TextColor3 = Color3.new(1, 1, 1)
+    textButton.TextSize = 13
+    textButton.Font = Enum.Font.GothamBold
+    textButton.Parent = X
+    i = Instance.new("UICorner", textButton)
+    r_47 = function(arg1)
+        local soundpart = arg1:FindFirstChild("SoundPart", true)
+        if soundpart and soundpart:IsA("BasePart") then
+            return soundpart
+        end
+        if arg1:FindFirstChildOfClass("Humanoid") then
+            local a = { "HumanoidRootPart", "Torso", "UpperTorso", "Head" }
+            for i, val in ipairs(a) do
+                local S = arg1:FindFirstChild(val)
+                if S and S:IsA("BasePart") then
+                    return S
+                end
+            end
+        end
+        return arg1:FindFirstChildWhichIsA("BasePart", true)
+    end
+    i.CornerRadius = UDim.new(0, 6)
+    upv_47 = Instance.new("TextButton")
+    upv_47.Size = UDim2.fromOffset(256, 32)
+    upv_47.Position = UDim2.fromOffset(12, 38)
+    upv_47.BackgroundColor3 = Color3.fromRGB(45, 45, 58)
+    upv_47.Text = "Stickman  •  OFF"
+    upv_47.TextColor3 = Color3.new(1, 1, 1)
+    upv_47.TextSize = 14
+    upv_47.Font = Enum.Font.GothamBold
+    upv_47.Parent = X
+    Instance.new("UICorner", upv_47).CornerRadius = UDim.new(0, 7)
+    c = Instance.new("TextButton")
+    c.Size = UDim2.fromOffset(256, 32)
+    r_59 = function(arg1, arg2, arg3)
+        local stickmanflingattach = arg1:FindFirstChild("StickmanFlingAttach")
+        if stickmanflingattach then
+            stickmanflingattach:Destroy()
+        end
+        local attachment0 = Instance.new("Attachment")
+        attachment0.Name = "StickmanFlingAttach"
+        attachment0.Parent = arg1
+        local stickmanflingforce = Instance.new("VectorForce")
+        stickmanflingforce.Name = "StickmanFlingForce"
+        stickmanflingforce.Attachment0 = attachment0
+        stickmanflingforce.RelativeTo = Enum.ActuatorRelativeTo.World
+        stickmanflingforce.ApplyAtCenterOfMass = true
+        local S = arg1.AssemblyMass
+        if not S or S <= 0 then
+            S = 1
+        end
+        stickmanflingforce.Force = arg2 * S * upv_52
+        stickmanflingforce.Parent = arg1
+        local stickmanflingangvel = Instance.new("BodyAngularVelocity")
+        stickmanflingangvel.Name = "StickmanFlingAngVel"
+        stickmanflingangvel.AngularVelocity = arg3
+        stickmanflingangvel.MaxTorque = Vector3.new(math.huge, math.huge, math.huge)
+        stickmanflingangvel.P = 12500
+        stickmanflingangvel.Parent = arg1
+        return attachment0, stickmanflingforce, stickmanflingangvel
+    end
+    c.Position = UDim2.fromOffset(12, 76)
+    c.BackgroundColor3 = Color3.fromRGB(55, 110, 185)
+    c.Text = "3rd Person + Zoom 500"
+    c.TextColor3 = Color3.new(1, 1, 1)
+    c.TextSize = 13
+    c.Font = Enum.Font.GothamBold
+    c.Parent = X
+    r_61 = function(arg1)
+        local L
+        local partowner = arg1:FindFirstChild("PartOwner", true)
+        local d = nil
+        local h
+        if partowner then
+            h = pcall
+            local M_1, M_2 = pcall(function()
+                return partowner.Value
+            end)
+            L = M_2
+            if M_1 then
+                h = L
+                d = L
+            end
+        end
+        local k
+        if d and (d ~= "" and d ~= upv_28.Name) then
+            L = upv_24:FindFirstChild(d)
+            if L then
+                return L
+            end
+        end
+        L = math.huge
+        local a = nil
+        k = upv_38[arg1] or arg1:GetPivot().Position
+        for i, val in ipairs(upv_24:GetPlayers()) do
+            if val ~= upv_28 and val.Character then
+                local j = val.Character:FindFirstChild("HumanoidRootPart")
+                if j then
+                    local X = (j.Position - k).Magnitude
+                    if X < L then
+                        a = val
+                        L = X
+                    end
+                end
+            end
+        end
+        return a
+    end
+    Instance.new("UICorner", c).CornerRadius = UDim.new(0, 7)
+    upv_56 = Instance.new("TextButton")
+    upv_56.Size = UDim2.fromOffset(256, 28)
+    upv_56.Position = UDim2.fromOffset(12, 114)
+    upv_56.BackgroundColor3 = Color3.fromRGB(160, 70, 50)
+    upv_56.Text = "Reclaim Ownership"
+    upv_56.TextColor3 = Color3.new(1, 1, 1)
+    upv_56.TextSize = 13
+    upv_56.Font = Enum.Font.Gotham
+    upv_56.Parent = X
+    Instance.new("UICorner", upv_56).CornerRadius = UDim.new(0, 6)
+    upv_61 = Instance.new("TextLabel")
+    upv_61.Size = UDim2.fromOffset(256, 36)
+    upv_61.Position = UDim2.fromOffset(12, 148)
+    upv_61.BackgroundTransparency = 1
+    upv_61.Text = "Needs 10× LadderLightBrown + 1× PalletLightBrown"
+    upv_61.TextColor3 = Color3.fromRGB(160, 160, 180)
+    upv_61.TextSize = 12
+    upv_61.Font = Enum.Font.Gotham
+    upv_61.TextWrapped = true
+    upv_61.Parent = X
+    upv_63 = Instance.new("TextButton")
+    upv_63.Size = UDim2.fromOffset(124, 26)
+    upv_63.Position = UDim2.fromOffset(12, 190)
+    upv_63.BackgroundColor3 = Color3.fromRGB(50, 130, 140)
+    upv_63.Text = "Highlight: OFF"
+    upv_63.TextColor3 = Color3.new(1, 1, 1)
+    upv_63.TextSize = 12
+    upv_63.Font = Enum.Font.GothamBold
+    upv_63.Parent = X
+    Instance.new("UICorner", upv_63).CornerRadius = UDim.new(0, 6)
+    upv_65 = Instance.new("TextButton")
+    upv_65.Size = UDim2.fromOffset(124, 26)
+    r_64 = function(arg1, arg2)
+        if not upv_49 then
+            if upv_34[arg1] then
+                upv_34[arg1]:Destroy()
+                upv_34[arg1] = nil
+            end
+            return
+        end
+        local h = upv_34[arg1]
+        local d = h
+        if not h or not d.Parent then
+            d = Instance.new("Highlight")
+            d.Adornee = arg1
+            d.DepthMode = Enum.HighlightDepthMode.AlwaysOnTop
+            d.FillTransparency = 0.45
+            d.OutlineTransparency = 0
+            d.Parent = arg1
+            upv_34[arg1] = d
+        end
+        local fillcolor = arg2 == "me" and Color3.fromRGB(0, 255, 90) or Color3.fromRGB(255, 40, 40)
+        d.FillColor = fillcolor
+        d.OutlineColor = fillcolor
+    end
+    upv_65.Position = UDim2.fromOffset(144, 190)
+    upv_65.BackgroundColor3 = Color3.fromRGB(160, 100, 50)
+    upv_65.Text = "AutoTP: OFF"
+    upv_65.TextColor3 = Color3.new(1, 1, 1)
+    upv_65.TextSize = 12
+    upv_65.Font = Enum.Font.GothamBold
+    upv_65.Parent = X
+    Instance.new("UICorner", upv_65).CornerRadius = UDim.new(0, 6)
+    upv_71 = Instance.new("TextButton")
+    upv_71.Size = UDim2.fromOffset(256, 26)
+    r_57 = function(arg1, arg2, arg3)
+        if arg1 < arg3 then
+            return arg2 - 2 * arg2 * (arg1 / arg3), 0
+        end
+        return -arg2 + 2 * arg2 * ((arg1 - arg3) / (1 - arg3) * ((arg1 - arg3) / (1 - arg3)) * (3 - 2 * ((arg1 - arg3) / (1 - arg3)))), math.sin(math.pi * ((arg1 - arg3) / (1 - arg3)))
+    end
+    upv_71.Position = UDim2.fromOffset(12, 222)
+    r_56 = function(arg1, arg2, arg3, arg4)
+        local k = workspace:Raycast(Vector3.new(arg1, arg3 + 14, arg2), Vector3.new(0, -34, 0), arg4)
+        if k then
+            return math.clamp(k.Position.Y, arg3 - 12, arg3 + 12)
+        end
+        return arg3
+    end
+    upv_71.BackgroundColor3 = Color3.fromRGB(160, 50, 50)
+    upv_71.Text = "Fling Stealers: OFF"
+    upv_71.TextColor3 = Color3.new(1, 1, 1)
+    upv_71.TextSize = 12
+    upv_71.Font = Enum.Font.GothamBold
+    upv_71.Parent = X
+    Instance.new("UICorner", upv_71).CornerRadius = UDim.new(0, 6)
+    N7 = Instance.new("TextLabel")
+    N7.Size = UDim2.fromOffset(256, 56)
+    N7.Position = UDim2.fromOffset(12, 254)
+    N7.BackgroundTransparency = 1
+    N7.Text = "WASD move • LCtrl run • Space jump (x2)\n1-6 emotes (moving cancels loops)\nG grab • 7 inspect • 8 throw • 9 drop\n(toys, players & NPCs)"
+    N7.TextColor3 = Color3.fromRGB(200, 200, 220)
+    N7.TextSize = 11
+    N7.Font = Enum.Font.Gotham
+    N7.TextWrapped = true
+    N7.TextXAlignment = Enum.TextXAlignment.Left
+    N7.TextYAlignment = Enum.TextYAlignment.Top
+    r_58 = function(arg1)
+        local G = upv_68[arg1]
+        if not G then
+            return
+        end
+        upv_68[arg1] = nil
+        if G.force and G.force.Parent then
+            G.force:Destroy()
+        end
+        if G.angVel and G.angVel.Parent then
+            G.angVel:Destroy()
+        end
+        if G.attach and G.attach.Parent then
+            G.attach:Destroy()
+        end
+    end
+    N7.Parent = X
+    f = Instance.new
+    r_50 = function(arg1)
+        local C, y, n, h, r, f, N7, F7
+        local G = arg1:GetPivot()
+        local d = Vector3.one * math.huge
+        local L = -Vector3.one * math.huge
+        local a
+        local M
+        for idx, v in ipairs(arg1:GetDescendants()) do
+            if v:IsA("BasePart") then
+                local t = v.Size / 2
+                local x = { -1, 1 }
+                for idx, val in ipairs(x) do
+                    C = { -1, 1 }
+                    for idx, o in ipairs(C) do
+                        y = { -1, 1 }
+                        for i, l in ipairs(y) do
+                            n = G:PointToObjectSpace((v.CFrame * CFrame.new(t.X * val, t.Y * o, t.Z * l)).Position)
+                            h = Vector3.new
+                            r = math.min(d.X, n.X)
+                            d = h(r, math.min(d.Y, n.Y), math.min(d.Z, n.Z))
+                            h = Vector3.new
+                            f = math.max(L.X, n.X)
+                            N7 = math.max(L.Y, n.Y)
+                            r = math.max
+                            F7 = { math.max(L.Z, n.Z) }
+                            L = h(f, N7, unpack(F7))
+                        end
+                    end
+                end
+            end
+        end
+        a = L - d
+        M = 1
+        if (L - d).Y >= (L - d).X and a.Y >= a.Z then
+            M = 2
+        elseif a.Z >= a.X and a.Z >= a.Y then
+            M = 3
+        end
+        return { size = a, center = (L + d) / 2, longAxis = M }
+    end
+    F7 = f("TextLabel")
+    F7.Size = UDim2.fromOffset(256, 20)
+    F7.Position = UDim2.fromOffset(12, 532)
+    F7.BackgroundTransparency = 1
+    F7.Text = "base credits to @antiadvertisement on discord"
+    F7.TextColor3 = Color3.fromRGB(120, 200, 255)
+    F7.TextSize = 11
+    r_43 = function(arg1)
+        local partowner = arg1:FindFirstChild("PartOwner", true)
+        if not partowner then
+            return "server"
+        end
+        local ok_2, result = pcall(function()
+            return partowner.Value
+        end)
+        if not ok_2 or (result == nil or result == "") then
+            return "server"
+        elseif result == upv_28.Name then
+            return "me"
+        else
+            return "other"
+        end
+    end
+    F7.Font = Enum.Font.Gotham
+    F7.TextXAlignment = Enum.TextXAlignment.Left
+    F7.Parent = X
+    r_63 = function()
+        for key, val in pairs(upv_34) do
+            if val then
+                val:Destroy()
+            end
+            upv_34[key] = nil
+        end
+    end
+    f = { { "1  Griddy", "Griddy" }, { "2  Backflip", "Backflip" }, { "3  Wave", "Wave" }, { "4  Crouch", "Crouch" }, { "5  Somersault", "Somersault" }, { "6  Jumping Jacks", "JumpingJacks" } }
+    B7 = {  }
+    upv_79 = 1
+    upv_77 = 392.4
+    upv_89 = 20
+    upv_90 = 22 + Vector3.new(11.5, 1.5, 11.5).Y / 2 + 5.75
+    upv_91 = 44
+    r_53 = function(arg1, arg2, arg3, arg4, arg5)
+        local M = arg2 - arg1
+        local g = (arg2 - arg1).Magnitude
+        if g < 0.001 then
+            M = Vector3.new(0, -1, 0)
+            g = 0.001
+        end
+        local S = M / g
+        g = math.clamp(g, math.abs(arg3 - arg4) + 0.05, arg3 + arg4 - 0.05)
+        local v
+        local j = math.sqrt(math.max(arg3 * arg3 - (arg3 * arg3 - arg4 * arg4 + g * g) / (2 * g) * ((arg3 * arg3 - arg4 * arg4 + g * g) / (2 * g)), 0))
+        v = arg5 - S * arg5:Dot(S)
+        if v.Magnitude < 0.001 then
+            local X = S:Cross(Vector3.xAxis)
+            v = X
+            if X.Magnitude < 0.001 then
+                v = S:Cross(Vector3.zAxis)
+            end
+        end
+        return arg1 + S * ((arg3 * arg3 - arg4 * arg4 + g * g) / (2 * g)) + v.Unit * j, arg1 + S * g
+    end
+    upv_49 = false
+    upv_73 = false
+    upv_99 = false
+    upv_101 = workspace:FindFirstChild(upv_28.Name .. "SpawnedInToys")
+    r_42 = function()
+        upv_101 = workspace:FindFirstChild(upv_28.Name .. "SpawnedInToys")
+        local u = {  }
+        if not upv_101 then
+            return u
+        end
+        for i, val in ipairs(upv_101:GetChildren()) do
+            if val:IsA("Model") and (val.Name == "LadderLightBrown" or val.Name == "PalletLightBrown") then
+                table.insert(u, val)
+            end
+        end
+        return u
+    end
+    upv_103 = { [Enum.KeyCode.One] = "Griddy", [Enum.KeyCode.Two] = "Backflip", [Enum.KeyCode.Three] = "Wave", [Enum.KeyCode.Four] = "Crouch", [Enum.KeyCode.Five] = "Somersault", [Enum.KeyCode.Six] = "JumpingJacks" }
+    upv_104 = false
+    upv_105 = nil
+    upv_109 = nil
+    upv_112 = nil
+    upv_107 = nil
+    upv_113 = nil
+    upv_111 = {  }
+    upv_114 = {  }
+    upv_106 = {  }
+    r_45 = function(arg1)
+        local partowner
+        local upv_195 = arg1
+        if not upv_195 or not upv_195.Parent then
+            return
+        end
+        local function upv_196(arg1)
+            local k
+            if not upv_104 or (not upv_195 or not upv_195.Parent) then
+                return
+            end
+            if arg1 == "" or arg1 ~= upv_28.Name then
+                local G = upv_28.Character
+                k = G and G:FindFirstChild("HumanoidRootPart")
+                if k then
+                    local partowner = k.CFrame
+                    k.CFrame = CFrame.new(upv_195:GetPivot().Position)
+                    k.CFrame = partowner
+                end
+            end
+        end
+        local function upv_197(arg1)
+            local upv_214 = arg1
+            if not upv_214 or not upv_214:IsA("StringValue") then
+                return
+            end
+            upv_196(upv_214.Value)
+            table.insert(upv_111, upv_214:GetPropertyChangedSignal("Value"):Connect(function()
+                upv_196(upv_214.Value)
+            end))
+        end
+        partowner = upv_195:FindFirstChild("PartOwner", true)
+        if partowner and partowner:IsA("StringValue") then
+            upv_197(partowner)
+        end
+        table.insert(upv_111, upv_195.DescendantAdded:Connect(function(arg1)
+            if arg1:IsA("StringValue") and arg1.Name == "PartOwner" then
+                upv_197(arg1)
+            end
+        end))
+    end
+    upv_115 = {  }
+    upv_108 = nil
+    upv_110 = 16
+    upv_116 = 50
+    upv_118 = 7.2
+    upv_119 = Vector3.zero
+    upv_122 = workspace.Gravity
+    upv_121 = 0
+    upv_126 = 0
+    r_44 = function()
+        for i, val in ipairs(upv_111) do
+            if val and val.Connected then
+                val:Disconnect()
+            end
+        end
+        upv_111 = {  }
+    end
+    r_55 = function()
+        local filterdescendantsinstances = { upv_108 }
+        local G
+        for i, val in ipairs(upv_115) do
+            table.insert(filterdescendantsinstances, val)
+        end
+        if upv_28.Character then
+            table.insert(filterdescendantsinstances, upv_28.Character)
+        end
+        if upv_101 then
+            table.insert(filterdescendantsinstances, upv_101)
+        end
+        G = RaycastParams.new()
+        G.FilterType = Enum.RaycastFilterType.Exclude
+        G.FilterDescendantsInstances = filterdescendantsinstances
+        G.RespectCanCollide = true
+        return G
+    end
+    upv_43 = nil
+    upv_127 = true
+    upv_50 = nil
+    r_51 = function(arg1, arg2)
+        local upv_198 = arg1
+        if not upv_198 or not upv_198.Parent then
+            return
+        end
+        local h = upv_106[upv_198]
+        pcall(function()
+            upv_198:PivotTo(h and arg2 * CFrame.new(-h.center) or arg2)
+        end)
+    end
+    upv_70 = nil
+    upv_64 = false
+    upv_60 = nil
+    upv_72 = nil
+    upv_67 = false
+    upv_134 = 8
+    upv_74 = false
+    upv_117 = false
+    upv_54 = {  }
+    upv_38 = {  }
+    upv_68 = {  }
+    r_67 = function(arg1)
+        if not upv_104 or (not upv_43 or upv_70) then
+            return
+        elseif arg1 == "Crouch" then
+            upv_64 = not upv_64
+            upv_50 = nil
+            return
+        elseif not upv_127 then
+            return
+        else
+            if arg1 == "Backflip" or arg1 == "Somersault" then
+                upv_50 = nil
+                upv_64 = false
+                if arg1 == "Backflip" then
+                    upv_70 = { kind = arg1, t = 0, dur = math.clamp(0.7543323139653415, 0.7, 1.5) * 0.95 }
+                    upv_130 = 148
+                    upv_127 = false
+                else
+                    upv_70 = { kind = arg1, t = 0, dur = 0.8 }
+                end
+                return
+            end
+            if upv_50 and upv_50.name == arg1 then
+                upv_50 = nil
+                return
+            end
+            upv_64 = false
+            upv_50 = { name = arg1, t = 0 }
+            upv_55 = 0
+            return
+        end
+    end
+    r_41 = function(arg1, arg2)
+        upv_101 = workspace:FindFirstChild(upv_28.Name .. "SpawnedInToys")
+        local d = {  }
+        if not upv_101 then
+            return d
+        end
+        for i, val in ipairs(upv_101:GetChildren()) do
+            if val:IsA("Model") and val.Name == arg1 then
+                table.insert(d, val)
+                if #d >= arg2 then
+                    break
+                end
+            end
+        end
+        return d
+    end
+    upv_136 = Vector3.zero
+    r_39 = function(arg1, arg2)
+        return arg1.RigType == Enum.HumanoidRigType.R6 and 3 or arg1.HipHeight + arg2.Size.Y / 2
+    end
+    r_40 = function(arg1)
+        if arg1.WalkSpeed ~= 0 then
+            arg1.WalkSpeed = 0
+        end
+        if arg1.UseJumpPower then
+            if arg1.JumpPower ~= 0 then
+                arg1.JumpPower = 0
+            end
+        elseif arg1.JumpHeight ~= 0 then
+            arg1.JumpHeight = 0
+        end
+        if not arg1.PlatformStand then
+            arg1.PlatformStand = true
+        end
+        if arg1.AutoRotate then
+            arg1.AutoRotate = false
+        end
+        if arg1.CameraOffset ~= Vector3.new(0, 25, 0) then
+            arg1.CameraOffset = Vector3.new(0, 25, 0)
+        end
+    end
+    upv_135 = false
+    upv_137 = function()
+        return upv_26:GetFocusedTextBox() ~= nil
+    end
+    upv_138 = function(arg1, arg2, arg3)
+        return arg1 + (arg2 - arg1) * arg3
+    end
+    upv_139 = r_39
+    upv_140 = r_40
+    upv_146 = r_46
+    r_66 = function(arg1, arg2)
+        if arg1 == "Griddy" then
+            local d = arg2 * 9
+            local L = math.sin(arg2 * 9)
+            local h = { hipH = 37 - math.abs(math.cos(arg2 * 9)) * 3, sway = L * 3, twist = L * 0.22, lean = 0.1, feet = {  }, hands = {  }, poles = {  } }
+            h.feet[-1] = Vector3.new(-4.8 + 6 * L, math.max(L, 0) * 6, -5 * L)
+            h.feet[1] = Vector3.new(4.8 + 6 * L, math.max(-L, 0) * 6, 5 * L)
+            local S = { -1, 1 }
+            for i, val in ipairs(S) do
+                h.hands[val] = Vector3.new(val * 38, 16 + val * math.sin(d) * 12, -6)
+                h.poles[val] = Vector3.new(val * 0.3, -1, 0.3)
+            end
+            return h
+        elseif arg1 == "Wave" then
+            local h = { twist = -0.08, feet = {  }, hands = {  }, poles = {  } }
+            h.hands[1] = Vector3.new(14 + math.sin(arg2 * 8) * 9, 42, -4)
+            h.poles[1] = Vector3.new(1, -0.5, 0.3)
+            return h
+        elseif arg1 == "JumpingJacks" then
+            local h = 0.5 - 0.5 * math.cos(2 * math.pi * (arg2 * 2.2 % 1))
+            local L = h
+            local a = math.abs(math.sin(2 * math.pi * (arg2 * 2.2 % 1))) * 5
+            local M = upv_138(4.8, 17, h)
+            h = { hipH = math.sqrt(math.max(1681 - (M - 4.2) * (M - 4.2), 100)) + a, feet = {  }, hands = {  }, poles = {  } }
+            h.feet[-1] = Vector3.new(-M, a * 0.6, 0)
+            h.feet[1] = Vector3.new(M, a * 0.6, 0)
+            local X = { -1, 1 }
+            local remove = L * 2.7
+            for i, val in ipairs(X) do
+                h.hands[val] = Vector3.new(val * (6.2 + 41 * math.sin(remove)), 20 - 41 * math.cos(remove), 0)
+                h.poles[val] = Vector3.new(0, 0, 1)
+            end
+            return h
+        else
+            return nil
+        end
+    end
+    upv_148 = function(arg1)
+        if not arg1 or not arg1.Parent then
+            return
+        end
+        local upv_200 = r_47(arg1)
+        if upv_200 then
+            local upv_201 = upv_27:FindFirstChild("GrabEvents")
+            upv_201 = upv_201 and upv_201:FindFirstChild("SetNetworkOwner")
+            if upv_201 then
+                pcall(function()
+                    upv_201:FireServer(upv_200, CFrame.new(upv_200.Position))
+                end)
+            end
+        end
+    end
+    upv_151 = r_51
+    upv_152 = function(arg1, arg2, arg3, arg4)
+        local t
+        if (arg3 - arg2).Magnitude < 0.001 then
+            return
+        end
+        local unit = (arg3 - arg2).Unit
+        local g = arg4:Dot(unit)
+        local M = arg4 - unit * g
+        g = (arg4 - unit * g).Magnitude
+        if g < 0.05 then
+            local v = math.abs
+            local S = math.abs(unit.X) > 0.9 and Vector3.zAxis
+            local k = S or Vector3.xAxis
+            M = k - unit * k:Dot(unit)
+        end
+        local S = (arg2 + arg3) * 0.5
+        M = M.Unit
+        local v = upv_106[arg1] and upv_106[arg1].longAxis
+        local U = v or 2
+        v = (v or 2) == 2
+        if v then
+            t = CFrame.fromMatrix(S, M, unit, M:Cross(unit))
+        elseif U == 1 then
+            t = CFrame.fromMatrix(S, unit, M, unit:Cross(M))
+        else
+            t = CFrame.fromMatrix(S, M, unit:Cross(M), unit)
+        end
+        upv_151(arg1, t)
+    end
+    r_65 = function(arg1)
+        local k
+        if upv_117 or (not arg1 or not arg1.Parent) then
+            return
+        end
+        local character = upv_28.Character
+        k = character and character:FindFirstChild("HumanoidRootPart")
+        if not k then
+            return
+        end
+        upv_117 = true
+        upv_35 = k.CFrame
+        local L = upv_38[arg1] or arg1:GetPivot().Position
+        if (k.Position - L).Magnitude > 28 then
+            k.CFrame = CFrame.new(L + Vector3.new(0, 8, 0))
+            k.AssemblyLinearVelocity = Vector3.zero
+            task.wait(0.1)
+        end
+        for i = 1, 8 do
+            if not upv_104 or not arg1.Parent then
+                break
+            end
+            upv_148(arg1)
+            upv_146(arg1, false)
+            task.wait(0.1)
+            if r_43(arg1) == "me" then
+                break
+            end
+        end
+        local a = upv_28.Character and upv_28.Character:FindFirstChild("HumanoidRootPart")
+        if a and upv_35 then
+            a.CFrame = upv_35
+            a.AssemblyLinearVelocity = Vector3.zero
+        end
+        upv_35 = nil
+        upv_117 = false
+    end
+    upv_154 = r_54
+    upv_155 = r_55
+    upv_156 = r_56
+    upv_157 = r_57
+    upv_160 = function(character, arg2)
+        if not character or character == upv_28 then
+            return
+        end
+        local character_2 = character.Character
+        if not character_2 then
+            return
+        end
+        local h = character_2:FindFirstChild("HumanoidRootPart")
+        local L = h
+        h = not h
+        if h then
+            return
+        end
+        local a = os.clock()
+        if upv_54[character] and a - upv_54[character] < 0.8 then
+            return
+        end
+        upv_54[character] = a
+        r_58(character)
+        local M = L.Position - arg2
+        if M.Magnitude < 0.001 then
+            M = Vector3.new(math.random(-1, 1), 0, math.random(-1, 1))
+        end
+        M = Vector3.new(M.X, 0, M.Z)
+        if M.Magnitude < 0.001 then
+            M = Vector3.new(1, 0, 0)
+        end
+        local U = M.Unit * 1800 + Vector3.new(0, 700, 0)
+        local v = Vector3.new(math.random(-8, 8), math.random(-8, 8), math.random(-8, 8))
+        local humanoid = character_2:FindFirstChildOfClass("Humanoid")
+        if humanoid then
+            pcall(function()
+                humanoid.PlatformStand = true
+                humanoid:ChangeState(Enum.HumanoidStateType.Physics)
+            end)
+        end
+        local W_1, W_2, W_3 = r_59(L, U, v, character)
+        upv_68[character] = { endTime = os.clock() + 1.4, attach = W_1, force = W_2, angVel = W_3, vel = U, spin = v }
+        upv_61.Text = "Launched " .. character.Name .. " (network steal)"
+    end
+    upv_162 = function()
+        local t
+        if not upv_99 then
+            for key in pairs(upv_68) do
+                r_58(key)
+            end
+            return
+        end
+        local u = os.clock()
+        for key, val in pairs(upv_68) do
+            if u >= val.endTime then
+                r_58(key)
+            else
+                local g = key.Character
+                if not g then
+                    r_58(key)
+                else
+                    local h = g:FindFirstChild("HumanoidRootPart")
+                    local S = h
+                    h = not h
+                    if h then
+                        r_58(key)
+                    else
+                        local remove = not val.force or not val.force.Parent
+                        if remove then
+                            local x = { r_59(S, val.vel, val.spin, key) }
+                            local v = x[3]
+                            t = x[2]
+                            val.attach = x[1]
+                            val.force = t
+                            val.angVel = v
+                        end
+                        local upv_203 = g:FindFirstChildOfClass("Humanoid")
+                        t = upv_203 and not upv_203.PlatformStand
+                        if t then
+                            pcall(function()
+                                upv_203.PlatformStand = true
+                                upv_203:ChangeState(Enum.HumanoidStateType.Physics)
+                            end)
+                        end
+                    end
+                end
+            end
+        end
+    end
+    for idx, val in ipairs(f) do
+        r_73 = Instance.new("TextButton")
+        r_73.Size = UDim2.fromOffset(122, 26)
+        r_73.Position = UDim2.fromOffset(idx % 2 == 1 and 12 or 146, 316 + math.floor((idx - 1) / 2) * 30)
+        r_73.BackgroundColor3 = Color3.fromRGB(60, 50, 95)
+        r_73.Text = val[1]
+        r_73.TextColor3 = Color3.new(1, 1, 1)
+        r_73.TextSize = 12
+        r_73.Font = Enum.Font.GothamBold
+        r_73.Parent = X
+        Instance.new("UICorner", r_73).CornerRadius = UDim.new(0, 6)
+        r_73.MouseButton1Click:Connect(function()
+            r_67(val[2])
+        end)
+        B7[val[2]] = r_73
+    end
+    r_69 = type(isnetworkowner) == "function" and isnetworkowner
+    r_72 = function()
+        local filterdescendantsinstances = {  }
+        if upv_108 then
+            table.insert(filterdescendantsinstances, upv_108)
+        end
+        local G
+        for i, val in ipairs(upv_115) do
+            table.insert(filterdescendantsinstances, val)
+        end
+        if upv_28.Character then
+            table.insert(filterdescendantsinstances, upv_28.Character)
+        end
+        G = RaycastParams.new()
+        G.FilterType = Enum.RaycastFilterType.Exclude
+        G.FilterDescendantsInstances = filterdescendantsinstances
+        G.RespectCanCollide = false
+        return G
+    end
+    r_74 = function(arg1)
+        local G = arg1
+        while G and G ~= workspace do
+            if G:IsA("Model") then
+                local d = G:FindFirstChildOfClass("Humanoid")
+                if d or G:FindFirstChild("SoundPart", true) then
+                    break
+                end
+            end
+            G = G.Parent
+        end
+        return nil
+        return G
+    end
+    upv_169 = r_69 or nil
+    r_69 = function(arg1)
+        return arg1 * arg1 * (3 - 2 * arg1)
+    end
+    r_75 = function(arg1)
+        if r_43(arg1) == "me" then
+            return true
+        end
+        if upv_169 then
+            local G = r_47(arg1)
+            if G then
+                local a_1, a_2 = pcall(upv_169, G)
+                if a_1 and a_2 then
+                    return true
+                end
+            end
+        end
+        return false
+    end
+    r_70 = function(arg1)
+        local G = upv_24:GetPlayerFromCharacter(arg1)
+        if G then
+            return G.Name
+        end
+        local parent = arg1.Parent
+        if parent and parent.Name:match("SpawnedInToys$") then
+            return parent.Name:gsub("SpawnedInToys$", "")
+        end
+        return arg1:FindFirstChildOfClass("Humanoid") and "NPC" or "?"
+    end
+    r_76 = function(arg1, arg2, arg3)
+        local upv_204 = arg1
+        for key, val in pairs(upv_204.parts) do
+            if key and key.Parent then
+                key.CanCollide = val[1]
+                key.Massless = val[2]
+                key.AssemblyLinearVelocity = arg2 or Vector3.zero
+                key.AssemblyAngularVelocity = Vector3.zero
+            end
+        end
+        if upv_204.hum then
+            local upv_205 = upv_204.hum
+            task.delay(arg3 or 0.3, function()
+                if upv_205 and upv_205.Parent then
+                    pcall(function()
+                        upv_205.PlatformStand = upv_204.humPS
+                        upv_205:ChangeState(Enum.HumanoidStateType.GettingUp)
+                    end)
+                end
+            end)
+        end
+    end
+    r_71 = function(arg1)
+        local currentcamera = workspace.CurrentCamera
+        local L = arg1
+        local viewportsize = currentcamera.ViewportSize
+        if arg1 then
+            L = Vector2.new(viewportsize.X / 2, viewportsize.Y / 2)
+        end
+        local k = L or upv_26:GetMouseLocation()
+        return currentcamera:ViewportPointToRay(k.X, k.Y)
+    end
+    r_82 = function()
+        local upv_206 = upv_60
+        if not upv_206 then
+            return
+        end
+        if not upv_206.model.Parent then
+            upv_60 = nil
+            upv_72 = nil
+            return
+        end
+        if r_43(upv_206.model) ~= "me" then
+            upv_148(upv_206.model)
+        end
+        for key in pairs(upv_206.parts) do
+            if key and key.Parent then
+                key.CanCollide = false
+                key.Massless = true
+            end
+        end
+        if upv_206.hum and (upv_206.hum.Parent and not upv_206.hum.PlatformStand) then
+            pcall(function()
+                upv_206.hum.PlatformStand = true
+            end)
+        end
+    end
+    r_83 = function(arg1, arg2, arg3, arg4, arg5)
+        local U, t, g, S
+        local M = math.clamp(arg3 * 0.7, 6, 22)
+        if arg2 then
+            U = Vector3.new(arg1 * M, 20 - 6, -(14 + arg3 * 0.3))
+            t = Vector3.new(arg1 * M, 20 + 8, -(16 + arg3 * 0.3))
+            g = Vector3.new(arg1 * M * 0.6, 20 + 20, 12)
+            S = Vector3.new(arg1 * M * 0.6, 20 + 2, -34)
+        elseif arg1 ~= 1 then
+            return nil
+        else
+            U = Vector3.new(10, 20 - 10, -18)
+            t = Vector3.new(8, 20 + 12, -16)
+            g = Vector3.new(10, 20 + 16, 18)
+            S = Vector3.new(8, 20 + 4, -34)
+        end
+        local w = U:Lerp(t, arg4)
+        local C = Vector3.new(arg1, -0.5, 0.3)
+        if arg5 then
+            local o = r_69(math.clamp(arg5 / 0.45, 0, 1))
+            w = w:Lerp(g, o):Lerp(S, r_69(math.clamp((arg5 - 0.45) / 0.2, 0, 1)))
+            C = C:Lerp(Vector3.new(arg1 * 0.8, 0.2, 0.6), o)
+        end
+        return w, C
+    end
+    upv_174 = function(arg1, arg2)
+        local d = r_71(arg1)
+        local L = r_72()
+        if arg2 then
+            L:AddToFilter(arg2)
+        end
+        local a = workspace:Raycast(d.Origin, d.Direction * 2000, L)
+        return a and a.Position or d.Origin + d.Direction * 2000
+    end
+    r_79 = function(arg1)
+        if not upv_60 or upv_72 then
+            return
+        end
+        local G = upv_174(arg1, upv_60.model)
+        local d = G - Vector3.new(upv_43.X, G.Y, upv_43.Z)
+        upv_60.inspect = false
+        upv_72 = { t = 0, dur = 0.55, useCenter = arg1, two = upv_60.two, radius = upv_60.radius, released = false, yaw = d.Magnitude > 0.001 and math.atan2(-d.X, -d.Z) or upv_126 }
+        upv_61.Text = "Throwing " .. upv_60.model.Name
+    end
+    upv_178 = function(arg1)
+        upv_72 = nil
+        upv_37 = false
+        if not upv_60 then
+            return
+        end
+        local G = upv_60
+        upv_60 = nil
+        r_76(G, nil, 0.3)
+        if not arg1 then
+            upv_61.Text = "Dropped " .. G.model.Name
+        end
+    end
+    upv_179 = function()
+        local upv_207 = upv_60
+        if not upv_207 or (not upv_72 or upv_72.released) then
+            return
+        end
+        upv_72.released = true
+        upv_60 = nil
+        upv_37 = true
+        local L = upv_174(upv_72.useCenter, upv_207.model) - upv_207.cf.Position
+        if L.Magnitude < 0.001 then
+            L = workspace.CurrentCamera.CFrame.LookVector
+        end
+        local upv_208 = L.Unit * 350
+        r_76(upv_207, upv_208, 1.5)
+        for key in pairs(upv_207.parts) do
+            if key and key.Parent then
+                local X = Vector3.new
+                local textButton = math.random(-5, 5)
+                key.AssemblyAngularVelocity = X(textButton, math.random(-5, 5), math.random(-5, 5))
+            end
+        end
+        upv_61.Text = "Threw " .. upv_207.model.Name
+        task.spawn(function()
+            local M
+            local u = os.clock()
+            while os.clock() - u < 0.3 do
+                for key in pairs(upv_207.parts) do
+                    M = key and key.Parent
+                    if M then
+                        key.AssemblyLinearVelocity = upv_208
+                    end
+                end
+                upv_25.Heartbeat:Wait()
+            end
+        end)
+    end
+    upv_181 = function()
+        if upv_72 then
+            return
+        elseif not upv_60 then
+            upv_61.Text = "Nothing held — press G over something first"
+            return
+        else
+            upv_60.inspect = not upv_60.inspect
+            if upv_60.inspect then
+                local h = upv_106[upv_60.model]
+                local G = h and h.size or Vector3.zero
+                upv_61.Text = string.format("Inspecting %s  (owner: %s)\nsize %.1f × %.1f × %.1f — 7 to stop", upv_60.model.Name, r_70(upv_60.model), G.X, G.Y, G.Z)
+            else
+                upv_61.Text = "Holding " .. upv_60.model.Name
+            end
+            return
+        end
+    end
+    upv_182 = function(arg1)
+        local v, j
+        local k
+        if not upv_104 or (not upv_43 or (upv_60 or (upv_72 or (upv_74 or upv_117)))) then
+            return
+        end
+        local G = r_71(arg1)
+        k = workspace:Raycast(G.Origin, G.Direction * 2000, r_72())
+        if not k then
+            upv_61.Text = "Nothing under the pointer"
+            return
+        end
+        local L = r_74(k.Instance)
+        if not L then
+            upv_61.Text = "Nothing grabbable there (needs a SoundPart or Humanoid)"
+            return
+        end
+        local humanoid = L:FindFirstChildOfClass("Humanoid")
+        local h = not humanoid
+        if not humanoid then
+            local M = false
+            h = ipairs
+            for i, val in ipairs(L:GetDescendants()) do
+                j = val:IsA("BasePart") and not val.Anchored
+                if j then
+                    h = true
+                    M = true
+                    break
+                end
+            end
+            if not M then
+                upv_61.Text = L.Name .. " is anchored — can't grab it"
+                return
+            end
+        end
+        local g = r_50(L)
+        if g.size.Magnitude > 600 then
+            upv_61.Text = L.Name .. " is too big to grab"
+            return
+        end
+        upv_74 = true
+        upv_117 = true
+        upv_61.Text = "Grabbing " .. L.Name .. " (" .. r_70(L) .. ")..."
+        local character = upv_28.Character
+        local t = character and character:FindFirstChild("HumanoidRootPart")
+        v = t and t.CFrame
+        if t then
+            j = L:GetPivot().Position
+            if (t.Position - j).Magnitude > 28 then
+                t.CFrame = CFrame.new(j + Vector3.new(0, 8, 0))
+                t.AssemblyLinearVelocity = Vector3.zero
+                task.wait(0.1)
+            end
+        end
+        for idx = 1, 10 do
+            h = h
+            if not upv_104 or not L.Parent then
+                break
+            end
+            upv_148(L)
+            task.wait(0.1)
+            if r_75(L) then
+                break
+            end
+        end
+        j = upv_28.Character and upv_28.Character:FindFirstChild("HumanoidRootPart")
+        if j and v then
+            j.CFrame = v
+            j.AssemblyLinearVelocity = Vector3.zero
+        end
+        upv_117 = false
+        upv_74 = false
+        if not upv_104 or not L.Parent then
+            return
+        end
+        if not r_75(L) and (r_43(L) == "other" or upv_169) then
+            upv_61.Text = "Couldn't take ownership of " .. L.Name
+            return
+        end
+        local Z = { model = L, parts = {  }, inspect = false, spin = 0, two = math.max(g.size.X, g.size.Y, g.size.Z) > 12, radius = math.clamp(g.size.Magnitude / 2, 3, 60) }
+        for i, val in ipairs(L:GetDescendants()) do
+            if val:IsA("BasePart") then
+                local c = { val.CanCollide, val.Massless }
+                Z.parts[val] = c
+                val.Anchored = false
+                val.CanCollide = false
+                val.Massless = true
+                val.AssemblyLinearVelocity = Vector3.zero
+                val.AssemblyAngularVelocity = Vector3.zero
+            end
+        end
+        if humanoid then
+            Z.hum = humanoid
+            Z.humPS = humanoid.PlatformStand
+            pcall(function()
+                humanoid.PlatformStand = true
+                humanoid:ChangeState(Enum.HumanoidStateType.Physics)
+            end)
+        end
+        upv_106[L] = g
+        Z.cf = L:GetPivot() * CFrame.new(g.center)
+        upv_60 = Z
+        upv_37 = false
+        upv_61.Text = string.format("Holding %s (%s) — %s\n7 inspect • 8 throw • 9 drop", L.Name, r_70(L), Z.two and "2 hands" or "1 hand")
+    end
+    upv_185 = function(arg1, arg2, arg3, arg4)
+        local g, t
+        local a = upv_60
+        if not upv_60 then
+            return
+        end
+        if not a.model.Parent then
+            upv_60 = nil
+            upv_72 = nil
+            return
+        end
+        local radius = a.radius
+        if not a.rel then
+            a.rel = arg3:Inverse() * a.model:GetPivot().Rotation
+        end
+        if a.two then
+            g = (arg4[-1] + arg4[1]) / 2
+        else
+            t = arg4[1]
+            g = t + arg2:VectorToWorldSpace(Vector3.new(0, radius * 0.5, -radius * 0.4))
+        end
+        if a.inspect then
+            a.spin = a.spin + arg1 * 1.6
+            t = CFrame.Angles(0.35, a.spin, 0)
+        else
+            t = arg3 * a.rel
+        end
+        a.cf = a.cf:Lerp(CFrame.new(g) * t, 1 - math.exp(-(upv_72 and 40 or 16) * arg1))
+        upv_151(a.model, a.cf)
+        for key in pairs(a.parts) do
+            if key and key.Parent then
+                key.AssemblyLinearVelocity = Vector3.zero
+                key.AssemblyAngularVelocity = Vector3.zero
+            end
+        end
+    end
+    r_84 = { { "G  Grab", function()
+        upv_182(true)
+    end }, { "7  Inspect", function()
+        upv_181()
+    end }, { "8  Throw", function()
+        r_79(true)
+    end }, { "9  Drop", function()
+        upv_178(false)
+    end } }
+    for idx, val in ipairs(r_84) do
+        r_91 = Instance.new("TextButton")
+        r_91.Size = UDim2.fromOffset(122, 26)
+        r_91.Position = UDim2.fromOffset(idx % 2 == 1 and 12 or 146, 416 + math.floor((idx - 1) / 2) * 30)
+        r_91.BackgroundColor3 = Color3.fromRGB(70, 100, 60)
+        r_91.Text = val[1]
+        r_91.TextColor3 = Color3.new(1, 1, 1)
+        r_91.TextSize = 12
+        r_91.Font = Enum.Font.GothamBold
+        r_91.Parent = X
+        Instance.new("UICorner", r_91).CornerRadius = UDim.new(0, 6)
+        r_91.MouseButton1Click:Connect(val[2])
+    end
+    upv_186 = nil
+    upv_187 = function(arg1, arg2, arg3, arg4, arg5, arg6)
+        local textButton_2 = Instance.new("TextButton")
+        textButton_2.Size = arg3
+        textButton_2.Position = arg2
+        textButton_2.BackgroundColor3 = arg4
+        textButton_2.BackgroundTransparency = 0.25
+        textButton_2.Text = arg1
+        textButton_2.TextColor3 = Color3.new(1, 1, 1)
+        textButton_2.TextSize = 22
+        textButton_2.Font = Enum.Font.GothamBold
+        textButton_2.AutoButtonColor = true
+        textButton_2.Parent = upv_186
+        Instance.new("UICorner", textButton_2).CornerRadius = UDim.new(0, 12)
+        textButton_2.MouseButton1Down:Connect(function()
+            textButton_2.BackgroundTransparency = 0
+            if arg5 then
+                arg5()
+            end
+        end)
+        textButton_2.MouseButton1Up:Connect(function()
+            textButton_2.BackgroundTransparency = 0.25
+            if arg6 then
+                arg6()
+            end
+        end)
+        textButton_2.MouseLeave:Connect(function()
+            textButton_2.BackgroundTransparency = 0.25
+            if arg6 then
+                arg6()
+            end
+        end)
+        return textButton_2
+    end
+    upv_188 = function()
+        if not upv_31 then
+            return
+        end
+        upv_186 = Instance.new("ScreenGui")
+        upv_186.Name = "StickmanMobile"
+        upv_186.ResetOnSpawn = false
+        upv_186.DisplayOrder = 101
+        upv_186.IgnoreGuiInset = true
+        upv_186.Parent = upv_29
+        local G = UDim2.fromOffset(64, 64)
+        upv_187("▲", UDim2.new(0.04, 64, 0.66, 0), G, Color3.fromRGB(50, 70, 110), function()
+            upv_136 = Vector3.new(0, 0, -1)
+        end, function()
+            upv_136 = Vector3.zero
+        end)
+        upv_187("▼", UDim2.new(0.04, 64, 0.8, 0), G, Color3.fromRGB(50, 70, 110), function()
+            upv_136 = Vector3.new(0, 0, 1)
+        end, function()
+            upv_136 = Vector3.zero
+        end)
+        upv_187("◀", UDim2.new(0.04, 0, 0.7300000000000001, 0), G, Color3.fromRGB(50, 70, 110), function()
+            upv_136 = Vector3.new(-1, 0, 0)
+        end, function()
+            upv_136 = Vector3.zero
+        end)
+        upv_187("▶", UDim2.new(0.04, 128, 0.7300000000000001, 0), G, Color3.fromRGB(50, 70, 110), function()
+            upv_136 = Vector3.new(1, 0, 0)
+        end, function()
+            upv_136 = Vector3.zero
+        end)
+        upv_187("JUMP", UDim2.new(0.82, 0, 0.72, 0), UDim2.fromOffset(80, 80), Color3.fromRGB(60, 140, 80), function()
+            upv_131 = true
+        end, nil)
+        local textButton_2 = Instance.new("TextButton")
+        textButton_2.Size = UDim2.fromOffset(70, 50)
+        textButton_2.Position = UDim2.new(0.84, 0, 0.62, 0)
+        textButton_2.BackgroundColor3 = Color3.fromRGB(70, 90, 140)
+        textButton_2.Text = "RUN"
+        textButton_2.TextColor3 = Color3.new(1, 1, 1)
+        textButton_2.TextSize = 16
+        textButton_2.Font = Enum.Font.GothamBold
+        textButton_2.Parent = upv_186
+        Instance.new("UICorner", textButton_2).CornerRadius = UDim.new(0, 10)
+        textButton_2.MouseButton1Click:Connect(function()
+            upv_135 = not upv_135
+            textButton_2.BackgroundColor3 = upv_135 and Color3.fromRGB(40, 180, 90) or Color3.fromRGB(70, 90, 140)
+        end)
+        upv_187("G", UDim2.new(0.8, 0, 0.5, 0), UDim2.fromOffset(48, 48), Color3.fromRGB(70, 120, 60), function()
+            task.spawn(upv_182, true)
+        end, nil)
+        upv_187("7", UDim2.new(0.8, 50, 0.5, 0), UDim2.fromOffset(48, 48), Color3.fromRGB(70, 120, 60), function()
+            upv_181()
+        end, nil)
+        upv_187("8", UDim2.new(0.88, 0, 0.5, 0), UDim2.fromOffset(48, 48), Color3.fromRGB(120, 80, 60), function()
+            r_79(true)
+        end, nil)
+        upv_187("9", UDim2.new(0.88, 50, 0.5, 0), UDim2.fromOffset(48, 48), Color3.fromRGB(120, 60, 60), function()
+            upv_178(false)
+        end, nil)
+    end
+    c.MouseButton1Click:Connect(function()
+        upv_28.CameraMode = Enum.CameraMode.Classic
+        upv_28.CameraMaxZoomDistance = 500
+        local currentcamera = workspace.CurrentCamera
+        if currentcamera then
+            currentcamera.CameraType = Enum.CameraType.Custom
+        end
+        upv_61.Text = "Camera set to 3rd Person (MaxZoom 500)"
+    end)
+    upv_56.MouseButton1Click:Connect(function()
+        local k
+        if not upv_104 or (not upv_114 or #upv_114 == 0) then
+            upv_61.Text = "Turn Stickman on first"
+            return
+        end
+        upv_61.Text = "Reclaiming ownership..."
+        upv_56.Text = "Working..."
+        r_49(upv_114)
+        task.wait(0.6)
+        k = upv_28.Character and upv_28.Character:FindFirstChild("HumanoidRootPart")
+        if k then
+            local G = k.CFrame
+            for i, val in ipairs(upv_114) do
+                if val and val.Parent then
+                    k.CFrame = CFrame.new((upv_38[val] or (val:GetPivot() * CFrame.new(0, 4, 0)).Position) + Vector3.new(0, 4, 0))
+                    task.wait(0.08)
+                    upv_146(val, false)
+                end
+            end
+            k.CFrame = G
+        end
+        upv_56.Text = "Reclaim Ownership"
+        upv_61.Text = "Ownership reclaim finished"
+    end)
+    upv_63.MouseButton1Click:Connect(function()
+        upv_49 = not upv_49
+        upv_63.Text = "Highlight: " .. (upv_49 and "ON" or "OFF")
+        upv_63.BackgroundColor3 = upv_49 and Color3.fromRGB(40, 180, 90) or Color3.fromRGB(50, 130, 140)
+        if not upv_49 then
+            r_63()
+        end
+    end)
+    upv_65.MouseButton1Click:Connect(function()
+        upv_73 = not upv_73
+        upv_65.Text = "AutoTP: " .. (upv_73 and "ON" or "OFF")
+        upv_65.BackgroundColor3 = upv_73 and Color3.fromRGB(40, 180, 90) or Color3.fromRGB(160, 100, 50)
+    end)
+    upv_71.MouseButton1Click:Connect(function()
+        upv_99 = not upv_99
+        upv_71.Text = "Fling Stealers: " .. (upv_99 and "ON" or "OFF")
+        upv_71.BackgroundColor3 = upv_99 and Color3.fromRGB(40, 180, 90) or Color3.fromRGB(160, 50, 50)
+        if upv_99 then
+            upv_61.Text = "Network-steal fling active — stealing my parts = launched!"
+        else
+            upv_61.Text = "Network-steal fling disabled"
+            for key in pairs(upv_68) do
+                r_58(key)
+            end
+        end
+    end)
+    r_90 = function()
+        r_44()
+        if upv_113 then
+            task.cancel(upv_113)
+            upv_113 = nil
+        end
+        if upv_107 then
+            task.cancel(upv_107)
+            upv_107 = nil
+        end
+        if upv_112 then
+            task.cancel(upv_112)
+            upv_112 = nil
+        end
+        if upv_105 then
+            upv_105:Disconnect()
+            upv_105 = nil
+        end
+        if upv_109 then
+            upv_109:Disconnect()
+            upv_109 = nil
+        end
+        local g
+        local character
+        for key in pairs(upv_68) do
+            r_58(key)
+        end
+        upv_178(true)
+        upv_33 = 0
+        upv_74 = false
+        r_63()
+        workspace.Gravity = upv_122
+        character = upv_28.Character
+        g = character and character:FindFirstChildOfClass("Humanoid")
+        if g then
+            g.WalkSpeed = upv_110
+            if g.UseJumpPower then
+                g.JumpPower = upv_116
+            else
+                g.JumpHeight = upv_118
+            end
+            g.PlatformStand = false
+            g.AutoRotate = true
+            g.CameraOffset = upv_119
+        end
+        upv_43 = nil
+        upv_133 = nil
+        upv_50 = nil
+        upv_70 = nil
+        upv_64 = false
+        upv_117 = false
+        upv_35 = nil
+        r_49(upv_114)
+    end
+    upv_47.MouseButton1Click:Connect(function()
+        upv_104 = not upv_104
+        if upv_104 then
+            local u
+            upv_47.Text = "Stickman  •  ON"
+            upv_47.BackgroundColor3 = Color3.fromRGB(40, 150, 80)
+            upv_122 = workspace.Gravity
+            workspace.Gravity = upv_77
+            u = upv_28.Character and upv_28.Character:FindFirstChildOfClass("Humanoid")
+            if u then
+                upv_110 = u.WalkSpeed
+                upv_116 = u.JumpPower
+                upv_118 = u.JumpHeight
+                upv_119 = u.CameraOffset
+            end
+            if upv_31 then
+                upv_188()
+            end
+            if upv_107 then
+                task.cancel(upv_107)
+            end
+            upv_107 = task.spawn(function()
+                local spawntoyremotefunction = upv_27:WaitForChild("MenuToys"):WaitForChild("SpawnToyRemoteFunction")
+                while upv_104 do
+                    local h = workspace.CurrentCamera
+                    local upv_216 = h and CFrame.new(h.CFrame.Position + h.CFrame.LookVector * 5) or CFrame.new(0, 5, 0)
+                    if #r_41("LadderLightBrown", 10) < 10 then
+                        task.spawn(function()
+                            pcall(function()
+                                spawntoyremotefunction:InvokeServer("LadderLightBrown", upv_216, Vector3.new(0, 0, 0))
+                            end)
+                        end)
+                    else
+                        if #r_41("PalletLightBrown", 1) >= 1 then
+                            break
+                        end
+                        task.spawn(function()
+                            pcall(function()
+                                spawntoyremotefunction:InvokeServer("PalletLightBrown", upv_216, Vector3.new(0, 0, 0))
+                            end)
+                        end)
+                    end
+                    task.wait(0.9)
+                end
+            end)
+            if upv_113 then
+                task.cancel(upv_113)
+            end
+            upv_113 = task.spawn(function()
+                local u, G
+                while upv_104 do
+                    u = r_41("LadderLightBrown", 10)
+                    G = r_41("PalletLightBrown", 1)
+                    if #u >= 10 and #G >= 1 then
+                        upv_115 = u
+                        upv_108 = G[1]
+                        break
+                    end
+                    upv_61.Text = "Need " .. 10 .. " Ladders + " .. 1 .. " Pallet\n(L:" .. #u .. " P:" .. #G .. ")"
+                    task.wait(0.25)
+                end
+                if not upv_104 then
+                    return
+                end
+                u = upv_28.Character
+                G = u and u:FindFirstChild("HumanoidRootPart")
+                local d = u and u:FindFirstChildOfClass("Humanoid")
+                if not G or not d then
+                    return
+                end
+                r_44()
+                upv_106 = {  }
+                upv_114 = {  }
+                upv_34 = {  }
+                upv_58 = {  }
+                upv_38 = {  }
+                upv_41 = {  }
+                upv_45 = {  }
+                for i, val in ipairs(upv_115) do
+                    r_45(val)
+                    upv_106[val] = r_50(val)
+                    table.insert(upv_114, val)
+                    upv_146(val, false)
+                    upv_38[val] = val:GetPivot().Position
+                    upv_41[val] = val:GetPivot()
+                end
+                r_45(upv_108)
+                upv_106[upv_108] = r_50(upv_108)
+                table.insert(upv_114, upv_108)
+                upv_146(upv_108, false)
+                upv_38[upv_108] = upv_108:GetPivot().Position
+                upv_41[upv_108] = upv_108:GetPivot()
+                upv_43 = G.Position - Vector3.new(0, upv_139(d, G), 0)
+                upv_133 = upv_43
+                upv_132 = 0
+                upv_129 = Vector3.zero
+                upv_130 = 0
+                upv_127 = true
+                upv_128 = upv_79
+                upv_131 = false
+                upv_50 = nil
+                upv_70 = nil
+                upv_64 = false
+                upv_57 = nil
+                upv_55 = 0
+                upv_102 = 0
+                upv_75 = 0
+                upv_60 = nil
+                upv_72 = nil
+                upv_33 = 0
+                upv_66 = 0
+                upv_37 = false
+                upv_74 = false
+                upv_125 = upv_43.Y
+                upv_120 = 0
+                upv_123 = 0
+                upv_44 = 0
+                upv_62 = 0
+                upv_42 = 0
+                upv_69 = 0
+                upv_53 = false
+                upv_40 = upv_91
+                local e7_1, e7_2 = G.CFrame:ToOrientation()
+                upv_126 = e7_2
+                upv_124 = 0
+                if upv_112 then
+                    task.cancel(upv_112)
+                end
+                upv_112 = task.spawn(function()
+                    local g, U, S, t
+                    local u = os.clock()
+                    while upv_104 do
+                        for i, val in ipairs(r_42()) do
+                            upv_148(val)
+                        end
+                        for i, val in ipairs(upv_114) do
+                            if val and val.Parent then
+                                g = r_43(val)
+                                if g == "me" then
+                                    upv_38[val] = val:GetPivot().Position
+                                    upv_41[val] = val:GetPivot()
+                                    upv_45[val] = nil
+                                end
+                                r_64(val, g)
+                                U = g ~= "me"
+                                if U and not upv_45[val] then
+                                    if os.clock() - u > 1.5 then
+                                        upv_45[val] = true
+                                        if upv_99 then
+                                            S = r_61(val)
+                                            if S then
+                                                t = upv_38[val]
+                                                U = t or val:GetPivot().Position
+                                                upv_160(S, U)
+                                            end
+                                        end
+                                    end
+                                end
+                                S = upv_73 and (not upv_117 and (g ~= "me" and (os.clock() - u > 2 and os.clock() - (upv_58[val] or 0) > 1.5)))
+                                if S then
+                                    upv_58[val] = os.clock()
+                                    upv_61.Text = "Lost stickman part (" .. g .. "), reclaiming..."
+                                    r_65(val)
+                                end
+                            end
+                        end
+                        task.wait(0.2)
+                    end
+                end)
+                if upv_109 then
+                    upv_109:Disconnect()
+                end
+                upv_109 = upv_26.InputBegan:Connect(function(input)
+                    if upv_137() then
+                        return
+                    end
+                    local keycode = input.KeyCode
+                    if keycode == Enum.KeyCode.Space then
+                        upv_131 = true
+                    elseif upv_103[keycode] then
+                        r_67(upv_103[keycode])
+                    elseif keycode == Enum.KeyCode.G then
+                        task.spawn(upv_182, false)
+                    elseif keycode == Enum.KeyCode.Seven or keycode == Enum.KeyCode.KeypadSeven then
+                        upv_181()
+                    elseif keycode == Enum.KeyCode.Eight or keycode == Enum.KeyCode.KeypadEight then
+                        r_79(false)
+                    elseif keycode == Enum.KeyCode.Nine or keycode == Enum.KeyCode.KeypadNine then
+                        upv_178(false)
+                    end
+                end)
+                upv_61.Text = "Stickman active — WASD, LCtrl, Space, 1-6 emotes, G grab"
+                if upv_105 then
+                    upv_105:Disconnect()
+                end
+                upv_105 = upv_25.RenderStepped:Connect(function(arg1)
+                    local v, lookvector, T, w, k7, u7, d7, r_25, r_26, r_27, rightvector, r_36, r_37, r_40, r_38, r_39, r_46, r_45, r_51, r_49, r_50, r_54, r_56
+                    local k
+                    if not (upv_108 and (upv_108.Parent and #upv_115 >= 10)) then
+                        return
+                    end
+                    local character = upv_28.Character
+                    local d = character and character:FindFirstChild("HumanoidRootPart")
+                    local L = character and character:FindFirstChildOfClass("Humanoid")
+                    local currentcamera = workspace.CurrentCamera
+                    if not d or (not L or (not currentcamera or not upv_43)) then
+                        return
+                    end
+                    k = math.min(arg1, 0.05)
+                    upv_121 = upv_121 + k
+                    upv_162()
+                    upv_124 = upv_124 + k
+                    local h = upv_124 > 0.15
+                    if upv_124 > 0.15 then
+                        local M, g
+                        upv_124 = 0
+                        for i, val in ipairs(upv_115) do
+                            upv_146(val, false)
+                            v = val and val.Parent
+                            if v then
+                                upv_38[val] = val:GetPivot().Position
+                                upv_41[val] = val:GetPivot()
+                            end
+                        end
+                        upv_146(upv_108, false)
+                        M = upv_108
+                        g = 0
+                        if upv_108 then
+                            M = upv_108.Parent
+                        end
+                        h = 0
+                        if M then
+                            upv_38[upv_108] = upv_108:GetPivot().Position
+                            upv_41[upv_108] = upv_108:GetPivot()
+                        end
+                        r_82()
+                    end
+                    upv_140(L)
+                    local g = upv_155()
+                    local S = upv_137()
+                    local M = Vector3.zero
+                    if not S then
+                        local X
+                        lookvector = currentcamera.CFrame.LookVector
+                        v = Vector3.new(lookvector.X, 0, lookvector.Z)
+                        if v.Magnitude < 0.001 then
+                            v = Vector3.new(0, 0, -1)
+                        end
+                        v = v.Unit
+                        X = v:Cross(Vector3.yAxis)
+                        if upv_26:IsKeyDown(Enum.KeyCode.W) then
+                            M = M + v
+                        end
+                        if upv_26:IsKeyDown(Enum.KeyCode.S) then
+                            M = M - v
+                        end
+                        if upv_26:IsKeyDown(Enum.KeyCode.D) then
+                            M = M + X
+                        end
+                        if upv_26:IsKeyDown(Enum.KeyCode.A) then
+                            M = M - X
+                        end
+                        if upv_136.Magnitude > 0 then
+                            M = M + (v * -upv_136.Z + X * upv_136.X)
+                        end
+                        if M.Magnitude > 0 then
+                            M = M.Unit
+                        end
+                    end
+                    local X = not S and upv_26:IsKeyDown(Enum.KeyCode.LeftControl)
+                    if upv_50 and (M.Magnitude > 0 or (upv_131 or not upv_127)) then
+                        upv_50 = nil
+                    end
+                    if upv_70 then
+                        local Z
+                        Z = "t"
+                        upv_70.t = upv_70.t + k
+                        if upv_70.t >= upv_70.dur then
+                            upv_70 = nil
+                        end
+                    end
+                    local Z = upv_70
+                    if upv_72 then
+                        local textButton
+                        upv_72.t = upv_72.t + k
+                        w = not upv_72.released
+                        if w and upv_72.t / upv_72.dur >= 0.62 then
+                            upv_179()
+                        end
+                        textButton = upv_72
+                        T = h
+                        if upv_72 then
+                            textButton = upv_72.t >= upv_72.dur
+                        end
+                        h = T
+                        if textButton then
+                            upv_72 = nil
+                        end
+                    end
+                    if upv_72 then
+                        upv_126 = upv_126 + upv_154(upv_126, upv_72.yaw) * (1 - math.exp(-22 * k))
+                    else
+                        local C
+                        T = not Z
+                        w = h
+                        if not Z then
+                            C = not upv_50 and M.Magnitude > 0.1
+                            T = C
+                        end
+                        h = w
+                        if T then
+                            T = math.atan2
+                            upv_126 = upv_126 + upv_154(upv_126, math.atan2(-M.X, -M.Z)) * (1 - math.exp(-14 * k))
+                        end
+                    end
+                    w = CFrame.Angles(0, upv_126, 0)
+                    T = w.LookVector
+                    local C = w.RightVector
+                    local o = upv_64 and 35 or ((X or upv_135) and 180 or 80)
+                    local i = Vector3.zero
+                    if Z then
+                        local b
+                        if Z.kind == "Backflip" then
+                            i = -T * 18
+                        else
+                            b = Z.t / Z.dur
+                            i = T * (b > 0.08 and b < 0.92 and 46 or 8)
+                        end
+                    elseif not upv_50 then
+                        i = M * o * (upv_72 and 0.3 or 1)
+                    end
+                    upv_129 = upv_129:Lerp(i, 1 - math.exp(-(Z and 20 or (upv_127 and 12 or 4)) * k))
+                    if upv_131 then
+                        upv_131 = false
+                        if not Z then
+                            if upv_127 then
+                                upv_130 = 134
+                                upv_127 = false
+                                upv_128 = 1
+                                upv_64 = false
+                            elseif upv_128 > 0 then
+                                upv_128 = upv_128 - 1
+                                upv_130 = 120.60000000000001
+                            end
+                        end
+                    end
+                    local B7 = upv_129 * k
+                    if (upv_129 * k).Magnitude > 0.0001 then
+                        local G7
+                        k7 = { 4, 12, 24 }
+                        for i, val in ipairs(k7) do
+                            if B7.Magnitude < 0.0001 then
+                                break
+                            end
+                            u7 = workspace:Raycast(upv_43 + Vector3.new(0, val, 0), B7.Unit * (B7.Magnitude + 3), g)
+                            if u7 and math.abs(u7.Normal.Y) < 0.7 then
+                                G7 = Vector3.new(u7.Normal.X, 0, u7.Normal.Z)
+                                if G7.Magnitude > 0.001 then
+                                    G7 = G7.Unit
+                                    d7 = B7:Dot(G7)
+                                    if d7 < 0 then
+                                        B7 = B7 - G7 * d7
+                                        upv_129 = upv_129 - G7 * upv_129:Dot(G7)
+                                    end
+                                end
+                            end
+                        end
+                        upv_43 = upv_43 + B7
+                    end
+                    if upv_127 then
+                        local Y7
+                        Y7 = workspace:Raycast(Vector3.new(upv_43.X, upv_43.Y + 4, upv_43.Z), Vector3.new(0, -6.5, 0), g)
+                        if Y7 then
+                            upv_43 = Vector3.new(upv_43.X, Y7.Position.Y, upv_43.Z)
+                            upv_130 = 0
+                        else
+                            upv_127 = false
+                        end
+                    else
+                        local Y7
+                        upv_130 = upv_130 - 392.4 * k
+                        Y7 = upv_43.Y + upv_130 * k
+                        k7 = false
+                        if upv_130 <= 0 then
+                            u7 = workspace.Raycast
+                            d7 = Vector3.new(upv_43.X, upv_43.Y + 3, upv_43.Z)
+                            u7 = u7(workspace, d7, Vector3.new(0, -(3 + math.max(upv_43.Y - Y7, 0)), 0), g)
+                            if u7 then
+                                upv_43 = Vector3.new(upv_43.X, u7.Position.Y, upv_43.Z)
+                                upv_130 = 0
+                                upv_127 = true
+                                k7 = true
+                                upv_128 = 1
+                            end
+                        end
+                        if not k7 then
+                            upv_43 = Vector3.new(upv_43.X, Y7, upv_43.Z)
+                        end
+                    end
+                    if upv_127 then
+                        upv_132 = upv_132 + k
+                        if upv_132 > 0.5 then
+                            upv_132 = 0
+                            upv_133 = upv_43
+                        end
+                    end
+                    if upv_43.Y < workspace.FallenPartsDestroyHeight + 20 and upv_133 then
+                        upv_43 = upv_133
+                        upv_130 = 0
+                        upv_129 = Vector3.zero
+                    end
+                    upv_123 = upv_138(upv_123, upv_129.Magnitude, 1 - math.exp(-10 * k))
+                    local p7 = math.clamp(upv_123 / 6, 0, 1)
+                    local S7 = math.clamp((upv_123 - 80) / math.max(100, 1), 0, 1)
+                    local g7 = math.clamp(upv_123 / 80, 0.45, 1)
+                    if upv_127 then
+                        upv_62 = 0
+                    else
+                        upv_62 = upv_62 + k
+                    end
+                    local M7 = upv_62 > 0.08
+                    if upv_62 > 0.08 then
+                        upv_69 = upv_130
+                    end
+                    if upv_53 and not M7 then
+                        upv_42 = math.clamp(-upv_69 * 0.08, 2, 9.5)
+                    end
+                    upv_53 = M7
+                    upv_44 = upv_138(upv_44, M7 and 1 or 0, 1 - math.exp(-(M7 and 16 or 14) * k))
+                    upv_42 = upv_42 * math.exp(-9 * k)
+                    if not upv_125 then
+                        upv_125 = upv_43.Y
+                    end
+                    if upv_127 then
+                        upv_125 = upv_125 + (upv_43.Y - upv_125) * (1 - math.exp(-25 * k))
+                    else
+                        upv_125 = upv_43.Y
+                    end
+                    upv_75 = upv_138(upv_75, upv_64 and (upv_127 and (not Z and not upv_50)) and 1 or 0, 1 - math.exp(-12 * k))
+                    if upv_60 then
+                        upv_67 = upv_60.two
+                        upv_134 = upv_60.radius
+                    elseif upv_72 then
+                        upv_67 = upv_72.two
+                        upv_134 = upv_72.radius
+                    end
+                    upv_33 = upv_138(upv_33, (upv_60 or upv_72) and 1 or 0, 1 - math.exp(-10 * k))
+                    local w7 = upv_138(upv_66, upv_60 and upv_60.inspect and 1 or 0, 1 - math.exp(-8 * k))
+                    local W7 = nil
+                    upv_66 = w7
+                    if upv_72 then
+                        W7 = upv_72.t / upv_72.dur
+                    else
+                        local r7
+                        r7 = h
+                        h = r7
+                        if upv_37 and not upv_60 then
+                            W7 = 1
+                        end
+                    end
+                    local r7 = 0
+                    local f7 = 0
+                    if W7 and upv_33 > 0.01 then
+                        local Q7, c7, i7
+                        Q7 = r_69(math.clamp(W7 / 0.45, 0, 1))
+                        i7 = r_69(math.clamp((W7 - 0.45) / 0.2, 0, 1))
+                        c7 = 1 - math.clamp((W7 - 0.7) / 0.3, 0, 1)
+                        r7 = upv_138(-0.3 * Q7, 0.35, i7) * c7
+                        f7 = (upv_67 and 0 or upv_138(-0.5 * Q7, 0.4, i7)) * c7
+                        h = h
+                    end
+                    if upv_50 then
+                        upv_50.t = upv_50.t + k
+                        upv_55 = upv_50.t
+                        upv_57 = upv_50.name
+                    end
+                    upv_102 = upv_138(upv_102, upv_50 and 1 or 0, 1 - math.exp(-12 * k))
+                    if not upv_50 and upv_102 < 0.01 then
+                        upv_57 = nil
+                        upv_102 = 0
+                    end
+                    local Nu = upv_57 and r_66(upv_57, upv_55) or nil
+                    local Fu = upv_138(upv_138(16, 22, S7) * g7, 11, upv_75)
+                    local qu = upv_138(upv_138(0.62, 0.38, S7), 0.7, upv_75)
+                    local Yu = upv_138(upv_138(6, 16, S7), 5, upv_75)
+                    local Iu = upv_138(upv_138(44, 44 - 9, S7), 26, upv_75)
+                    local hu = math.rad(upv_138(5, 22, S7)) * p7 + 0.3 * upv_75
+                    local Ku = upv_138(11, 24, S7) * g7 * upv_138(1, 0.5, upv_75)
+                    local Eu = upv_138(38, 16, S7)
+                    local ku = 2 * Fu / qu
+                    if not M7 and upv_123 > 0.5 then
+                        upv_120 = (upv_120 + upv_123 * k / ku) % 1
+                    end
+                    local Au = math.cos(2 * math.pi * upv_120)
+                    local du = math.sin(2 * math.pi * upv_120)
+                    local Lu = upv_138(Iu, 41, upv_44)
+                    if Nu and Nu.hipH then
+                        Lu = upv_138(Lu, Nu.hipH, upv_102)
+                    end
+                    upv_40 = upv_40 + (Lu - upv_40) * (1 - math.exp(-(upv_50 and 24 or 10) * k))
+                    local r_2 = upv_125 + upv_40 + upv_138(-math.cos(4 * math.pi * upv_120) * 1.1, -math.cos(4 * math.pi * (upv_120 - qu / 2)) * 5, S7) * p7 * (1 - upv_44) + math.sin(upv_121 * 1.6) * 0.25 * (1 - p7) - upv_42
+                    local r_3 = -du * 2.2 * p7 + math.sin(upv_121 * 0.5) * 1.2 * (1 - p7)
+                    if Nu and Nu.sway then
+                        r_3 = r_3 + Nu.sway * upv_102
+                    end
+                    local r_5 = CFrame.new(Vector3.new(upv_43.X, r_2, upv_43.Z) + C * r_3) * w
+                    local r_6 = 0
+                    local r_8 = 0
+                    if Z then
+                        local r_9, r_12, r_13, r_20, r_19, r_22
+                        r_9 = Z.t / Z.dur
+                        r_12 = (Z.kind == "Backflip" and 1 or -1) * 2 * math.pi * upv_138(r_9, r_9 * r_9 * (3 - 2 * r_9), 0.5)
+                        r_6 = math.clamp(math.sin(math.pi * r_9) * 2, 0, 1)
+                        r_13 = 44
+                        if Z.kind == "Somersault" then
+                            r_13 = upv_138(44, 19, math.clamp(math.sin(math.pi * r_9) * 2.5, 0, 1))
+                        else
+                            r_20 = h
+                            r_19 = r_9 < 0.3 and math.sin(r_9 / 0.3 * math.pi)
+                            h = r_20
+                            r_8 = r_19 or 0
+                        end
+                        r_22 = CFrame.new
+                        r_25 = { Vector3.new(upv_43.X, upv_43.Y + r_13, upv_43.Z) }
+                        r_5 = r_22(unpack(r_25)) * w * CFrame.new(0, 11, 0) * CFrame.Angles(r_12, 0, 0) * CFrame.new(0, -11, 0)
+                    end
+                    local r_9 = hu * (1 - upv_44 * 0.6)
+                    local r_10 = Au * 0.14 * p7 * (0.6 + S7)
+                    if Nu then
+                        r_9 = r_9 + (Nu.lean or 0) * upv_102
+                        r_10 = r_10 + (Nu.twist or 0) * upv_102
+                    end
+                    r_10 = r_10 + f7
+                    r_9 = r_9 + r7
+                    if Z then
+                        r_9 = 0
+                        r_10 = 0
+                    end
+                    local r_13 = r_5 * CFrame.Angles(-r_9, 0, 0) * CFrame.Angles(0, r_10, 0)
+                    local r_20 = Vector3.new(upv_43.X, upv_125, upv_43.Z)
+                    local r_21 = math.clamp(-upv_130 / 134 * 0.5 + 0.5, 0, 1)
+                    local r_19 = { { s = -1, off = 0, idleF = 1.5, a = 5, b = 6 }, { s = 1, off = 0.5, idleF = -1.5, a = 7, b = 8 } }
+                    for i, val in ipairs(r_19) do
+                        local r_47, r_48
+                        r_27 = val.s
+                        rightvector = r_5:PointToWorldSpace(Vector3.new(r_27 * 4.2, 0, 0))
+                        local r_33_1, r_33_2 = upv_157((upv_120 + val.off) % 1, Fu, qu)
+                        local r_33 = r_20 + C * (r_27 * 4.8) + T * (r_33_1 * p7 + val.idleF * (1 - p7))
+                        r_36 = Vector3.new(r_33.X, upv_156(r_33.X, r_33.Z, upv_125, g) + r_33_2 * Yu * p7, r_33.Z)
+                        local r_34 = Nu
+                        r_37 = h
+                        if Nu then
+                            r_40 = Nu.feet
+                            r_38 = r_40 and Nu.feet[r_27]
+                            r_34 = r_38
+                        end
+                        h = r_37
+                        if r_34 then
+                            r_37 = w:VectorToWorldSpace(Vector3.new(r_34.X, 0, r_34.Z))
+                            r_38 = r_20.X + r_37.X
+                            r_39 = r_20.Z + r_37.Z
+                            r_36 = r_36:Lerp(Vector3.new(r_38, upv_156(r_38, r_39, upv_125, g) + r_34.Y, r_39), upv_102)
+                        end
+                        if r_27 == -1 then
+                            r_40 = upv_138(27, 40, r_21)
+                            r_38 = upv_138(-12, -4, r_21)
+                            r_37 = r_40
+                        else
+                            r_37 = upv_138(33, 40, r_21)
+                            r_38 = upv_138(4, 2, r_21)
+                        end
+                        r_39 = r_5:PointToWorldSpace(Vector3.new(r_27 * 4.8, -r_37, r_38))
+                        r_45 = r_36:Lerp(r_39, upv_44)
+                        if Z then
+                            r_47 = Vector3.new(r_27 * 4.8, -43, 0)
+                            r_51 = Z.kind == "Somersault"
+                            r_46 = r_51 and Vector3.new(r_27 * 4.8, -16, -11) or Vector3.new(r_27 * 4.8, -18, -13)
+                            r_48 = r_5.PointToWorldSpace
+                            r_49 = { r_47:Lerp(r_46, r_6) }
+                            r_48 = r_48(r_5, unpack(r_49))
+                            r_45 = r_48
+                        end
+                        r_46 = T + C * (r_27 * 0.2)
+                        if Z then
+                            r_46 = r_5:VectorToWorldSpace(Vector3.new(0, 0, -1))
+                        end
+                        r_54 = { r_53(rightvector, r_45, 22, 22, r_46) }
+                        r_50 = r_54[1]
+                        r_51 = r_54[2]
+                        upv_152(upv_115[val.a], rightvector, r_50, C)
+                        upv_152(upv_115[val.b], r_50, r_51, C)
+                    end
+                    local r_22 = {  }
+                    local r_23 = { { s = -1, a = 1, b = 2 }, { s = 1, a = 3, b = 4 } }
+                    for i, val in ipairs(r_23) do
+                        local r_52, r_55, r_57
+                        local r_29 = val.s
+                        local r_31 = r_13:PointToWorldSpace(Vector3.new(r_29 * 6.2, upv_89, 0))
+                        r_37 = Vector3.new(r_29 * (6.2 + upv_138(1.3, -0.5, S7 * p7)), upv_89 - upv_138(39, Eu, p7) + math.max(r_29 * Au * Ku * p7, 0) * upv_138(0.35, 0.8, S7) * p7, -(r_29 * Au * Ku * p7) + math.sin(upv_121 * 0.9 + r_29) * 0.8 * (1 - p7))
+                        r_36 = r_37:Lerp(Vector3.new(r_29 * upv_138(18, 26, r_21), upv_89 + upv_138(4, -8, r_21), -upv_138(6, 0, r_21)), upv_44)
+                        r_39 = r_13.VectorToWorldSpace
+                        r_46 = { Vector3.new(r_29 * 0.5, -0.2, 1) }
+                        r_45 = Nu
+                        r_39 = r_39(r_13, unpack(r_46))
+                        if Nu then
+                            r_51 = Nu.hands
+                            r_49 = r_51 and Nu.hands[r_29]
+                            r_45 = r_49
+                        end
+                        if r_45 then
+                            r_36 = r_36:Lerp(r_45, upv_102)
+                            r_49 = Nu.poles and Nu.poles[r_29]
+                            r_51 = h
+                            r_50 = r_49 and upv_102 > 0.4
+                            h = r_51
+                            if r_50 then
+                                r_39 = r_13:VectorToWorldSpace(r_49)
+                            end
+                        end
+                        r_51 = h
+                        r_49 = upv_33 > 0.01 and not Z
+                        h = r_51
+                        if r_49 then
+                            r_56 = { r_83(r_29, upv_67, upv_134, upv_66, W7) }
+                            r_51 = r_56[1]
+                            r_52 = r_56[2]
+                            if r_51 then
+                                r_54 = r_13.VectorToWorldSpace
+                                r_36 = r_36:Lerp(r_51, upv_33)
+                                r_54 = r_54(r_13, r_52)
+                                r_39 = r_39:Lerp(r_54, upv_33)
+                            end
+                        end
+                        if Z then
+                            r_36 = r_37
+                            if r_8 > 0 then
+                                r_36 = r_36:Lerp(Vector3.new(r_29 * 10, upv_89 + 22, 2), r_8)
+                            end
+                            r_36 = r_36:Lerp(Vector3.new(r_29 * 9, 2, -14), r_6)
+                            r_55 = r_13.VectorToWorldSpace
+                            r_57 = { Vector3.new(r_29 * 0.6, -0.2, 0.6) }
+                            r_55 = r_55(r_13, unpack(r_57))
+                            r_39 = r_55
+                        end
+                        r_56 = r_13:PointToWorldSpace(r_36)
+                        r_22[r_29] = r_56
+                        local r_62_1, r_62_2 = r_53(r_31, r_56, 22, 22, r_39)
+                        upv_152(upv_115[val.a], r_31, r_62_1, C)
+                        upv_152(upv_115[val.b], r_62_1, r_62_2, C)
+                    end
+                    local r_24 = r_13:PointToWorldSpace(Vector3.new(-2.1, 0, 0))
+                    r_25 = r_13:PointToWorldSpace(Vector3.new(-2.1, 22, 0))
+                    r_26 = r_13:PointToWorldSpace(Vector3.new(2.1, 0, 0))
+                    r_27 = r_13:PointToWorldSpace(Vector3.new(2.1, 22, 0))
+                    rightvector = r_13.RightVector
+                    upv_152(upv_115[9], r_24, r_25, rightvector)
+                    upv_152(upv_115[10], r_26, r_27, rightvector)
+                    upv_151(upv_108, r_13 * CFrame.new(0, upv_90, 0) * CFrame.Angles(0, -r_10 * 0.8, 0) * CFrame.Angles(r_9 * 0.7 + math.sin(upv_121 * 0.7) * 0.03 * (1 - p7) + 0.3 * upv_66, 0, 0) * CFrame.Angles(math.rad(90), 0, 0))
+                    if upv_60 then
+                        upv_185(k, r_13, w, r_22)
+                    end
+                    if not upv_117 then
+                        d.CFrame = CFrame.new(upv_43 + Vector3.new(0, upv_139(L, d), 0)) * w
+                        d.AssemblyLinearVelocity = Vector3.zero
+                        d.AssemblyAngularVelocity = Vector3.zero
+                    end
+                end)
+            end)
+        else
+            upv_47.Text = "Stickman  •  OFF"
+            upv_47.BackgroundColor3 = Color3.fromRGB(45, 45, 58)
+            upv_61.Text = "Stickman off"
+            r_90()
+            if upv_186 then
+                upv_186:Destroy()
+                upv_186 = nil
+            end
+        end
+    end)
+    textButton.MouseButton1Click:Connect(function()
+        if upv_104 then
+            r_90()
+        elseif upv_105 then
+            upv_105:Disconnect()
+        end
+        r_63()
+        if upv_186 then
+            upv_186:Destroy()
+            upv_186 = nil
+        end
+        upv_32:Destroy()
+    end)
+    return
+end
